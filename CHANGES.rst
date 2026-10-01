@@ -27,6 +27,8 @@ Changelog
   [chris-adam,sgeulette]
 - Gave to `gestion_contacts` group the Contributor and Editor roles on contacts, so its members can merge duplicates.
   [chris-adam,sgeulette]
+- Added an option to fill empty mail classification categories from the classification folders (DMS-1001).
+  [chris-adam]
 
 3.1.7 (2026-11-17)
 ------------------
