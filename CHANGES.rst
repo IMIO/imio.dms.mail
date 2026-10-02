@@ -29,6 +29,8 @@ Changelog
   [chris-adam,sgeulette]
 - Added an option to fill empty mail classification categories from the classification folders (DMS-1001).
   [chris-adam]
+- Ordered imio.esign signers by held position, removed ones dropped from the order (PARAF-527).
+  [chris-adam]
 
 3.1.7 (2026-11-17)
 ------------------
