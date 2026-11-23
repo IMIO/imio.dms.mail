@@ -480,17 +480,19 @@ def start_seal_session(obj, approval):
 
 
 def signing_before_transition(obj, event):
-    """Refuse to advance towards signing when the acroform tags of a signable file are wrong."""
-    if not event.transition or event.transition.id not in ("propose_to_approve", "propose_to_be_signed"):
+    """Refuse to advance towards signing when the acroform tags of a signable file are wrong.
+    Only checked from a state before "to_approve": the automatic post-approval transition must never fail."""
+    if not event.transition or event.transition.id not in ("propose_to_approve", "propose_to_be_signed") \
+            or not obj.approval().is_state_before_approve(state=event.old_state.id):
         return
     errors = acroform_errors(obj)
     if errors:
+        details = u"; ".join(
+            [format_errors(safe_unicode(fobj.Title()), messages, obj.REQUEST) for fobj, messages in errors]
+        )
         raise Invalid(
-            translate(
-                _("Signature or seal tags are wrong: ${details}",
-                  mapping={"details": format_errors(errors, obj.REQUEST)}),
-                context=obj.REQUEST,
-            )
+            translate(_("Signature or seal tags are wrong: ${details}", mapping={"details": details}),
+                      context=obj.REQUEST)
         )
 
 

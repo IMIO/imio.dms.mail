@@ -1719,22 +1719,24 @@ def is_esign(obj):
     return bool(getattr(obj, "esign", False) or getattr(obj, "seal", False))
 
 
-def acroform_errors(container):
+def acroform_errors(container, stored=False):
     """Return the acroform tag errors of the signable files of an outgoing mail or sign request.
 
     :param container: outgoing mail or sign request
+    :param stored: trust the acroform tags stored on the files, see imio.esign get_file_acroform_tags
     :return: list of (file object, [error messages]) for the files in error only
     """
-    if not (container.esign or container.seal):
+    if not is_esign(container):
         return []
     nb_signers = None
     if container.esign:
         nb_signers = len([s for s in (container.signers or []) if s["signer"] != u"_empty_"])
     res = []
     for fobj in container.values():
-        if fobj.portal_type not in ("dmsommainfile", "dmsappendixfile") or not getattr(fobj, "to_sign", False):
+        if fobj.portal_type not in ("dmsommainfile", "dmsappendixfile") or not getattr(fobj, "to_sign", False) \
+                or getattr(fobj, "signed", False):
             continue
-        errors = check_file(fobj, nb_signers, container.seal)
+        errors = check_file(fobj, nb_signers, container.seal, stored)
         if errors:
             res.append((fobj, errors))
     return res
