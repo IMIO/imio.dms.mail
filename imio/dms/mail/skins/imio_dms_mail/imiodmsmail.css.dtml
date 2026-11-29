@@ -1135,6 +1135,10 @@ body.template-imiodmsmail-settings .beware {
     color: #d80;
 }
 
+body.template-imiodmsmail-settings #content span.option input.single-checkbox-widget + label span{
+    font-weight: bold;
+}
+
 body.template-imiodmsmail-settings #form-widgets-imail_fields .cell-1,
 body.template-imiodmsmail-settings #form-widgets-omail_fields .cell-1,
 body.template-imiodmsmail-settings #form-widgets-request_fields .cell-1 {
