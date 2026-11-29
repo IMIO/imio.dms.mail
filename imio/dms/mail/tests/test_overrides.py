@@ -120,9 +120,15 @@ class TestOverrides(unittest.TestCase):
         view.wopi_mode = "contents"
         self.assertEqual(json.loads(view())["BaseFileName"], omf.file.filename)
         self.assertEqual(omf.file.data, data)
-        # the save of "Save & Close" is kept, the preview completed before it is outdated
+        # a "Save & Close" save that writes nothing keeps the preview completed before it
         omf.conversion_finished = "stale"
         self.request.environ["HTTP_X_COOL_WOPI_EXTENDEDDATA"] = "SaveAndClose=true"
+        del self.request.environ["HTTP_X_COOL_WOPI_ISMODIFIEDBYUSER"]
+        view()
+        self.assertEqual(self.request.response.getStatus(), 400)
+        self.assertEqual(omf.conversion_finished, "stale")
+        # the save of "Save & Close" is kept, the preview completed before it is outdated
+        self.request.environ["HTTP_X_COOL_WOPI_ISMODIFIEDBYUSER"] = "true"
         self.request._file = BytesIO(edited)
         view()
         self.assertEqual(omf.file.data, edited)

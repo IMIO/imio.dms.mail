@@ -297,9 +297,13 @@ def _save_on_request():
         """Same as upstream, but drop the saves not asked by "Save & Close"."""
         if autosave() or COLLABORA_SAVE_REQUEST in (self.request.get_header("X-COOL-WOPI-ExtendedData") or ""):
             # a preview completed before this save is outdated: wait for the next one (ServerSentEvents)
-            if getattr(aq_base(self.context), "conversion_finished", False):
+            previous = getattr(aq_base(self.context), "conversion_finished", False)
+            if previous:
                 del self.context.conversion_finished
-            return put_file(self)
+            result = put_file(self)
+            if previous and self.request.response.getStatus() != 200:
+                self.context.conversion_finished = previous  # nothing written: that preview is still current
+            return result
         logger.debug("Dropped a Collabora save not asked by Save & Close on %r", self.context.absolute_url())
         self.request.response.setHeader("Content-Type", "application/json")
         return json.dumps(self.file_info)
