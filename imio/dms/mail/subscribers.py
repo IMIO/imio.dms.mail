@@ -1901,8 +1901,12 @@ def fill_categories_from_folders(mail):
         folder = uuidToObject(uid, unrestricted=True)
         if folder is None:
             continue
-        parent = folder.cf_parent()
-        for cat in folder.classification_categories or parent and parent.classification_categories or []:
+        folder_cats = folder.classification_categories
+        if not folder_cats:
+            parent = folder.cf_parent()
+            if parent is not None:
+                folder_cats = parent.classification_categories
+        for cat in folder_cats or []:
             if cat not in categories:
                 categories.append(cat)
     if categories:
