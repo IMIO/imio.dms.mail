@@ -1928,6 +1928,15 @@ class TestSubscribers(unittest.TestCase, ImioTestHelpers):
         self.assertFalse(hasattr(omf, "generated"))
         self.assertFalse(hasattr(omf, "edited_by"))
 
+    def test_imiodmsfile_modified_zopeedit(self):
+        omail = get_object(oid="reponse1", ptype="dmsoutgoingmail")
+        omf = omail["1"]
+        # ZopeEdit saves the file through a WebDAV PUT
+        self.portal.REQUEST.environ["REQUEST_METHOD"] = "PUT"
+        modified(omf)
+        self.assertEqual(omf.generated, 3)
+        self.assertEqual(omf.edited_by, "siteadmin")
+
 
 class TestSignRequestSubscribers(unittest.TestCase, ImioTestHelpers):
     """Integration tests (no mock) for the sign_request event subscribers."""

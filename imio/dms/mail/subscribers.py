@@ -1872,11 +1872,14 @@ def i_annex_created(obj, event):
 
 
 def imiodmsfile_modified(obj, event):
-    """Refresh the outgoing mail view of the user who saved the file in Collabora, once its preview is rebuilt.
+    """Refresh the outgoing mail view of the user who saved the file, in Collabora or ZopeEdit (WebDAV PUT),
+    once its preview is rebuilt.
 
     ServerSentEvents handles it like an edited generated file.
     """
     request = getRequest()
-    if request is not None and COLLABORA_CALLBACK in (request.get("PATH_INFO") or ""):
+    if request is None:
+        return
+    if COLLABORA_CALLBACK in (request.get("PATH_INFO") or "") or request.get("REQUEST_METHOD") == "PUT":
         obj.generated = 3
         obj.edited_by = api.user.get_current().getId()
