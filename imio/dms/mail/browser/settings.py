@@ -1069,7 +1069,7 @@ class IImioDmsMailConfig(model.Schema):
         title=_(u"Collaborative editing with Collabora"),
         description=_(
             u"Let several users edit a document at the same time: their changes are shared and anyone's "
-            u"\"Save & Close\" saves them all. Otherwise, the others open it read-only."
+            u"« Save & Close » saves them all. Otherwise, the others open it read-only."
         ),
         default=False,
     )
@@ -1079,7 +1079,7 @@ class IImioDmsMailConfig(model.Schema):
         title=_(u"Collabora autosave"),
         description=_(
             u"Keep every save of Collabora (while editing and when leaving). Otherwise, only "
-            u"\"Save & Close\" saves and \"Cancel & Close\" drops the changes."
+            u"« Save & Close » saves and « Cancel & Close » drops the changes."
         ),
         default=False,
     )

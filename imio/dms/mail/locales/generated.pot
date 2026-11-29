@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-11-25 18:07+0000\n"
+"POT-Creation-Date: 2026-11-29 16:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Preferred-Encodings: utf-8 latin1\n"
 "Domain: imio.dms.mail\n"
 
-#: ./adapters.py:2126
+#: ./adapters.py:2141
 msgid "${count} file(s) added to session(s) ${session_ids}"
 msgstr ""
 
@@ -29,115 +29,115 @@ msgstr ""
 msgid "${files} file(s) approved on ${elements} element(s). ${skipped} element(s) skipped."
 msgstr ""
 
-#: ./browser/settings.py:1189
+#: ./browser/settings.py:1230
 msgid "${tab} tab: multiple value '${value}' in '${field}' setting !! Must be unique"
 msgstr ""
 
-#: ./browser/settings.py:1270
+#: ./browser/settings.py:1311
 msgid "${tab} tab: send_modes field must have values starting with « post », « email » or « other »"
 msgstr ""
 
-#: ./browser/settings.py:1207
+#: ./browser/settings.py:1248
 msgid "${tab} tab: unchecking '${field}' setting is not expected !!"
 msgstr ""
 
-#: ./browser/settings.py:1232
+#: ./browser/settings.py:1273
 msgid "${tab} tab: « ${field} » rule ${rule} has an invalid pattern in « ${col} »"
 msgstr ""
 
-#: ./browser/settings.py:1253
+#: ./browser/settings.py:1294
 msgid "${tab} tab: « ${field} » rule ${rule} is configured with an assigned user « ${user} » not in the corresponding treating group « ${tg} »"
 msgstr ""
 
-#: ./browser/settings.py:1240
+#: ./browser/settings.py:1281
 msgid "${tab} tab: « ${field} » rule ${rule} is configured with no values defined"
 msgstr ""
 
-#: ./browser/settings.py:1117
+#: ./browser/settings.py:1158
 msgid "${tab} tab: « ${field} », rule ${rule} applies same signer than rule ${number}."
 msgstr ""
 
-#: ./browser/settings.py:1102
+#: ./browser/settings.py:1143
 msgid "${tab} tab: « ${field} », rule ${rule} has a duplicate approver with themself."
 msgstr ""
 
-#: ./browser/settings.py:1067
+#: ./browser/settings.py:1108
 msgid "${tab} tab: « ${field} », rule ${rule} has a number 0 but a signer is set. With 0, it can only be a seal or no signature."
 msgstr ""
 
-#: ./browser/settings.py:1075
+#: ./browser/settings.py:1116
 msgid "${tab} tab: « ${field} », rule ${rule} has a seal signature but number is not 0. With a seal, it can only be 0."
 msgstr ""
 
-#: ./browser/settings.py:1091
+#: ./browser/settings.py:1132
 msgid "${tab} tab: « ${field} », rule ${rule} has a signer without userid."
 msgstr ""
 
-#: ./browser/settings.py:1333
+#: ./browser/settings.py:1374
 msgid "${tab} tab: « ${field} », rule ${rule} has an invalid date in « ${date} » field"
 msgstr ""
 
-#: ./browser/settings.py:1087
+#: ./browser/settings.py:1128
 msgid "${tab} tab: « ${field} », rule ${rule} has an invalid signer."
 msgstr ""
 
-#: ./browser/settings.py:1320
+#: ./browser/settings.py:1361
 msgid "${tab} tab: « ${field} », rule ${rule} has no signer or substitute defined."
 msgstr ""
 
-#: ./browser/settings.py:1312
+#: ./browser/settings.py:1353
 msgid "${tab} tab: « ${field} », rule ${rule} has the same signer and substitute."
 msgstr ""
 
-#: ./browser/settings.py:1096
+#: ./browser/settings.py:1137
 msgid "${tab} tab: « ${field} », rule ${rule} must have at least one approving if electronic signature is enabled."
 msgstr ""
 
-#: ./browser/settings.py:1059
+#: ./browser/settings.py:1100
 msgid "${tab} tab: « ${field} », rule ${rule} must have electronic signature enabled."
 msgstr ""
 
-#: ./browser/settings.py:1352
+#: ./browser/settings.py:1393
 msgid "${tab} tab: « ${field} », rule ${rule}, date « ${until} » must be higher or equal to today"
 msgstr ""
 
-#: ./browser/settings.py:1343
+#: ./browser/settings.py:1384
 msgid "${tab} tab: « ${field} », rule ${rule}, date « ${until} » must be higher or equal to « ${from} »"
 msgstr ""
 
-#: ./browser/settings.py:1144
+#: ./browser/settings.py:1185
 msgid "${tab} tab: « ${field} », rules ${number} and ${rule} give the same approver (${userid}) to two different signers."
 msgstr ""
 
-#: ./browser/views.py:69
+#: ./browser/views.py:86
 msgid "${title}: create from template"
 msgstr ""
 
-#: ./browser/settings.py:737
+#: ./browser/settings.py:738
 msgid "${type} creating group"
 msgstr ""
 
-#: ./browser/settings.py:665
+#: ./browser/settings.py:666
 msgid "${type} fields display"
 msgstr ""
 
-#: ./browser/settings.py:709
+#: ./browser/settings.py:710
 msgid "${type} routing"
 msgstr ""
 
-#: ./browser/settings.py:847
+#: ./browser/settings.py:848
 msgid "${type} signer substitutes"
 msgstr ""
 
-#: ./browser/settings.py:863
+#: ./browser/settings.py:864
 msgid "${type} signers rules"
 msgstr ""
 
-#: ./browser/settings.py:723
+#: ./browser/settings.py:724
 msgid "${type} state set"
 msgstr ""
 
-#: ./browser/settings.py:316
+#: ./browser/settings.py:317
 #: ./content/behaviors.py:136
 msgid "* No signature"
 msgstr ""
@@ -146,7 +146,7 @@ msgstr ""
 msgid "* No validation"
 msgstr ""
 
-#: ./browser/settings.py:317
+#: ./browser/settings.py:318
 msgid "* Seal signature"
 msgstr ""
 
@@ -154,43 +154,43 @@ msgstr ""
 msgid "* Themself"
 msgstr ""
 
-#: ./setuphandlers.py:3298
+#: ./setuphandlers.py:3316
 msgid "1 Contacts audit"
 msgstr ""
 
-#: ./setuphandlers.py:3294
+#: ./setuphandlers.py:3311
 msgid "1 Duplicate contacts management"
 msgstr ""
 
-#: ./setuphandlers.py:3296
+#: ./setuphandlers.py:3314
 msgid "1 Folders creators"
 msgstr ""
 
-#: ./setuphandlers.py:3281
+#: ./setuphandlers.py:3298
 msgid "1 General manager"
 msgstr ""
 
-#: ./setuphandlers.py:3274
+#: ./setuphandlers.py:3291
 msgid "1 IM encoders"
 msgstr ""
 
-#: ./setuphandlers.py:3288
+#: ./setuphandlers.py:3305
 msgid "1 OM dispatch"
 msgstr ""
 
-#: ./setuphandlers.py:3304
+#: ./setuphandlers.py:3322
 msgid "2 External signing watchers"
 msgstr ""
 
-#: ./setuphandlers.py:3300
+#: ./setuphandlers.py:3318
 msgid "2 IM global readers"
 msgstr ""
 
-#: ./setuphandlers.py:3302
+#: ./setuphandlers.py:3320
 msgid "2 OM global readers"
 msgstr ""
 
-#: ./subscribers.py:1331
+#: ./subscribers.py:1336
 msgid "<a href=\"${url}\" target=\"_blank\">Linked groups</a> : ${list}"
 msgstr ""
 
@@ -202,23 +202,23 @@ msgstr ""
 msgid "A signer is missing at position: ${positions} !"
 msgstr ""
 
-#: ./adapters.py:1847
+#: ./adapters.py:1862
 msgid "A signing session has been created: ${msg}."
 msgstr ""
 
-#: ./browser/settings.py:998
+#: ./browser/settings.py:999
 msgid "A user can see all mail titles linked to a contact."
 msgstr ""
 
-#: ./browser/settings.py:531
+#: ./browser/settings.py:532
 msgid "Absent signer"
 msgstr ""
 
-#: ./browser/settings.py:679
+#: ./browser/settings.py:680
 msgid "Activate group encoder"
 msgstr ""
 
-#: ./browser/settings.py:606
+#: ./browser/settings.py:607
 msgid "Active"
 msgstr ""
 
@@ -246,19 +246,19 @@ msgstr ""
 msgid "Adds text field for data transfer"
 msgstr ""
 
-#: ./browser/settings.py:457
+#: ./browser/settings.py:458
 msgid "Affected groups for this rule."
 msgstr ""
 
-#: ./browser/settings.py:469
+#: ./browser/settings.py:470
 msgid "Affected mail types for this rule."
 msgstr ""
 
-#: ./browser/settings.py:477
+#: ./browser/settings.py:478
 msgid "Affected send modes for this rule."
 msgstr ""
 
-#: ./browser/settings.py:224
+#: ./browser/settings.py:225
 msgid "Agent"
 msgstr ""
 
@@ -266,15 +266,15 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: ./setuphandlers.py:2964
+#: ./setuphandlers.py:2981
 msgid "All contacts export"
 msgstr ""
 
-#: ./browser/settings.py:811
+#: ./browser/settings.py:812
 msgid "Allowed file formats for electronic signature"
 msgstr ""
 
-#: ./browser/settings.py:802
+#: ./browser/settings.py:803
 msgid "Allowed main file formats"
 msgstr ""
 
@@ -290,7 +290,7 @@ msgstr ""
 msgid "Annex"
 msgstr ""
 
-#: ./setuphandlers.py:610
+#: ./setuphandlers.py:627
 msgid "Annexes Types"
 msgstr ""
 
@@ -310,7 +310,7 @@ msgstr ""
 msgid "Approving too many files at once may take a long time"
 msgstr ""
 
-#: ./browser/settings.py:439
+#: ./browser/settings.py:440
 #: ./content/behaviors.py:168
 #: ./profiles/default/registry.xml
 msgid "Approvings"
@@ -320,27 +320,27 @@ msgstr ""
 msgid "Assign"
 msgstr ""
 
-#: ./browser/settings.py:563
+#: ./browser/settings.py:564
 msgid "Assigned user always mandatory"
 msgstr ""
 
-#: ./browser/settings.py:640
+#: ./browser/settings.py:641
 msgid "Assigned user check"
 msgstr ""
 
-#: ./browser/settings.py:562
+#: ./browser/settings.py:563
 msgid "Assigned user mandatory only if there is a n+1 validation"
 msgstr ""
 
-#: ./browser/settings.py:378
+#: ./browser/settings.py:379
 msgid "Assigned user value"
 msgstr ""
 
-#: ./adapters.py:2080
+#: ./adapters.py:2095
 msgid "Bad scan_id for file uid ${uid}"
 msgstr ""
 
-#: ./setuphandlers.py:3094
+#: ./setuphandlers.py:3111
 msgid "Base template"
 msgstr ""
 
@@ -388,11 +388,15 @@ msgstr ""
 msgid "Can choose possible usages (on held position)"
 msgstr ""
 
-#: ./adapters.py:2095
+#: ./browser/templates/collabora_edit.pt:66
+msgid "Cancel & Close"
+msgstr ""
+
+#: ./adapters.py:2110
 msgid "Cannot split odt file uid ${uid}"
 msgstr ""
 
-#: ./browser/views.py:265
+#: ./browser/views.py:288
 msgid "Cannot use localhost as smtp"
 msgstr ""
 
@@ -400,29 +404,29 @@ msgstr ""
 msgid "Category to apply on generated documents from this template."
 msgstr ""
 
-#: ./browser/views.py:617
+#: ./browser/views.py:640
 msgid "Changes saved."
 msgstr ""
 
-#: ./browser/settings.py:648
+#: ./browser/settings.py:649
 msgid "Check if the incoming mail 'original mail date' field must be required."
 msgstr ""
 
-#: ./browser/settings.py:641
+#: ./browser/settings.py:642
 msgid "Check if there is an assigned user before proposing incoming mail to an agent."
 msgstr ""
 
-#: ./browser/settings.py:236
+#: ./browser/settings.py:237
 #: ./content/behaviors.py:135
 #: ./vocabularies.py:208
 msgid "Choose a value !"
 msgstr ""
 
-#: ./browser/views.py:74
+#: ./browser/views.py:91
 msgid "Choose this template"
 msgstr ""
 
-#: ./browser/settings.py:924
+#: ./browser/settings.py:925
 msgid "Close outgoing mail on email send"
 msgstr ""
 
@@ -430,19 +434,27 @@ msgstr ""
 msgid "Close the exported elements?"
 msgstr ""
 
-#: ./setuphandlers.py:2868
+#: ./browser/settings.py:1079
+msgid "Collabora autosave"
+msgstr ""
+
+#: ./browser/settings.py:1069
+msgid "Collaborative editing with Collabora"
+msgstr ""
+
+#: ./setuphandlers.py:2885
 msgid "Common templates"
 msgstr ""
 
-#: ./browser/settings.py:710
+#: ./browser/settings.py:711
 msgid "Configure routing rules carefully. You can order with arrows. Only first matched rule is used."
 msgstr ""
 
-#: ./browser/settings.py:724
+#: ./browser/settings.py:725
 msgid "Configure state rules carefully. You can order with arrows. Only first matched rule is used."
 msgstr ""
 
-#: ./browser/settings.py:666
+#: ./browser/settings.py:667
 msgid "Configure this carefully. You can order with arrows."
 msgstr ""
 
@@ -451,24 +463,24 @@ msgid "Conflicting signer rules: ${template} is being used out of ${templates}"
 msgstr ""
 
 #: ./migrations/migrate_to_2_1.py:418
-#: ./setuphandlers.py:421
+#: ./setuphandlers.py:438
 msgid "Contact list searches"
 msgstr ""
 
 #: ./migrations/migrate_to_2_1.py:418
-#: ./setuphandlers.py:421
+#: ./setuphandlers.py:438
 msgid "Contact lists"
 msgstr ""
 
-#: ./browser/settings.py:996
+#: ./browser/settings.py:997
 msgid "Contacts"
 msgstr ""
 
-#: ./setuphandlers.py:2994
+#: ./setuphandlers.py:3011
 msgid "Contacts audit"
 msgstr ""
 
-#: ./browser/settings.py:1041
+#: ./browser/settings.py:1046
 msgid "Converting the files to PDF can take a few seconds per file. 0 means no limit."
 msgstr ""
 
@@ -476,20 +488,20 @@ msgstr ""
 msgid "Create from template"
 msgstr ""
 
-#: ./browser/settings.py:742
+#: ./browser/settings.py:743
 #: ./content/behaviors.py:51
 msgid "Creating group"
 msgstr ""
 
-#: ./browser/settings.py:408
+#: ./browser/settings.py:409
 msgid "Creating group value"
 msgstr ""
 
-#: ./utils.py:935
+#: ./utils.py:939
 msgid "Creating groups : to be used in kofax index"
 msgstr ""
 
-#: ./browser/settings.py:1899
+#: ./browser/settings.py:1940
 msgid "Current product version"
 msgstr ""
 
@@ -501,7 +513,7 @@ msgstr ""
 msgid "Data transfer"
 msgstr ""
 
-#: ./browser/settings.py:935
+#: ./browser/settings.py:936
 msgid "Default bcc emails"
 msgstr ""
 
@@ -517,7 +529,7 @@ msgstr ""
 msgid "Define default content category"
 msgstr ""
 
-#: ./browser/settings.py:848
+#: ./browser/settings.py:849
 msgid "Defines substitute signers when a default signer is absent. Rules are read in order; for each signer the first match is used, next ones are ignored. Dates with format YYYY/MM/DD."
 msgstr ""
 
@@ -525,11 +537,11 @@ msgstr ""
 msgid "Deliberation"
 msgstr ""
 
-#: ./browser/settings.py:1903
+#: ./browser/settings.py:1944
 msgid "Displayed first level tabs"
 msgstr ""
 
-#: ./browser/settings.py:605
+#: ./browser/settings.py:606
 msgid "Displayed title"
 msgstr ""
 
@@ -553,23 +565,23 @@ msgstr ""
 msgid "Dms Sign Request Signers"
 msgstr ""
 
-#: ./browser/settings.py:835
+#: ./browser/settings.py:836
 msgid "Do mailing for each postal sending type."
 msgstr ""
 
-#: ./browser/settings.py:1887
+#: ./browser/settings.py:1928
 msgid "Document viewer preservation date"
 msgstr ""
 
-#: ./browser/settings.py:1883
+#: ./browser/settings.py:1924
 msgid "Document viewer preservation days number"
 msgstr ""
 
-#: ./setuphandlers.py:3043
+#: ./setuphandlers.py:3060
 msgid "Download barcode subtemplate"
 msgstr ""
 
-#: ./browser/settings.py:653
+#: ./browser/settings.py:654
 msgid "Due date extension"
 msgstr ""
 
@@ -577,12 +589,16 @@ msgstr ""
 msgid "E-signature or seal set, or already signed"
 msgstr ""
 
-#: ./browser/settings.py:449
+#: ./browser/settings.py:1062
+msgid "Edit with Collabora"
+msgstr ""
+
+#: ./browser/settings.py:450
 #: ./content/behaviors.py:178
 msgid "Editor"
 msgstr ""
 
-#: ./browser/settings.py:433
+#: ./browser/settings.py:434
 #: ./content/behaviors.py:218
 msgid "Electronic signature"
 msgstr ""
@@ -591,40 +607,44 @@ msgstr ""
 msgid "Element is electronically signed"
 msgstr ""
 
-#: ./setuphandlers.py:3196
+#: ./setuphandlers.py:3213
 msgid "Email general template"
 msgstr ""
 
-#: ./browser/settings.py:943
+#: ./browser/settings.py:944
 msgid "Email signature model"
 msgstr ""
 
-#: ./browser/settings.py:919
+#: ./browser/settings.py:920
 msgid "Enable edition of service email templates for encoder"
 msgstr ""
 
-#: ./browser/settings.py:822
+#: ./browser/settings.py:823
 msgid "Enable edition of service office templates for encoder"
 msgstr ""
 
-#: ./browser/settings.py:450
+#: ./browser/settings.py:451
 #: ./content/behaviors.py:179
 msgid "Enable edition when approving."
 msgstr ""
 
-#: ./browser/settings.py:434
+#: ./browser/settings.py:435
 msgid "Enable electronic signature for this document."
+msgstr ""
+
+#: ./browser/settings.py:1063
+msgid "Enable for online editing of documents. Disable to use ZopeEdit."
 msgstr ""
 
 #: ./profiles/default/registry.xml
 msgid "Enabled"
 msgstr ""
 
-#: ./setuphandlers.py:3037
+#: ./setuphandlers.py:3054
 msgid "Ending template"
 msgstr ""
 
-#: ./browser/settings.py:355
+#: ./browser/settings.py:356
 msgid "Enter a regex pattern"
 msgstr ""
 
@@ -644,27 +664,27 @@ msgstr ""
 msgid "Export to zip"
 msgstr ""
 
-#: ./setuphandlers.py:2979
+#: ./setuphandlers.py:2996
 msgid "Export users and groups"
 msgstr ""
 
-#: ./browser/settings.py:654
+#: ./browser/settings.py:655
 msgid "Extends the due date by a number of days. 0 means no due date will be set by default."
 msgstr ""
 
-#: ./browser/settings.py:668
+#: ./browser/settings.py:669
 msgid "Field"
 msgstr ""
 
-#: ./browser/settings.py:173
+#: ./browser/settings.py:174
 msgid "Field name"
 msgstr ""
 
-#: ./adapters.py:2088
+#: ./adapters.py:2103
 msgid "File '${file}' cannot be split for signing: ${error}."
 msgstr ""
 
-#: ./adapters.py:2073
+#: ./adapters.py:2088
 msgid "File '${file}' has no or a wrong scan id, it cannot be added to sign session."
 msgstr ""
 
@@ -672,7 +692,11 @@ msgstr ""
 msgid "File name"
 msgstr ""
 
-#: ./browser/settings.py:569
+#: ./browser/settings.py:1053
+msgid "Fill empty classification categories from folders"
+msgstr ""
+
+#: ./browser/settings.py:570
 msgid "Firstname Lastname"
 msgstr ""
 
@@ -681,8 +705,8 @@ msgstr ""
 msgid "Folders"
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:290
-#: ./setuphandlers.py:642
+#: ./migrations/migrate_to_3_1.py:295
+#: ./setuphandlers.py:659
 msgid "Folders Appendix Files"
 msgstr ""
 
@@ -690,27 +714,27 @@ msgstr ""
 msgid "Folders searches"
 msgstr ""
 
-#: ./browser/settings.py:253
+#: ./browser/settings.py:254
 msgid "Following held position"
 msgstr ""
 
-#: ./browser/settings.py:280
+#: ./browser/settings.py:281
 msgid "Following treating group"
 msgstr ""
 
-#: ./setuphandlers.py:3025
+#: ./setuphandlers.py:3042
 msgid "Footer template"
 msgstr ""
 
-#: ./browser/settings.py:347
+#: ./browser/settings.py:348
 msgid "Forward Type"
 msgstr ""
 
-#: ./browser/settings.py:252
+#: ./browser/settings.py:253
 msgid "From primary organization"
 msgstr ""
 
-#: ./browser/settings.py:929
+#: ./browser/settings.py:930
 msgid "From where to get sender default email"
 msgstr ""
 
@@ -718,57 +742,57 @@ msgstr ""
 msgid "Full documentation"
 msgstr ""
 
-#: ./browser/settings.py:1015
+#: ./browser/settings.py:1016
 msgid "General config tab"
 msgstr ""
 
-#: ./browser/settings.py:1024
+#: ./browser/settings.py:1029
 msgid "Groups hidden in dashboards filter"
 msgstr ""
 
-#: ./setuphandlers.py:3019
+#: ./setuphandlers.py:3036
 msgid "Header template"
 msgstr ""
 
 #: ./migrations/migrate_to_2_1.py:402
-#: ./setuphandlers.py:405
+#: ./setuphandlers.py:422
 msgid "Held positions"
 msgstr ""
 
 #: ./migrations/migrate_to_2_1.py:402
-#: ./setuphandlers.py:405
+#: ./setuphandlers.py:422
 msgid "Held positions searches"
 msgstr ""
 
-#: ./browser/settings.py:265
+#: ./browser/settings.py:266
 msgid "Highest N+ level, or agent"
 msgstr ""
 
-#: ./testing.zcml:42
+#: ./testing.zcml:43
 msgid "Imio Dms Mail testing profile"
 msgstr ""
 
-#: ./setuphandlers.py:681
+#: ./setuphandlers.py:698
 msgid "Incoming Appendix File"
 msgstr ""
 
-#: ./setuphandlers.py:648
+#: ./setuphandlers.py:665
 msgid "Incoming Appendix Files"
 msgstr ""
 
-#: ./setuphandlers.py:679
+#: ./setuphandlers.py:696
 msgid "Incoming DMS File"
 msgstr ""
 
-#: ./setuphandlers.py:645
+#: ./setuphandlers.py:662
 msgid "Incoming DMS Files"
 msgstr ""
 
-#: ./browser/settings.py:705
+#: ./browser/settings.py:706
 msgid "Incoming email"
 msgstr ""
 
-#: ./browser/settings.py:616
+#: ./browser/settings.py:617
 msgid "Incoming mail"
 msgstr ""
 
@@ -781,16 +805,16 @@ msgid "Incoming mail listing"
 msgstr ""
 
 #: ./migrations/migrate_to_1_0.py:70
-#: ./setuphandlers.py:254
+#: ./setuphandlers.py:271
 msgid "Incoming mail searches"
 msgstr ""
 
 #: ./migrations/migrate_to_1_0.py:70
-#: ./setuphandlers.py:254
+#: ./setuphandlers.py:271
 msgid "Incoming mails"
 msgstr ""
 
-#: ./browser/settings.py:1891
+#: ./browser/settings.py:1932
 msgid "Incoming mails folder period (month, week, day)"
 msgstr ""
 
@@ -802,7 +826,7 @@ msgstr ""
 msgid "Internal Reference Number"
 msgstr ""
 
-#: ./setuphandlers.py:3031
+#: ./setuphandlers.py:3048
 msgid "Intro template"
 msgstr ""
 
@@ -814,7 +838,11 @@ msgstr ""
 msgid "Invoice"
 msgstr ""
 
-#: ./browser/settings.py:570
+#: ./browser/settings.py:1080
+msgid "Keep every save of Collabora (while editing and when leaving). Otherwise, only « Save & Close » saves and « Cancel & Close » drops the changes."
+msgstr ""
+
+#: ./browser/settings.py:571
 msgid "Lastname Firstname"
 msgstr ""
 
@@ -822,11 +850,15 @@ msgstr ""
 msgid "Legal advice"
 msgstr ""
 
+#: ./browser/settings.py:1070
+msgid "Let several users edit a document at the same time: their changes are shared and anyone's « Save & Close » saves them all. Otherwise, the others open it read-only."
+msgstr ""
+
 #: ./browser/export_to_pdf.py:208
 msgid "LibreOffice server ${server} does not answer on port(s) ${ports}: odt and docx files cannot be converted."
 msgstr ""
 
-#: ./subscribers.py:1358
+#: ./subscribers.py:1363
 msgid "Linked objects: ${list}"
 msgstr ""
 
@@ -834,32 +866,32 @@ msgstr ""
 msgid "List of users who have to sign this document"
 msgstr ""
 
-#: ./browser/settings.py:266
+#: ./browser/settings.py:267
 msgid "Lowest N+ level, or agent"
 msgstr ""
 
-#: ./setuphandlers.py:2916
+#: ./setuphandlers.py:2933
 msgid "Mail listing template"
 msgstr ""
 
-#: ./setuphandlers.py:2932
+#: ./setuphandlers.py:2949
 msgid "Mail listing template sheet"
 msgstr ""
 
-#: ./setuphandlers.py:2948
+#: ./setuphandlers.py:2965
 msgid "Mail listing template sheet with details"
 msgstr ""
 
-#: ./browser/settings.py:468
+#: ./browser/settings.py:469
 #: ./dmsmail.py:250
 msgid "Mail type"
 msgstr ""
 
-#: ./setuphandlers.py:3049
+#: ./setuphandlers.py:3066
 msgid "Mailing template"
 msgstr ""
 
-#: ./browser/settings.py:1040
+#: ./browser/settings.py:1045
 msgid "Maximum number of elements per batch approval"
 msgstr ""
 
@@ -867,7 +899,7 @@ msgstr ""
 msgid "Member Area"
 msgstr ""
 
-#: ./browser/settings.py:167
+#: ./browser/settings.py:168
 msgid "Microsoft Word Document (.docx)"
 msgstr ""
 
@@ -875,7 +907,7 @@ msgstr ""
 msgid "Multiple annexes"
 msgstr ""
 
-#: ./browser/settings.py:561
+#: ./browser/settings.py:562
 msgid "No check"
 msgstr ""
 
@@ -883,7 +915,7 @@ msgstr ""
 msgid "No file to print"
 msgstr ""
 
-#: ./adapters.py:2046
+#: ./adapters.py:2061
 msgid "No files"
 msgstr ""
 
@@ -899,7 +931,7 @@ msgstr ""
 msgid "None of the selected mails can be batch approved: only a signer approving for themself can."
 msgstr ""
 
-#: ./adapters.py:2049
+#: ./adapters.py:2064
 msgid "Not all files approved"
 msgstr ""
 
@@ -907,7 +939,7 @@ msgstr ""
 msgid "Not signed"
 msgstr ""
 
-#: ./browser/settings.py:418
+#: ./browser/settings.py:419
 #: ./content/behaviors.py:154
 msgid "Number"
 msgstr ""
@@ -916,15 +948,15 @@ msgstr ""
 msgid "Number of next signing request"
 msgstr ""
 
-#: ./browser/settings.py:1002
+#: ./browser/settings.py:1003
 msgid "ONCE ACTIVATED, THIS OPTION CAN'T BE EASILY UNDONE !! <br />When activating this option, a group encoder function is added in the configuration, a new field is added to the contact form to choose the creating group and permissions are given to the selected creating group. Contacts are then separately handled following the creating groups. <br />This option can be combined with the mail creating group option."
 msgstr ""
 
-#: ./browser/settings.py:680
+#: ./browser/settings.py:681
 msgid "ONCE ACTIVATED, THIS OPTION CAN'T BE EASILY UNDONE !! <br />When activating this option, a group encoder function is added in the configuration, a new field is added to the mail form to choose the creating group and permissions are given to the selected creating group. Mails are then separately handled following the creating groups. <br />The creating group can be preset in scanning program. It's then possible to have multiple scanners and separated 'encoder' groups. The list of 'encoder' groups, can be generated to be used in 'scanner program'."
 msgstr ""
 
-#: ./browser/settings.py:631
+#: ./browser/settings.py:632
 msgid "Once created and used, value doesn't be changed anymore. None can be used for a 'choose' value."
 msgstr ""
 
@@ -932,17 +964,17 @@ msgstr ""
 msgid "Only sent by email"
 msgstr ""
 
-#: ./browser/settings.py:165
+#: ./browser/settings.py:166
 msgid "OpenDocument Text (.odt)"
 msgstr ""
 
 #: ./migrations/migrate_to_2_1.py:390
-#: ./setuphandlers.py:393
+#: ./setuphandlers.py:410
 msgid "Organizations"
 msgstr ""
 
 #: ./migrations/migrate_to_2_1.py:390
-#: ./setuphandlers.py:393
+#: ./setuphandlers.py:410
 msgid "Organizations searches"
 msgstr ""
 
@@ -950,11 +982,11 @@ msgstr ""
 msgid "Original document in service"
 msgstr ""
 
-#: ./browser/settings.py:360
+#: ./browser/settings.py:361
 msgid "Original email pattern"
 msgstr ""
 
-#: ./browser/settings.py:647
+#: ./browser/settings.py:648
 msgid "Original mail date requirement"
 msgstr ""
 
@@ -962,19 +994,19 @@ msgstr ""
 msgid "Original sender email"
 msgstr ""
 
-#: ./setuphandlers.py:690
+#: ./setuphandlers.py:707
 msgid "Outgoing Appendix File"
 msgstr ""
 
-#: ./setuphandlers.py:654
+#: ./setuphandlers.py:671
 msgid "Outgoing Appendix Files"
 msgstr ""
 
-#: ./setuphandlers.py:685
+#: ./setuphandlers.py:702
 msgid "Outgoing DMS File"
 msgstr ""
 
-#: ./setuphandlers.py:651
+#: ./setuphandlers.py:668
 msgid "Outgoing DMS Files"
 msgstr ""
 
@@ -984,66 +1016,66 @@ msgstr ""
 msgid "Outgoing Date"
 msgstr ""
 
-#: ./setuphandlers.py:688
+#: ./setuphandlers.py:705
 msgid "Outgoing Scanned DMS File"
 msgstr ""
 
-#: ./setuphandlers.py:692
+#: ./setuphandlers.py:709
 msgid "Outgoing Signable Appendix File"
 msgstr ""
 
-#: ./browser/settings.py:907
-#: ./setuphandlers.py:3176
+#: ./browser/settings.py:908
+#: ./setuphandlers.py:3193
 msgid "Outgoing email"
 msgstr ""
 
-#: ./browser/settings.py:755
+#: ./browser/settings.py:756
 #: ./migrations/migrate_to_0_2.py:126
-#: ./setuphandlers.py:2867
+#: ./setuphandlers.py:2884
 msgid "Outgoing mail"
 msgstr ""
 
 #: ./migrations/migrate_to_2_0.py:259
-#: ./setuphandlers.py:282
+#: ./setuphandlers.py:299
 msgid "Outgoing mail searches"
 msgstr ""
 
 #: ./migrations/migrate_to_2_0.py:259
-#: ./setuphandlers.py:282
+#: ./setuphandlers.py:299
 msgid "Outgoing mails"
 msgstr ""
 
-#: ./browser/settings.py:1895
+#: ./browser/settings.py:1936
 msgid "Outgoing mails folder period (month, week, day)"
 msgstr ""
 
-#: ./browser/settings.py:166
+#: ./browser/settings.py:167
 msgid "PDF Document (.pdf)"
 msgstr ""
 
-#: ./browser/views.py:703
+#: ./browser/views.py:726
 msgid "Permission denied to rename «${title}»."
 msgstr ""
 
-#: ./setuphandlers.py:1953
+#: ./setuphandlers.py:1970
 msgid "Personnel"
 msgstr ""
 
-#: ./setuphandlers.py:1953
+#: ./setuphandlers.py:1970
 msgid "Personnel searches"
 msgstr ""
 
 #: ./migrations/migrate_to_2_1.py:410
-#: ./setuphandlers.py:413
+#: ./setuphandlers.py:430
 msgid "Persons"
 msgstr ""
 
 #: ./migrations/migrate_to_2_1.py:410
-#: ./setuphandlers.py:413
+#: ./setuphandlers.py:430
 msgid "Persons searches"
 msgstr ""
 
-#: ./browser/views.py:716
+#: ./browser/views.py:739
 msgid "Please provide a title."
 msgstr ""
 
@@ -1051,7 +1083,7 @@ msgstr ""
 msgid "Please update manually ${type} local roles for creating_group !"
 msgstr ""
 
-#: ./browser/settings.py:834
+#: ./browser/settings.py:835
 msgid "Post mailing"
 msgstr ""
 
@@ -1063,11 +1095,11 @@ msgstr ""
 msgid "Put the exported elements to signature?"
 msgstr ""
 
-#: ./browser/settings.py:178
+#: ./browser/settings.py:179
 msgid "Read TAL condition"
 msgstr ""
 
-#: ./setuphandlers.py:3115
+#: ./setuphandlers.py:3132
 msgid "Receipt template"
 msgstr ""
 
@@ -1080,7 +1112,7 @@ msgstr ""
 msgid "Refresh tab count"
 msgstr ""
 
-#: ./browser/settings.py:426
+#: ./browser/settings.py:427
 #: ./content/behaviors.py:162
 msgid "Related userid will be the signer. Position name of the held position will be used."
 msgstr ""
@@ -1101,17 +1133,17 @@ msgstr ""
 msgid "Reply to ${ref}"
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:602
-#: ./setuphandlers.py:311
+#: ./migrations/migrate_to_3_1.py:607
+#: ./setuphandlers.py:328
 msgid "Requests"
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:602
-#: ./setuphandlers.py:311
+#: ./migrations/migrate_to_3_1.py:607
+#: ./setuphandlers.py:328
 msgid "Requests searches"
 msgstr ""
 
-#: ./browser/settings.py:799
+#: ./browser/settings.py:800
 msgid "Response prefix"
 msgstr ""
 
@@ -1119,15 +1151,19 @@ msgstr ""
 msgid "Response: "
 msgstr ""
 
-#: ./browser/settings.py:713
+#: ./browser/settings.py:714
 msgid "Routing"
 msgstr ""
 
-#: ./browser/settings.py:864
+#: ./browser/settings.py:865
 msgid "Rules are read in order. Conditions must be left empty if not relevant."
 msgstr ""
 
-#: ./setuphandlers.py:3268
+#: ./browser/templates/collabora_edit.pt:85
+msgid "Saving..."
+msgstr ""
+
+#: ./setuphandlers.py:3285
 msgid "Scanner"
 msgstr ""
 
@@ -1135,11 +1171,11 @@ msgstr ""
 msgid "Seal"
 msgstr ""
 
-#: ./subscribers.py:460
+#: ./subscribers.py:465
 msgid "Seal code must be defined in eSign settings before sending session"
 msgstr ""
 
-#: ./subscribers.py:466
+#: ./subscribers.py:471
 msgid "Seal email must be defined in eSign settings before sending session"
 msgstr ""
 
@@ -1147,7 +1183,7 @@ msgstr ""
 msgid "Select multiple values (CTRL+click)"
 msgstr ""
 
-#: ./browser/settings.py:1904
+#: ./browser/settings.py:1945
 msgid "Select tabs to show in navigation."
 msgstr ""
 
@@ -1155,15 +1191,15 @@ msgstr ""
 msgid "Send email"
 msgstr ""
 
-#: ./browser/settings.py:926
+#: ./browser/settings.py:927
 msgid "Send email with sender as reply to"
 msgstr ""
 
-#: ./browser/settings.py:476
+#: ./browser/settings.py:477
 msgid "Send mode"
 msgstr ""
 
-#: ./browser/settings.py:693
+#: ./browser/settings.py:694
 #: ./dmsmail.py:259
 msgid "Send modes"
 msgstr ""
@@ -1173,35 +1209,35 @@ msgstr ""
 msgid "Sender"
 msgstr ""
 
-#: ./browser/settings.py:590
+#: ./browser/settings.py:591
 msgid "Sender held position email is used"
 msgstr ""
 
-#: ./browser/settings.py:591
+#: ./browser/settings.py:592
 msgid "Sender held position service email is used"
 msgstr ""
 
-#: ./browser/settings.py:819
+#: ./browser/settings.py:820
 msgid "Sender list is sorted on firstname"
 msgstr ""
 
-#: ./browser/settings.py:225
+#: ./browser/settings.py:226
 msgid "Server"
 msgstr ""
 
-#: ./browser/settings.py:237
+#: ./browser/settings.py:238
 msgid "Set None"
 msgstr ""
 
-#: ./setuphandlers.py:695
+#: ./setuphandlers.py:712
 msgid "Sign Request Appendix File"
 msgstr ""
 
-#: ./setuphandlers.py:657
+#: ./setuphandlers.py:674
 msgid "Sign Request Appendix Files"
 msgstr ""
 
-#: ./browser/settings.py:425
+#: ./browser/settings.py:426
 #: ./content/behaviors.py:161
 #: ./vocabularies.py:134
 msgid "Signer"
@@ -1211,33 +1247,33 @@ msgstr ""
 msgid "Signer line ${nb} has a duplicate approver with themself."
 msgstr ""
 
-#: ./browser/settings.py:419
+#: ./browser/settings.py:420
 #: ./content/behaviors.py:155
 msgid "Signer number on the document."
 msgstr ""
 
-#: ./browser/settings.py:1052
+#: ./browser/settings.py:1093
 msgid "Signer rules"
 msgstr ""
 
-#: ./browser/settings.py:1314
+#: ./browser/settings.py:1355
 msgid "Signer substitutes"
 msgstr ""
 
-#: ./browser/documentgenerator.py:862
+#: ./browser/documentgenerator.py:861
 #: ./content/behaviors.py:199
 msgid "Signers"
 msgstr ""
 
-#: ./browser/settings.py:583
+#: ./browser/settings.py:584
 msgid "Signers are defined from signer rules, falling back to the mail template"
 msgstr ""
 
-#: ./browser/settings.py:579
+#: ./browser/settings.py:580
 msgid "Signers are defined from the mail template, falling back to signer rules"
 msgstr ""
 
-#: ./browser/settings.py:576
+#: ./browser/settings.py:577
 msgid "Signers are only defined from signer rules"
 msgstr ""
 
@@ -1249,7 +1285,7 @@ msgstr ""
 msgid "Signers defined via sub template: ${template}"
 msgstr ""
 
-#: ./browser/settings.py:840
+#: ./browser/settings.py:841
 msgid "Signers set origin"
 msgstr ""
 
@@ -1258,7 +1294,7 @@ msgid "Signing fieldset"
 msgstr ""
 
 #: ./browser/mailcontentsettings.py:31
-#: ./browser/settings.py:951
+#: ./browser/settings.py:952
 msgid "Signing request"
 msgstr ""
 
@@ -1270,23 +1306,23 @@ msgstr ""
 msgid "Single steps profile for imio.dms.mail"
 msgstr ""
 
-#: ./browser/settings.py:727
+#: ./browser/settings.py:728
 msgid "State"
 msgstr ""
 
-#: ./browser/settings.py:399
+#: ./browser/settings.py:400
 msgid "State value"
 msgstr ""
 
-#: ./browser/settings.py:660
+#: ./browser/settings.py:661
 msgid "States for which to display remark icon"
 msgstr ""
 
-#: ./browser/settings.py:604
+#: ./browser/settings.py:605
 msgid "Stored value/id"
 msgstr ""
 
-#: ./setuphandlers.py:3011
+#: ./setuphandlers.py:3028
 msgid "Style template"
 msgstr ""
 
@@ -1294,35 +1330,35 @@ msgstr ""
 msgid "Subfolder files in a directory by subfolder?"
 msgstr ""
 
-#: ./browser/settings.py:851
+#: ./browser/settings.py:852
 msgid "Substitute"
 msgstr ""
 
-#: ./browser/settings.py:548
+#: ./browser/settings.py:549
 msgid "Substitute active from date. Format: YYYY/MM/DD."
 msgstr ""
 
-#: ./browser/settings.py:554
+#: ./browser/settings.py:555
 msgid "Substitute active until date. Format: YYYY/MM/DD."
 msgstr ""
 
-#: ./browser/settings.py:539
+#: ./browser/settings.py:540
 msgid "Substitute signer"
 msgstr ""
 
-#: ./browser/settings.py:944
+#: ./browser/settings.py:945
 msgid "TAL compliant with variables: view, context, user, dghv, sender, request and modules."
 msgstr ""
 
-#: ./browser/settings.py:484
+#: ./browser/settings.py:485
 msgid "TAL condition"
 msgstr ""
 
-#: ./browser/settings.py:366
+#: ./browser/settings.py:367
 msgid "TAL condition 1"
 msgstr ""
 
-#: ./browser/settings.py:384
+#: ./browser/settings.py:385
 msgid "TAL condition 2"
 msgstr ""
 
@@ -1332,13 +1368,13 @@ msgstr ""
 
 #: ./migrations/migrate_to_1_0.py:80
 #: ./migrations/migrate_to_2_0.py:110
-#: ./setuphandlers.py:336
+#: ./setuphandlers.py:353
 msgid "Tasks"
 msgstr ""
 
 #: ./migrations/migrate_to_1_0.py:80
 #: ./migrations/migrate_to_2_0.py:114
-#: ./setuphandlers.py:336
+#: ./setuphandlers.py:353
 msgid "Tasks searches"
 msgstr ""
 
@@ -1346,7 +1382,7 @@ msgstr ""
 msgid "Technical specifications"
 msgstr ""
 
-#: ./adapters.py:1593
+#: ./adapters.py:1608
 #: ./content/behaviors.py:326
 msgid "The ${userid} already exists in the approvings with another order ${o} <=> ${c}"
 msgstr ""
@@ -1363,23 +1399,27 @@ msgstr ""
 msgid "The assigned user is not in the selected group !"
 msgstr ""
 
-#: ./subscribers.py:824
+#: ./browser/templates/collabora_edit.pt:85
+msgid "The document could not be saved."
+msgstr ""
+
+#: ./subscribers.py:829
 msgid "The file '${file_title}' cannot be electronically signed because its type is not allowed. It has been removed from the signing and approval process."
 msgstr ""
 
-#: ./adapters.py:1791
+#: ./adapters.py:1806
 msgid "The file '${file}' has been approved by ${user}. However, there is/are yet ${nb} files to approve on this mail."
 msgstr ""
 
-#: ./browser/viewlets.py:137
+#: ./browser/viewlets.py:138
 msgid "The file '${title}' has an invalid signature/approval combination: a file to be signed must also be approved, and vice versa."
 msgstr ""
 
-#: ./subscribers.py:631
+#: ./subscribers.py:636
 msgid "The following documents have been generated with other signers than the current ones. You may have to delete and generate them again: ${titles}."
 msgstr ""
 
-#: ./subscribers.py:436
+#: ./subscribers.py:441
 msgid "The following file(s) have an invalid signature/approval combination (a file to be signed must also be approved, and vice versa): ${files}."
 msgstr ""
 
@@ -1387,23 +1427,23 @@ msgstr ""
 msgid "The signer '${signer_title}' has no userid, you cannot use it !"
 msgstr ""
 
-#: ./adapters.py:1566
+#: ./adapters.py:1581
 msgid "The signer held position with UID ${uid} does not exist !"
 msgstr ""
 
-#: ./browser/settings.py:540
+#: ./browser/settings.py:541
 msgid "The signer to use instead. (eg. DG ff)"
 msgstr ""
 
-#: ./browser/settings.py:532
+#: ./browser/settings.py:533
 msgid "The signer who is absent."
 msgstr ""
 
-#: ./browser/settings.py:301
+#: ./browser/settings.py:302
 msgid "The signer with UID ${uid} does not exist !"
 msgstr ""
 
-#: ./adapters.py:1838
+#: ./adapters.py:1853
 msgid "There was an error while creating the signing session: ${msg} !"
 msgstr ""
 
@@ -1423,15 +1463,15 @@ msgstr ""
 msgid "This workflow adaptation is only valid for ${workflow} !"
 msgstr ""
 
-#: ./browser/settings.py:738
+#: ./browser/settings.py:739
 msgid "Those rules are only used if group encoder option is activated ! Configure creating group rules carefully. You can order with arrows. Only first rule giving a usable creating group is used. Rules are applied after routing ones."
 msgstr ""
 
-#: ./browser/views.py:726
+#: ./browser/views.py:749
 msgid "Title changed."
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:760
+#: ./migrations/migrate_to_3_1.py:765
 msgid "To sign files print template"
 msgstr ""
 
@@ -1439,19 +1479,19 @@ msgstr ""
 msgid "Toggle preview read mode"
 msgstr ""
 
-#: ./browser/settings.py:354
+#: ./browser/settings.py:355
 msgid "Transfer email pattern"
 msgstr ""
 
-#: ./browser/settings.py:238
+#: ./browser/settings.py:239
 msgid "Transferer"
 msgstr ""
 
-#: ./browser/settings.py:456
+#: ./browser/settings.py:457
 msgid "Treating group"
 msgstr ""
 
-#: ./browser/settings.py:390
+#: ./browser/settings.py:391
 msgid "Treating group value"
 msgstr ""
 
@@ -1461,19 +1501,19 @@ msgstr ""
 msgid "Treating groups"
 msgstr ""
 
-#: ./utils.py:939
+#: ./utils.py:943
 msgid "Treating groups : to be used in kofax index"
 msgstr ""
 
-#: ./browser/settings.py:630
+#: ./browser/settings.py:631
 msgid "Types of incoming mail"
 msgstr ""
 
-#: ./browser/settings.py:775
+#: ./browser/settings.py:776
 msgid "Types of outgoing mail"
 msgstr ""
 
-#: ./browser/settings.py:251
+#: ./browser/settings.py:252
 msgid "Uniorg only"
 msgstr ""
 
@@ -1481,24 +1521,24 @@ msgstr ""
 msgid "Usages"
 msgstr ""
 
-#: ./browser/settings.py:828
+#: ./browser/settings.py:829
 msgid "User fullname used format"
 msgstr ""
 
-#: ./browser/settings.py:440
+#: ./browser/settings.py:441
 #: ./content/behaviors.py:169
 msgid "User(s) that can approve the item before the signing session."
 msgstr ""
 
-#: ./browser/settings.py:1032
+#: ./browser/settings.py:1037
 msgid "Users hidden in dashboards filter"
 msgstr ""
 
-#: ./browser/settings.py:547
+#: ./browser/settings.py:548
 msgid "Valid from"
 msgstr ""
 
-#: ./browser/settings.py:553
+#: ./browser/settings.py:554
 msgid "Valid until"
 msgstr ""
 
@@ -1518,6 +1558,10 @@ msgstr ""
 msgid "Warning: the mail already has signers configured that differ from the template. The template signers were not applied."
 msgstr ""
 
+#: ./browser/settings.py:1054
+msgid "When saving a mail without classification categories, take those of its classification folders (or those of the parent folder for a subfolder without categories)."
+msgstr ""
+
 #: ./browser/export_to_pdf.py:353
 msgid "Will made transition to be signed"
 msgstr ""
@@ -1526,7 +1570,7 @@ msgstr ""
 msgid "Will made transition to final state and set an outgoing date"
 msgstr ""
 
-#: ./browser/settings.py:183
+#: ./browser/settings.py:184
 msgid "Write TAL condition"
 msgstr ""
 
@@ -1538,7 +1582,7 @@ msgstr ""
 msgid "You can approve at most ${limit} element(s) at once: select fewer elements."
 msgstr ""
 
-#: ./subscribers.py:1494
+#: ./subscribers.py:1499
 msgid "You cannot add a group in a group !"
 msgstr ""
 
@@ -1546,39 +1590,39 @@ msgstr ""
 msgid "You cannot change the userid because the user is in approvals on following objects ${paths}"
 msgstr ""
 
-#: ./subscribers.py:145
+#: ./subscribers.py:147
 msgid "You cannot copy this item '${title}' ! If you are in a table, you have to use the buttons below the table."
 msgstr ""
 
-#: ./subscribers.py:975
+#: ./subscribers.py:980
 msgid "You cannot delete a file '${title}' part of already started esign process !"
 msgstr ""
 
-#: ./subscribers.py:1036
+#: ./subscribers.py:1041
 msgid "You cannot delete a file '${title}' when there are still linked pdf files !"
 msgstr ""
 
-#: ./subscribers.py:1454
+#: ./subscribers.py:1459
 msgid "You cannot delete the group '${group}', used in '${idx}' index."
 msgstr ""
 
-#: ./subscribers.py:1393
+#: ./subscribers.py:1398
 msgid "You cannot delete the group '${group}'."
 msgstr ""
 
-#: ./subscribers.py:1352
+#: ./subscribers.py:1357
 msgid "You cannot delete the user name '${user}', used in '${idx}' index."
 msgstr ""
 
-#: ./subscribers.py:1322
+#: ./subscribers.py:1327
 msgid "You cannot delete the user name '${user}', used in following groups."
 msgstr ""
 
-#: ./subscribers.py:1311
+#: ./subscribers.py:1316
 msgid "You cannot delete the user name '${user}'."
 msgstr ""
 
-#: ./subscribers.py:170
+#: ./subscribers.py:172
 msgid "You cannot delete, cut or rename this item '${title}' !"
 msgstr ""
 
@@ -1590,7 +1634,7 @@ msgstr ""
 msgid "You cannot have empty and defined approvings at the same time !"
 msgstr ""
 
-#: ./adapters.py:1575
+#: ./adapters.py:1590
 #: ./content/behaviors.py:302
 msgid "You cannot have the same email (${email}) for multiple signers !"
 msgstr ""
@@ -1603,7 +1647,7 @@ msgstr ""
 msgid "You cannot have the same signer (${signer_title}) multiple times !"
 msgstr ""
 
-#: ./subscribers.py:581
+#: ./subscribers.py:586
 msgid "You cannot have the same signer (${signer_title}) multiple times ! You have to adapt the rules !"
 msgstr ""
 
@@ -1615,7 +1659,7 @@ msgstr ""
 msgid "You cannot remove a userid from the person while the user is still in a group."
 msgstr ""
 
-#: ./browser/settings.py:287
+#: ./browser/settings.py:288
 msgid "You cannot select approvings and no validation at the same time."
 msgstr ""
 
@@ -1631,52 +1675,52 @@ msgstr ""
 msgid "You must select an assigned user before you can propose to an agent !"
 msgstr ""
 
-#: ./browser/views.py:293
+#: ./browser/views.py:316
 msgid "Your email has been sent."
 msgstr ""
 
-#: ./browser/views.py:265
+#: ./browser/views.py:288
 msgid "Your email has not been sent: ${error}."
 msgstr ""
 
-#: ./setuphandlers.py:1989
+#: ./setuphandlers.py:2006
 msgid "all_cls"
 msgstr ""
 
-#: ./setuphandlers.py:2008
+#: ./setuphandlers.py:2025
 msgid "all_folders"
 msgstr ""
 
-#: ./setuphandlers.py:1915
+#: ./setuphandlers.py:1932
 msgid "all_hps"
 msgstr ""
 
-#: ./setuphandlers.py:1245
+#: ./setuphandlers.py:1262
 msgid "all_im_tasks"
 msgstr ""
 
 #: ./migrations/migrate_to_0_2.py:117
-#: ./setuphandlers.py:889
+#: ./setuphandlers.py:906
 msgid "all_incoming_mails"
 msgstr ""
 
-#: ./setuphandlers.py:1896
+#: ./setuphandlers.py:1913
 msgid "all_orgs"
 msgstr ""
 
-#: ./setuphandlers.py:1521
+#: ./setuphandlers.py:1538
 msgid "all_outgoing_mails"
 msgstr ""
 
-#: ./setuphandlers.py:1959
+#: ./setuphandlers.py:1976
 msgid "all_personnel"
 msgstr ""
 
-#: ./setuphandlers.py:1936
+#: ./setuphandlers.py:1953
 msgid "all_persons"
 msgstr ""
 
-#: ./setuphandlers.py:1787
+#: ./setuphandlers.py:1804
 msgid "all_requests"
 msgstr ""
 
@@ -1693,7 +1737,7 @@ msgstr ""
 msgid "classification_tree_tab"
 msgstr ""
 
-#: ./setuphandlers.py:382
+#: ./setuphandlers.py:399
 msgid "contacts_tab"
 msgstr ""
 
@@ -1721,7 +1765,7 @@ msgstr ""
 msgid "folders_tab"
 msgstr ""
 
-#: ./setuphandlers.py:2102
+#: ./setuphandlers.py:2119
 msgid "followed"
 msgstr ""
 
@@ -1749,40 +1793,40 @@ msgid "heading_rename_title_item"
 msgstr ""
 
 #: ./migrations/migrate_to_2_1.py:197
-#: ./setuphandlers.py:1200
+#: ./setuphandlers.py:1217
 msgid "im_followed"
 msgstr ""
 
-#: ./setuphandlers.py:1022
+#: ./setuphandlers.py:1039
 msgid "im_have_treated"
 msgstr ""
 
-#: ./setuphandlers.py:989
+#: ./setuphandlers.py:1006
 msgid "im_im_treating"
 msgstr ""
 
-#: ./setuphandlers.py:1164
+#: ./setuphandlers.py:1181
 msgid "im_in_copy"
 msgstr ""
 
 #: ./migrations/migrate_to_2_1.py:162
-#: ./setuphandlers.py:1128
+#: ./setuphandlers.py:1145
 msgid "im_in_copy_unread"
 msgstr ""
 
-#: ./setuphandlers.py:1092
+#: ./setuphandlers.py:1109
 msgid "im_in_my_group"
 msgstr ""
 
-#: ./setuphandlers.py:956
+#: ./setuphandlers.py:973
 msgid "im_to_treat"
 msgstr ""
 
-#: ./setuphandlers.py:1055
+#: ./setuphandlers.py:1072
 msgid "im_to_treat_in_my_group"
 msgstr ""
 
-#: ./setuphandlers.py:920
+#: ./setuphandlers.py:937
 msgid "im_to_validate"
 msgstr ""
 
@@ -1806,15 +1850,15 @@ msgstr ""
 msgid "import_folders"
 msgstr ""
 
-#: ./setuphandlers.py:2069
+#: ./setuphandlers.py:2086
 msgid "in_copy"
 msgstr ""
 
-#: ./setuphandlers.py:2036
+#: ./setuphandlers.py:2053
 msgid "in_my_group"
 msgstr ""
 
-#: ./setuphandlers.py:243
+#: ./setuphandlers.py:260
 msgid "incoming_mail_tab"
 msgstr ""
 
@@ -1868,19 +1912,19 @@ msgstr ""
 msgid "mailing_appendices description before signature"
 msgstr ""
 
-#: ./setuphandlers.py:1674
+#: ./setuphandlers.py:1691
 msgid "om_have_treated"
 msgstr ""
 
-#: ./setuphandlers.py:1615
+#: ./setuphandlers.py:1632
 msgid "om_im_treating"
 msgstr ""
 
-#: ./setuphandlers.py:1736
+#: ./setuphandlers.py:1753
 msgid "om_in_copy"
 msgstr ""
 
-#: ./setuphandlers.py:1703
+#: ./setuphandlers.py:1720
 msgid "om_in_my_group"
 msgstr ""
 
@@ -1892,49 +1936,49 @@ msgstr ""
 msgid "om_to_approve"
 msgstr ""
 
-#: ./setuphandlers.py:1644
+#: ./setuphandlers.py:1661
 msgid "om_to_email"
 msgstr ""
 
-#: ./setuphandlers.py:1587
+#: ./setuphandlers.py:1604
 msgid "om_to_treat"
 msgstr ""
 
-#: ./setuphandlers.py:1554
+#: ./setuphandlers.py:1571
 msgid "om_to_validate"
 msgstr ""
 
-#: ./setuphandlers.py:274
+#: ./setuphandlers.py:291
 msgid "outgoing_mail_tab"
 msgstr ""
 
 #. Default: "You have been redirected here because you do not have access anymore to the element you just edited."
-#: ./subscribers.py:392
+#: ./subscribers.py:397
 msgid "redirected_after_edition"
 msgstr ""
 
-#: ./setuphandlers.py:1851
+#: ./setuphandlers.py:1868
 msgid "req_in_copy"
 msgstr ""
 
-#: ./setuphandlers.py:1832
+#: ./setuphandlers.py:1849
 msgid "req_in_my_group"
 msgstr ""
 
-#: ./setuphandlers.py:1870
+#: ./setuphandlers.py:1887
 msgid "req_in_sessions"
 msgstr ""
 
-#: ./setuphandlers.py:1801
+#: ./setuphandlers.py:1818
 msgid "req_to_approve"
 msgstr ""
 
-#: ./setuphandlers.py:1817
+#: ./setuphandlers.py:1834
 msgid "req_to_treat"
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:594
-#: ./setuphandlers.py:303
+#: ./migrations/migrate_to_3_1.py:599
+#: ./setuphandlers.py:320
 msgid "requests_tab"
 msgstr ""
 
@@ -1942,46 +1986,46 @@ msgstr ""
 msgid "searchfor: ${state}"
 msgstr ""
 
-#: ./setuphandlers.py:1346
+#: ./setuphandlers.py:1363
 msgid "task_have_treated"
 msgstr ""
 
-#: ./setuphandlers.py:1320
+#: ./setuphandlers.py:1337
 msgid "task_im_treating"
 msgstr ""
 
-#: ./setuphandlers.py:1294
+#: ./setuphandlers.py:1311
 msgid "task_to_treat"
 msgstr ""
 
-#: ./setuphandlers.py:1372
+#: ./setuphandlers.py:1389
 msgid "task_to_treat_in_my_group"
 msgstr ""
 
-#: ./setuphandlers.py:1431
+#: ./setuphandlers.py:1448
 msgid "tasks_have_created"
 msgstr ""
 
-#: ./setuphandlers.py:1402
+#: ./setuphandlers.py:1419
 msgid "tasks_in_my_group"
 msgstr ""
 
-#: ./setuphandlers.py:1456
+#: ./setuphandlers.py:1473
 msgid "tasks_in_proposing_group"
 msgstr ""
 
-#: ./setuphandlers.py:329
+#: ./setuphandlers.py:346
 msgid "tasks_tab"
 msgstr ""
 
-#: ./setuphandlers.py:1267
+#: ./setuphandlers.py:1284
 msgid "tasks_to_assign"
 msgstr ""
 
-#: ./setuphandlers.py:1485
+#: ./setuphandlers.py:1502
 msgid "tasks_to_close"
 msgstr ""
 
-#: ./setuphandlers.py:2866
+#: ./setuphandlers.py:2883
 msgid "templates_tab"
 msgstr ""
