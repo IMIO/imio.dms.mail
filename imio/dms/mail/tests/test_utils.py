@@ -1253,3 +1253,7 @@ class TestUtils(unittest.TestCase, ImioTestHelpers):
         remove_collabora_lock(omf)
         self.assertFalse(ILockable(omf).locked())
         self.assertNotIn(COLLABORA_LOCK_ID, IAnnotations(omf))
+        # a lock without its annotation is removed too
+        ILockable(omf).lock(COLLABORA_LOCK)
+        remove_collabora_lock(omf)
+        self.assertFalse(ILockable(omf).locked())

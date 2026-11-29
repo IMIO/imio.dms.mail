@@ -1798,4 +1798,4 @@ def is_collabora_read_only(obj):
 def remove_collabora_lock(obj):
     """Remove the Collabora lock of obj."""
     ILockable(obj).unlock(COLLABORA_LOCK, stealable_only=False)
-    del IAnnotations(obj)[COLLABORA_LOCK_ID]
+    IAnnotations(obj).pop(COLLABORA_LOCK_ID, None)
