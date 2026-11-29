@@ -41,15 +41,19 @@ from imio.dms.mail.wfadaptations import OMToPrintAdaptation
 from imio.dms.mail.wfadaptations import TaskServiceValidation
 from imio.esign.config import get_esign_registry_external_watchers
 from imio.esign.config import get_esign_registry_file_url
+from imio.esign.config import get_esign_registry_signers_order
 from imio.esign.config import get_esign_registry_vat_number
 from imio.esign.config import set_esign_registry_enabled
+from imio.esign.config import set_esign_registry_enforce_signers_order
 from imio.esign.config import set_esign_registry_external_watchers
 from imio.esign.config import set_esign_registry_file_url
 from imio.esign.config import set_esign_registry_seal_code
 from imio.esign.config import set_esign_registry_seal_email
+from imio.esign.config import set_esign_registry_signers_order
 from imio.esign.config import set_esign_registry_vat_number
 from imio.helpers.cache import get_plone_groups_for_user
 from imio.helpers.cache import invalidate_cachekey_volatile_for
+from imio.helpers.content import get_vocab_values
 from imio.helpers.emailer import get_mail_host
 from imio.helpers.path import is_test_url
 from imio.helpers.security import get_user_from_criteria
@@ -133,7 +137,30 @@ def install_and_configure_esign(site):
             set_esign_registry_file_url(u"https://documents.imio-egov.be/esign")
         else:
             set_esign_registry_file_url(u"https://documents.enwallonie.be/esign")
+    log.extend(configure_demo_esign_signers_order(site))
     return log
+
+
+def configure_demo_esign_signers_order(site):
+    """On a site with imio.esign and the examples (bourgmestre held position), enforce the signers order,
+    the bourgmestre first. When rerun, appends the new signers to the existing order.
+    Called by the esign and demo site steps, whatever their running order.
+
+    :return: a list of log messages.
+    """
+    bourg = site.unrestrictedTraverse("contacts/personnel-folder/bourgmestre/bourgmestre", None)
+    if bourg is None or not site.portal_quickinstaller.isProductInstalled("imio.esign"):
+        return []
+    bourg_uid = bourg.UID()
+    order = list(get_esign_registry_signers_order())
+    signers = get_vocab_values(site, "imio.esign.signers", attr_name="value")
+    missing = [uid for uid in sorted(signers, key=lambda uid: uid != bourg_uid) if uid not in order]
+    if not missing:
+        return []
+    if not order:  # first configuration only: a later manual unchecking is kept
+        set_esign_registry_enforce_signers_order(True)
+    set_esign_registry_signers_order(order + missing)
+    return ["Added {} signers to the esign signers order".format(len(missing))]
 
 
 def activate_om_signing(context):
@@ -1146,6 +1173,9 @@ les informations d'envoi d'un email et il est possible alors de l'envoyer dans u
             api.portal.set_registry_record(rsr_rk, req_signer_rules)
         update_approvers_settings()
 
+    invalidate_cachekey_volatile_for("imio.dms.mail.vocabularies.OMSignersVocabulary")
+    configure_demo_esign_signers_order(site)
+
     # Configure delib link
     prefix = "imio.pm.wsclient.browser.settings.IWS4PMClientSettings"
     if not api.portal.get_registry_record("{}.pm_password".format(prefix), default=False):
@@ -1256,7 +1286,8 @@ les informations d'envoi d'un email et il est possible alors de l'envoyer dans u
     api.portal.set_registry_record("imio.dms.mail.browser.settings.IImioDmsMailConfig.org_templates_encoder_can_edit",
                                    False)
 
-    api.portal.show_message(u"Configurer lien iA·Delib ? Modifier numbering session ?", type="warn", request=api.portal.get().REQUEST)
+    api.portal.show_message(u"Configurer lien iA·Delib ? Modifier numbering session ?",
+                            type="warn", request=api.portal.get().REQUEST)
 
 
 def contact_import_pipeline(context):

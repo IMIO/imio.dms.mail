@@ -182,6 +182,9 @@ class TestSignersOrderViewlets(unittest.TestCase):
         self.portal.portal_setup.runImportStepFromProfile(
             "profile-imio.dms.mail:singles", "imiodmsmail-activate-om-signing", run_dependencies=False
         )
+        # the examples step enforces a signers order: start without it
+        set_esign_registry_enforce_signers_order(False)
+        set_esign_registry_signers_order([])
         alsoProvides(self.request, IImioEsignLayer)
         self.pf = self.portal["contacts"]["personnel-folder"]
         self.dirg_hp = self.pf["dirg"]["directeur-general"]

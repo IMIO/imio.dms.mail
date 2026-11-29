@@ -383,6 +383,9 @@ class TestSessionAnnotationInfoView(unittest.TestCase, ImioTestHelpers):
         self.portal.portal_setup.runImportStepFromProfile(
             "profile-imio.dms.mail:singles", "imiodmsmail-activate-om-signing", run_dependencies=False
         )
+        # the examples step enforces a signers order: start without it
+        set_esign_registry_enforce_signers_order(False)
+        set_esign_registry_signers_order([])
         set_esign_registry_file_url("https://downloads.files.com")
         intids = getUtility(IIntIds)
         params = {

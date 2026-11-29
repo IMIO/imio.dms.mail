@@ -548,6 +548,10 @@ class TestItemSignersAdapter(unittest.TestCase, ImioTestHelpers):
         self.assertEqual(adapter.sort_signers([bourg, dirg]), [bourg, dirg])  # order not enforced
         set_esign_registry_enforce_signers_order(True)
         self.assertEqual(adapter.sort_signers([bourg, dirg]), [dirg, bourg])
+        # a held position removed but still in the order and on the item is ignored
+        self.pf["bourgmestre"].manage_delObjects(["college"])
+        set_esign_registry_signers_order([college_hp, dirg_hp])
+        self.assertEqual(adapter.get_signers_order_userids(), ["dirg"])
 
 
 class TestOMApprovalAdapter(unittest.TestCase, ImioTestHelpers):
@@ -561,6 +565,9 @@ class TestOMApprovalAdapter(unittest.TestCase, ImioTestHelpers):
         self.portal.portal_setup.runImportStepFromProfile(
             "profile-imio.dms.mail:singles", "imiodmsmail-activate-om-signing", run_dependencies=False
         )
+        # the examples step enforces a signers order: start without it
+        set_esign_registry_enforce_signers_order(False)
+        set_esign_registry_signers_order([])
         set_esign_registry_file_url("https://downloads.files.com")
         # Create outgoing mail with two eSign signers and two files to approve
         intids = getUtility(IIntIds)

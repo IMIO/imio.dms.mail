@@ -1,7 +1,13 @@
 from collective.contact.plonegroup.config import get_registry_organizations
 from imio.dms.mail.testing import change_user
 from imio.dms.mail.testing import DMSMAIL_INTEGRATION_TESTING
+from imio.esign.config import get_esign_registry_enforce_signers_order
+from imio.esign.config import get_esign_registry_signers_order
+from imio.esign.config import set_esign_registry_enforce_signers_order
 from plone import api
+from z3c.relationfield.relation import RelationValue
+from zope.component import getUtility
+from zope.intid.interfaces import IIntIds
 
 import unittest
 
@@ -57,3 +63,29 @@ class TestSteps(unittest.TestCase):
              "newuser_renamed"],
         )
         self.assertListEqual(nu_p.objectIds(), ["%s_renamed" % orgs[0], orgs[1]])
+
+    def test_configure_demo_esign_signers_order(self):
+        pf = self.portal["contacts"]["personnel-folder"]
+        self.portal.portal_setup.runImportStepFromProfile(
+            "imio.dms.mail:singles", "imiodmsmail-activate-om-signing", run_dependencies=False
+        )
+        self.assertTrue(get_esign_registry_enforce_signers_order())
+        self.assertEqual(
+            list(get_esign_registry_signers_order()),
+            [pf["bourgmestre"]["bourgmestre"].UID(), pf["dirg"]["directeur-general"].UID()],
+        )
+        # rerun: a new signer is appended, a manual unchecking is kept
+        set_esign_registry_enforce_signers_order(False)
+        college = self.portal["contacts"]["plonegroup-organization"]["college-communal"]
+        pf["agent"].invokeFactory(
+            "held_position", "college", position=RelationValue(getUtility(IIntIds).getId(college)), usages=["signer"]
+        )
+        self.portal.portal_setup.runImportStepFromProfile(
+            "imio.dms.mail:singles", "imiodmsmail-activate-om-signing", run_dependencies=False
+        )
+        self.assertFalse(get_esign_registry_enforce_signers_order())
+        self.assertEqual(
+            list(get_esign_registry_signers_order()),
+            [pf["bourgmestre"]["bourgmestre"].UID(), pf["dirg"]["directeur-general"].UID(),
+             pf["agent"]["college"].UID()],
+        )

@@ -1185,8 +1185,13 @@ class ItemSignersAdapter(SignableAdapter):
     def get_signers_order_userids(self):
         """Rank each signer on the held position signing the item, not on their first one in the order."""
         item_hps = [row["signer"] for row in self.context.signers or []]
-        return [uuidToObject(uid, unrestricted=True).get_person().userid
-                for uid in get_esign_registry_signers_order() if uid in item_hps]
+        userids = []
+        for uid in get_esign_registry_signers_order():
+            hp = uid in item_hps and uuidToObject(uid, unrestricted=True)
+            userid = hp and getattr(hp.get_person(), "userid", None)
+            if userid:  # removed held position or person without userid
+                userids.append(userid)
+        return userids
 
 
 class BaseItemOrderProvider(DefaultItemOrderProvider):
