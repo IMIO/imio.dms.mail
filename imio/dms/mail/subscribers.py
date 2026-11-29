@@ -282,6 +282,7 @@ def dmsdocument_added(mail, event):
         reindex_replied(_get_replied_ids(mail, from_obj=True))
         if api.portal.get_registry_record("imio.dms.mail.browser.settings.IImioDmsMailConfig.omail_group_encoder"):
             ensure_set_field(mail, "creating_group", default_creating_group())
+    fill_categories_from_folders(mail)
 
 
 def dmsdocument_modified(mail, event):
@@ -332,6 +333,8 @@ def dmsdocument_modified(mail, event):
     # sign_request
     if mail.portal_type == "sign_request":
         return
+
+    fill_categories_from_folders(mail)
 
     if not event.descriptions:
         return
@@ -1883,3 +1886,29 @@ def imiodmsfile_modified(obj, event):
     if COLLABORA_CALLBACK in (request.get("PATH_INFO") or "") or request.get("REQUEST_METHOD") == "PUT":
         obj.generated = 3
         obj.edited_by = api.user.get_current().getId()
+
+
+def fill_categories_from_folders(mail):
+    """Set empty classification categories from classification folders, if activated."""
+    if (
+        getattr(mail, "classification_categories", None)
+        or not getattr(mail, "classification_folders", None)
+        or not api.portal.get_registry_record("classification_categories_from_folders", IImioDmsMailConfig, False)
+    ):
+        return
+    categories = []
+    for uid in mail.classification_folders:
+        folder = uuidToObject(uid, unrestricted=True)
+        if folder is None:
+            continue
+        folder_cats = folder.classification_categories
+        if not folder_cats:
+            parent = folder.cf_parent()
+            if parent is not None:
+                folder_cats = parent.classification_categories
+        for cat in folder_cats or []:
+            if cat not in categories:
+                categories.append(cat)
+    if categories:
+        mail.classification_categories = categories
+        mail.reindexObject(idxs=["classification_categories"])

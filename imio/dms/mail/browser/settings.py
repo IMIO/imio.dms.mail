@@ -1018,6 +1018,7 @@ class IImioDmsMailConfig(model.Schema):
             "groups_hidden_in_dashboard_filter",
             "users_hidden_in_dashboard_filter",
             "batch_approval_limit",
+            "classification_categories_from_folders",
             "collabora_edit",
             "collabora_collaborative_edit",
             "collabora_autosave",
@@ -1046,6 +1047,15 @@ class IImioDmsMailConfig(model.Schema):
         required=True,
         default=10,
         min=0,
+    )
+
+    classification_categories_from_folders = schema.Bool(
+        title=_(u"Fill empty classification categories from folders"),
+        description=_(
+            u"When saving a mail without classification categories, take those of its classification folders "
+            u"(or those of the parent folder for a subfolder without categories)."
+        ),
+        default=False,
     )
 
     collabora_edit = schema.Bool(
