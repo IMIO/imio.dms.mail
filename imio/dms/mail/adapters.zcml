@@ -103,6 +103,10 @@
     <adapter factory=".adapters.ScanSearchableExtender"
              name="collective.dms.scanbehavior.behaviors.IScanFieldsSearch" />
     <adapter factory=".adapters.annex_searchable_text" name="SearchableText" />
+    <!-- it transformed every file of a sign_request (the mails use collective.dexteritytextindexer) -->
+    <unconfigure package="collective.dms.basecontent">
+        <adapter name="SearchableText" factory=".indexers.document_dynamic_searchable_text_indexer" />
+    </unconfigure>
 
     <adapter factory=".adapters.IdmSearchableExtender"
              name="imio.dms.mail.adapters.IdmSearchableExtender" />
