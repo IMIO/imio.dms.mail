@@ -43,6 +43,15 @@ class TestDmsSignRequest(unittest.TestCase, ImioTestHelpers):
             for afile in files:
                 approval.approve_file(afile, userid, transition="propose_to_be_signed")
 
+    def test_SearchableText(self):
+        """The collective.dms.basecontent indexer, transforming every file, is unconfigured"""
+        request, files = create_sign_request(self.portal, oid="sr-text", nb_files=2)
+        pc = self.portal.portal_catalog
+        rid = pc(UID=request.UID())[0].getRID()
+        self.assertListEqual(
+            pc._catalog.getIndex("SearchableText").getEntryForObject(rid), ["d0001", "demande", "de", "signature", "test"]
+        )
+
     def test_get_mainfiles(self):
         request, files = create_sign_request(self.portal, oid="sr-main")
         self.assertEqual(request.get_mainfiles(), [])

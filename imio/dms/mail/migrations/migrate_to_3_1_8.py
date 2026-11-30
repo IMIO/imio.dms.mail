@@ -34,6 +34,10 @@ class Migrate_To_3_1_8(Migrate_To_3_1):  # noqa
             for brain in brains:
                 brain._unrestrictedGetObject().reindexObject(idxs=["scan_id"])
             logger.info("scan_id reindexed on %d sign request appendix files", len(brains))
+            # sign requests SearchableText no more contains their files text. Few ones: no batching
+            for brain in sr_brains:
+                brain._unrestrictedGetObject().reindexObject(idxs=["SearchableText"])
+            logger.info("SearchableText reindexed on %d sign requests", len(sr_brains))
             # new "export to zip" action on mails, sign requests and folders
             for type_name in ("dmsincomingmail", "dmsincoming_email", "dmsoutgoingmail", "sign_request",
                               "ClassificationFolder", "ClassificationSubfolder"):

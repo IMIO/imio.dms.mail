@@ -30,6 +30,9 @@ Changelog
   [sgeulette]
 - Standardized all external methods added at site root with `docs_`. Migration corrects existing ones.
   [sgeulette]
+- Unconfigured `collective.dms.basecontent` SearchableText indexer, transforming every file of a sign request at
+  each reindex: a sign request SearchableText contains its id, title and description. Migration reindexes it.
+  [sgeulette]
 - Reindexed the scan_id given to a file added to a signing session, so its signed version is consumed (PARAF-580).
   [chris-adam,sgeulette]
 - Gave to `gestion_contacts` group the Contributor and Editor roles on contacts, so its members can merge duplicates.
