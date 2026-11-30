@@ -624,6 +624,21 @@ class TestDmsmail(unittest.TestCase, ImioTestHelpers):
         # createContentInContainer(omail, 'dmsommainfile')  # no more depend on a dmsommainfile
         # self.assertTrue(adapted.can_be_sent())
 
+    def test_ImioDmsOutgoingMailWfConditionsAdapter_can_mark_as_signed(self):
+        omail = sub_create(self.portal["outgoing-mail"], "dmsoutgoingmail", datetime.now(), "test-id", title=u"test")
+        adapted = omail.wf_conditions()
+        # no treating_groups
+        self.assertFalse(adapted.can_mark_as_signed())
+        omail.treating_groups = get_registry_organizations()[0]  # direction-generale
+        # admin
+        self.assertTrue(adapted.can_mark_as_signed())
+        # hand signature
+        self.change_user("chef")
+        self.assertTrue(adapted.can_mark_as_signed())
+        # electronic signature
+        omail.esign = True
+        self.assertFalse(adapted.can_mark_as_signed())
+
     def test_AssignedUserValidator(self):
         # im
         obj = get_object(oid="courrier1", ptype="dmsincomingmail")

@@ -1026,8 +1026,9 @@ class ImioDmsOutgoingMailWfConditionsAdapter(object):
         # expedition can always mark as signed
         if is_in_user_groups(["expedition"], admin=True):
             return True
+        # a hand signed mail may never be scanned
         # TODO esign check if esign process is terminated
-        return False
+        return not is_esign(self.context)
 
 
 InitializeClass(ImioDmsOutgoingMailWfConditionsAdapter)

@@ -987,6 +987,41 @@ class TestPermissionsBaseOutgoingMail(TestPermissionsBase):
         self.assertHasNoPerms("agent1", self.omail)
         self.assertHasNoPerms("encodeur", self.task)
 
+        # hand signed without scan
+        self.pw.doActionFor(self.omail, "mark_as_signed")
+        clean_borg_cache(self.portal.REQUEST)
+
+        self.assertEqual(
+            self.get_perms("agent", self.omail),
+            {
+                "Access contents information": True,
+                "Add portal content": False,
+                "Delete objects": False,
+                "Modify portal content": True,
+                "Request review": True,
+                "Review portal content": True,
+                "View": True,
+                "collective.dms.basecontent: Add DmsFile": False,
+                "imio.dms.mail: Write mail base fields": False,
+                "imio.dms.mail: Write treating group field": False,
+            },
+        )
+        self.assertEqual(
+            self.get_perms("agent", self.file),
+            {
+                "Access contents information": True,
+                "Add portal content": False,
+                "Delete objects": False,
+                "Modify portal content": True,
+                "Request review": True,
+                "Review portal content": True,
+                "View": True,
+                "collective.dms.basecontent: Add DmsFile": False,
+                "imio.dms.mail: Write mail base fields": False,
+                "imio.dms.mail: Write treating group field": False,
+            },
+        )
+
         self.pw.doActionFor(self.omail, "back_to_creation")
         clean_borg_cache(self.portal.REQUEST)
         change_user(self.portal, "scanner")

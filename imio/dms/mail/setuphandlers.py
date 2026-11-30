@@ -2542,7 +2542,7 @@ def configure_om_rolefields(context):
             },
             "signed": {
                 "editeur": {"roles": ["Reader"]},
-                "encodeur": {"roles": ["Reader", "Reviewer"]},
+                "encodeur": {"roles": ["Editor", "Reader", "Reviewer"]},  # to send the email
                 "lecteur": {"roles": ["Reader"]},
             },
             "sent": {
