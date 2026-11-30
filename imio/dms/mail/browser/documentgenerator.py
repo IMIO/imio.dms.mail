@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from cgi import escape
+from collections import OrderedDict
 from collective.contact.core.content.held_position import IHeldPosition
 from collective.contact.core.content.organization import IOrganization
 from collective.contact.core.content.person import IPerson
@@ -366,7 +367,10 @@ class DocumentGenerationDocsDashboardHelper(ATDocumentGenerationHelperView, Dash
                 results["1_no_group"]["mails"].append(obj)
         if not results["1_no_group"]["mails"]:
             del results["1_no_group"]
-        return results
+        # sorted here because sorted() will maybe be banned in POD expressions
+        for dic in results.values():
+            dic["mails"].sort(key=operator.attrgetter("internal_reference_no"))
+        return OrderedDict(sorted(results.items()))
 
     def flatten_group_by_tg(self, dic):
         """Flatten dict as a list of list"""

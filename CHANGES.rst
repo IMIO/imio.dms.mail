@@ -14,6 +14,8 @@ Changelog
   [chris-adam,sgeulette]
 - The outgoing mail view of the user who saved a file in Collabora or ZopeEdit refreshes once its preview is rebuilt (DMS-1263).
   [chris-adam,sgeulette]
+- Improved templates to remove delicate keywords maybe soon banned by appy.
+  [sgeulette]
 - Updated `ExportToPDFBatchActionForm` after imio.annex refactoring
   [sgeulette]
 - Fixed amqp consumer crash on scanned outgoing mail in `template_first` signers mode: signer rules

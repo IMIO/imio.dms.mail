@@ -285,6 +285,12 @@ class TestDocumentGenerator(unittest.TestCase):
             [u"Direction générale - Secrétariat", brains2[8 - 1].getObject()],
         ]
         self.assertListEqual(view.flatten_group_by_tg(view.group_by_tg(brains2)), res)
+        # keys and mails are sorted
+        by_tg = view.group_by_tg(list(reversed(brains2)))
+        self.assertListEqual(by_tg.keys(), sorted(by_tg.keys()))
+        for dic in by_tg.values():
+            refs = [mail.internal_reference_no for mail in dic["mails"]]
+            self.assertListEqual(refs, sorted(refs))
 
         # Test get_dms_files
         def set_to_print(fobj, value):
