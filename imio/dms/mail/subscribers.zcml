@@ -210,6 +210,12 @@
         />
 
     <subscriber
+        for="imio.annex.content.annex.IAnnex
+             collective.documentviewer.interfaces.IConversionFinishedEvent"
+        handler=".subscribers.reindex_searchable_text_after_conversion"
+        />
+
+    <subscriber
         for="imio.dms.mail.dmsfile.IImioDmsFile
              zope.lifecycleevent.interfaces.IObjectAddedEvent"
         handler=".subscribers.imiodmsfile_added"

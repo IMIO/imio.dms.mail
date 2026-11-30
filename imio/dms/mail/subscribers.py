@@ -1765,6 +1765,12 @@ def conversion_finished(obj, event):
     obj.conversion_finished = True
 
 
+def reindex_searchable_text_after_conversion(obj, event):
+    """Index the file text extracted by documentviewer (or transform the file if the conversion failed).
+    It is now stored, contrary to the reindex done by documentviewer itself (see adapters.documentviewer_text)."""
+    obj.reindexObject(idxs=["SearchableText"])
+
+
 def wsclient_configuration_changed(event):
     """call original subscriber and do more stuff"""
     if IRecordModifiedEvent.providedBy(event):

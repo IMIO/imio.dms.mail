@@ -1,5 +1,6 @@
 # encoding: utf-8
 from AccessControl import getSecurityManager
+from Acquisition import aq_base
 from borg.localrole.interfaces import ILocalRoleProvider
 from collective.classification.folder.interfaces import IServiceInCharge
 from collective.classification.folder.interfaces import IServiceInCopy
@@ -26,12 +27,15 @@ from collective.documentgenerator.utils import get_original_template
 from collective.documentgenerator.utils import odfsplit
 from collective.documentgenerator.utils import update_dict_with_validation
 from collective.documentviewer.convert import Converter
+from collective.documentviewer.settings import GlobalSettings
+from collective.documentviewer.utils import allowedDocumentType
 from collective.iconifiedcategory.adapter import CategorizedObjectInfoAdapter
 from collective.iconifiedcategory.adapter import CategorizedObjectPrintableAdapter
 from collective.iconifiedcategory.utils import get_categorized_elements
 from collective.iconifiedcategory.utils import get_category_object
 from collective.iconifiedcategory.utils import update_categorized_elements
 from collective.task.interfaces import ITaskContent
+from imio.annex.content.annex import IAnnex
 from imio.dms.mail import _
 from imio.dms.mail import BACK_OR_AGAIN_ICONS
 from imio.dms.mail import IM_READER_SERVICE_FUNCTIONS
@@ -79,6 +83,8 @@ from plone.app.contentmenu.menu import ActionsSubMenuItem as OrigActionsSubMenuI
 from plone.app.contentmenu.menu import FactoriesSubMenuItem as OrigFactoriesSubMenuItem
 from plone.app.contentmenu.menu import WorkflowMenu as OrigWorkflowMenu
 from plone.app.contenttypes.indexers import _unicode_save_string_concat
+from plone.app.contenttypes.indexers import SearchableText
+from plone.app.contenttypes.indexers import SearchableText_file
 from plone.indexer import indexer
 from plone.namedfile.file import NamedBlobFile
 from plone.registry.interfaces import IRegistry
@@ -110,6 +116,7 @@ from zope.schema.interfaces import IVocabularyFactory
 from zope.schema.vocabulary import SimpleVocabulary
 
 import datetime
+import hashlib
 import os
 import time
 import uuid
@@ -873,6 +880,77 @@ def imio_contact_source(contact):
     return value.replace(", ,", "").replace("  ,", "").replace(",  ", "")
 
 
+def file_md5(named_file):
+    """Return the md5 hex digest of a NamedBlobFile content, as collective.documentviewer stores it in filehash."""
+    md5 = hashlib.md5()
+    with named_file.open() as fil:
+        for chunk in iter(lambda: fil.read(1 << 20), b""):
+            md5.update(chunk)
+    return md5.hexdigest()
+
+
+def dv_converts(obj, gsettings):
+    """Tell if documentviewer converts obj when it is added or modified: following its layout or,
+    for a categorized element (annex), following its category preview."""
+    if obj.getLayout() == "documentviewer" and gsettings.auto_convert:
+        return True
+    category_id = getattr(aq_base(obj), "content_category", None)
+    if not category_id:
+        return False
+    try:
+        return get_category_object(obj, category_id).show_preview in (1, 2)
+    except KeyError:
+        return False
+
+
+def documentviewer_text(obj, named_file):
+    """Return the file text extracted by documentviewer, so it is not extracted a second time when indexing.
+
+    None when documentviewer does not give it: the file must be transformed.
+    u"" while documentviewer has not converted the current file: subscribers.reindex_searchable_text_after_conversion
+    reindexes SearchableText when it is done."""
+    if is_dv_conv_in_error(obj):
+        return None
+    gsettings = GlobalSettings(api.portal.get())
+    # the annotation is read directly because Settings(obj) creates it when missing
+    settings = IAnnotations(obj).get("collective.documentviewer", {})
+    if (
+        not settings.get("enable_indexation", gsettings.enable_indexation)
+        or not allowedDocumentType(obj, gsettings.auto_layout_file_types)
+        or not dv_converts(obj, gsettings)
+    ):
+        return None
+    # successfully_converted is missing (None) until the first conversion ends, then True or False
+    converted = settings.get("successfully_converted")
+    if converted is False:  # the last conversion failed: no text to use
+        return None
+    if converted is None:  # never converted yet: the text will come at the end of the conversion
+        return u""
+    # text blobs are only stored with the Blob storage
+    text_names = [name for name in settings.get("blob_files", {}) if name.startswith("text/")]
+    if settings.get("filehash") is None or not text_names:
+        return None
+    if settings["filehash"] != file_md5(named_file):
+        return u""  # the file was modified since its conversion
+    texts = []
+    for name in natsorted(text_names):
+        with settings["blob_files"][name].open("r") as text_file:
+            texts.append(text_file.read())
+    return " ".join(texts)
+
+
+@indexer(IAnnex)
+def annex_searchable_text(obj):
+    """SearchableText of an annex (dmsappendixfile, annex), using the file text extracted by documentviewer.
+    The other IAnnex (dmsmainfile, dmsommainfile) use ScanSearchableExtender through collective.dexteritytextindexer."""
+    named_file = IPrimaryFieldInfo(obj).value
+    dv_text = None if named_file is None else documentviewer_text(obj, named_file)
+    if dv_text is None:
+        # the plone.app.contenttypes File indexer, transforming the file
+        return SearchableText_file.callable(obj)
+    return _unicode_save_string_concat(SearchableText(obj), dv_text)
+
+
 @implementer(IDynamicTextIndexExtender)
 class ScanSearchableExtender(object):
     adapts(IScanFields)
@@ -907,6 +985,9 @@ class ScanSearchableExtender(object):
         primary_field = IPrimaryFieldInfo(self.context)
         if primary_field.value is None:
             return self.searchable_text()
+        dv_text = documentviewer_text(self.context, primary_field.value)
+        if dv_text is not None:
+            return _unicode_save_string_concat(self.searchable_text(), dv_text).lstrip(" ")
         mimetype = primary_field.value.contentType
         transforms = getToolByName(self.context, "portal_transforms")
         value = str(primary_field.value.data)

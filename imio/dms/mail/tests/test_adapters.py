@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 from collections import OrderedDict
+from collective.dexteritytextindexer.indexer import dynamic_searchable_text_indexer
 from collective.dms.mailcontent.dmsmail import internalReferenceOutgoingMailDefaultValue
+from collective.documentviewer.settings import GlobalSettings
 from collective.iconifiedcategory.interfaces import IIconifiedInfos
 from collective.iconifiedcategory.utils import calculate_category_id
 from collective.iconifiedcategory.utils import get_category_object
@@ -8,9 +10,13 @@ from collective.iconifiedcategory.utils import update_categorized_elements
 from collective.wfadaptations.api import add_applied_adaptation
 from datetime import datetime
 from imio.dms.mail import PRODUCT_DIR
+from imio.dms.mail.adapters import annex_searchable_text
 from imio.dms.mail.adapters import default_criterias
 from imio.dms.mail.adapters import DmsAppendixFilePrintableAdapter
 from imio.dms.mail.adapters import DmsCategorizedObjectInfoAdapter
+from imio.dms.mail.adapters import documentviewer_text
+from imio.dms.mail.adapters import dv_converts
+from imio.dms.mail.adapters import file_md5
 from imio.dms.mail.adapters import IdmSearchableExtender
 from imio.dms.mail.adapters import im_sender_email_index
 from imio.dms.mail.adapters import IncomingMailHighestValidationCriterion
@@ -53,16 +59,20 @@ from imio.helpers.test_helpers import ImioTestHelpers
 from imio.helpers.tests.test_pdf import _pdf_page_count
 from plone import api
 from plone.dexterity.utils import createContentInContainer
+from plone.indexer.interfaces import IIndexer
 from plone.namedfile.file import NamedBlobFile
 from plone.registry.interfaces import IRegistry
 from z3c.relationfield.relation import RelationValue
+from zope.annotation import IAnnotations
 from zope.component import getAdapter
+from zope.component import getMultiAdapter
 from zope.component import getUtility
 from zope.intid.interfaces import IIntIds
 from zope.lifecycleevent import Attributes
 from zope.lifecycleevent import ObjectModifiedEvent
 from zope.schema.interfaces import IVocabularyFactory
 
+import os
 import unittest
 import zope.event
 
@@ -365,6 +375,100 @@ class TestAdapters(unittest.TestCase, ImioTestHelpers):
         )
         ext = ScanSearchableExtender(obj)
         self.assertEqual(ext(), "testid2 title 010999900000690 IMIO010999900000690 description One word\n")
+        # a pdf converted by documentviewer: its extracted text is used
+        with open(os.path.join(PRODUCT_DIR, "Extensions", "011500000000001.pdf"), "rb") as fh:
+            pdf = fh.read()
+        obj = createContentInContainer(
+            imail, "dmsmainfile", id="testid3", title="title", file=NamedBlobFile(pdf, filename=u"testid3.pdf")
+        )
+        ext = ScanSearchableExtender(obj)
+        self.assertTrue(ext().startswith("testid3 title Commune de Belleville"))
+        # the file is modified and not yet converted: its text is pending
+        obj.file = NamedBlobFile(pdf + "\n", filename=u"testid3.pdf")
+        self.assertEqual(ext(), "testid3 title")
+
+    def test_file_md5(self):
+        self.assertEqual(file_md5(NamedBlobFile("One word\n", filename=u"t.txt")), "e5c5c746835b9526a2e56b11d67e246f")
+
+    def test_dv_converts(self):
+        gsettings = GlobalSettings(self.portal)
+        omail = get_object(oid="reponse1", ptype="dmsoutgoingmail")
+        category = self.portal["annexes_types"]["outgoing_appendix_files"]["outgoing-appendix-file"]
+        annex = createContentInContainer(
+            omail, "annex", checkConstraints=False, content_category=calculate_category_id(category),
+            file=NamedBlobFile("One word\n", filename=u"t.txt")
+        )
+        # an annex is converted following its category preview
+        self.assertEqual(annex.getLayout(), "view")
+        self.assertFalse(dv_converts(annex, gsettings))
+        category.show_preview = 1
+        self.assertTrue(dv_converts(annex, gsettings))
+        annex.content_category = u"unknown"
+        self.assertFalse(dv_converts(annex, gsettings))
+        # a file is converted following its documentviewer layout
+        self.assertTrue(dv_converts(omail["1"], gsettings))
+        gsettings.auto_convert = False
+        self.assertFalse(dv_converts(omail["1"], gsettings))
+        gsettings.auto_convert = True
+
+    def test_documentviewer_text(self):
+        imail = sub_create(self.portal["incoming-mail"], "dmsincomingmail", datetime.now(), "id1")
+        # a txt file is not converted by documentviewer: it must be transformed
+        obj = createContentInContainer(imail, "dmsmainfile", file=NamedBlobFile("One word\n", filename=u"t.txt"))
+        self.assertIsNone(documentviewer_text(obj, obj.file))
+        # documentviewer converts a pdf when added: its extracted text is given
+        with open(os.path.join(PRODUCT_DIR, "Extensions", "011500000000001.pdf"), "rb") as fh:
+            pdf = fh.read()
+        obj = createContentInContainer(imail, "dmsmainfile", file=NamedBlobFile(pdf, filename=u"f.pdf"))
+        settings = IAnnotations(obj)["collective.documentviewer"]
+        self.assertTrue(settings["successfully_converted"])
+        self.assertTrue(documentviewer_text(obj, obj.file).startswith("Commune de Belleville"))
+        # previews cleaned by utils.dv_clean: the text blobs are removed, the file must be transformed
+        blob_files = settings["blob_files"]
+        settings["blob_files"] = {name: blob for name, blob in blob_files.items() if not name.startswith("text/")}
+        self.assertIsNone(documentviewer_text(obj, obj.file))
+        settings["blob_files"] = blob_files
+        # the file is modified and not yet converted: its text is pending
+        obj.file = NamedBlobFile(pdf + "\n", filename=u"f.pdf")
+        self.assertEqual(documentviewer_text(obj, obj.file), u"")
+        # the conversion failed: the file must be transformed
+        settings["successfully_converted"] = False
+        self.assertIsNone(documentviewer_text(obj, obj.file))
+        # not yet converted
+        del settings["successfully_converted"]
+        self.assertEqual(documentviewer_text(obj, obj.file), u"")
+        # the conversion is blocked
+        settings["last_updated"] = "2050-01-01T00:00:00"
+        self.assertIsNone(documentviewer_text(obj, obj.file))
+
+    def test_annex_searchable_text(self):
+        pc = self.portal.portal_catalog
+        omail = get_object(oid="reponse1", ptype="dmsoutgoingmail")
+        with open(os.path.join(PRODUCT_DIR, "Extensions", "011500000000001.pdf"), "rb") as fh:
+            pdf = fh.read()
+        category = self.portal["annexes_types"]["outgoing_appendix_files"]["outgoing-appendix-file"]
+        # an annex without preview is not converted: its file is transformed
+        annex = createContentInContainer(
+            omail, "annex", checkConstraints=False, id="annex1", content_category=calculate_category_id(category),
+            file=NamedBlobFile(pdf, filename=u"annex1.pdf")
+        )
+        self.assertNotIn("successfully_converted", IAnnotations(annex)["collective.documentviewer"])
+        self.assertIn("Commune de Belleville", annex_searchable_text(annex)())
+        # an annex with preview is converted: the documentviewer text is used
+        category.show_preview = 1
+        annex = createContentInContainer(
+            omail, "annex", checkConstraints=False, id="annex2", content_category=calculate_category_id(category),
+            file=NamedBlobFile(pdf, filename=u"annex2.pdf")
+        )
+        self.assertTrue(IAnnotations(annex)["collective.documentviewer"]["successfully_converted"])
+        self.assertIn("Commune de Belleville", annex_searchable_text(annex)())
+        # the file is modified and not yet converted: its text is pending
+        annex.file = NamedBlobFile(pdf + "\n", filename=u"annex2.pdf")
+        self.assertNotIn("Commune de Belleville", annex_searchable_text(annex)())
+        # it is the indexer used for dmsappendixfile and annex, not for dmsmainfile
+        for obj, indexer_callable in ((annex, annex_searchable_text.callable),
+                                      (omail["1"], dynamic_searchable_text_indexer.callable)):
+            self.assertIs(getMultiAdapter((obj, pc), IIndexer, name="SearchableText").callable, indexer_callable)
 
     def test_IdmSearchableExtender(self):
         imail = sub_create(

@@ -23,6 +23,10 @@ Changelog
   [sgeulette]
 - Standardized all external methods added at site root with `docs_`. Migration corrects existing ones.
   [sgeulette]
+- The SearchableText of files (`ScanSearchableExtender`) and annexes (new `annex_searchable_text` indexer) uses
+  the file text extracted by documentviewer instead of transforming the file again: the text is indexed when the
+  conversion is finished (new `reindex_searchable_text_after_conversion` subscriber).
+  [sgeulette]
 - Reindexed the scan_id given to a file added to a signing session, so its signed version is consumed (PARAF-580).
   [chris-adam,sgeulette]
 - Gave to `gestion_contacts` group the Contributor and Editor roles on contacts, so its members can merge duplicates.

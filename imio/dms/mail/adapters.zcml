@@ -102,6 +102,7 @@
     <!-- INDEXES -->
     <adapter factory=".adapters.ScanSearchableExtender"
              name="collective.dms.scanbehavior.behaviors.IScanFieldsSearch" />
+    <adapter factory=".adapters.annex_searchable_text" name="SearchableText" />
 
     <adapter factory=".adapters.IdmSearchableExtender"
              name="imio.dms.mail.adapters.IdmSearchableExtender" />
