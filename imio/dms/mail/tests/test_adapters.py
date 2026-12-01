@@ -9,6 +9,7 @@ from collective.iconifiedcategory.utils import get_category_object
 from collective.iconifiedcategory.utils import update_categorized_elements
 from collective.wfadaptations.api import add_applied_adaptation
 from datetime import datetime
+from DateTime import DateTime
 from imio.dms.mail import PRODUCT_DIR
 from imio.dms.mail.adapters import annex_searchable_text
 from imio.dms.mail.adapters import default_criterias
@@ -431,12 +432,20 @@ class TestAdapters(unittest.TestCase, ImioTestHelpers):
         # the file is modified and not yet converted: its text is pending
         obj.file = NamedBlobFile(pdf + "\n", filename=u"f.pdf")
         self.assertEqual(documentviewer_text(obj, obj.file), u"")
+        # modified more than 2 days ago and still not converted: the conversion is lost, it must be transformed
+        obj.setModificationDate(DateTime() - 3)
+        self.assertIsNone(documentviewer_text(obj, obj.file))
+        obj.setModificationDate(DateTime())
         # the conversion failed: the file must be transformed
         settings["successfully_converted"] = False
         self.assertIsNone(documentviewer_text(obj, obj.file))
         # not yet converted
         del settings["successfully_converted"]
         self.assertEqual(documentviewer_text(obj, obj.file), u"")
+        # never converted for more than 2 days (e.g. existing file, lost async job): it must be transformed
+        obj.setModificationDate(DateTime() - 3)
+        self.assertIsNone(documentviewer_text(obj, obj.file))
+        obj.setModificationDate(DateTime())
         # the conversion is blocked
         settings["last_updated"] = "2050-01-01T00:00:00"
         self.assertIsNone(documentviewer_text(obj, obj.file))

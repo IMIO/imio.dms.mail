@@ -35,6 +35,7 @@ from collective.iconifiedcategory.utils import get_categorized_elements
 from collective.iconifiedcategory.utils import get_category_object
 from collective.iconifiedcategory.utils import update_categorized_elements
 from collective.task.interfaces import ITaskContent
+from DateTime import DateTime
 from imio.annex.content.annex import IAnnex
 from imio.dms.mail import _
 from imio.dms.mail import BACK_OR_AGAIN_ICONS
@@ -880,6 +881,9 @@ def imio_contact_source(contact):
     return value.replace(", ,", "").replace("  ,", "").replace(",  ", "")
 
 
+DV_CONVERSION_MAX_DAYS = 2  # after this delay, a pending documentviewer conversion is considered lost
+
+
 def file_md5(named_file):
     """Return the md5 hex digest of a NamedBlobFile content, as collective.documentviewer stores it in filehash."""
     md5 = hashlib.md5()
@@ -908,7 +912,7 @@ def documentviewer_text(obj, named_file):
 
     None when documentviewer does not give it: the file must be transformed.
     u"" while documentviewer has not converted the current file: subscribers.reindex_searchable_text_after_conversion
-    reindexes SearchableText when it is done."""
+    reindexes SearchableText when it is done. After DV_CONVERSION_MAX_DAYS, the file is transformed (None)."""
     if is_dv_conv_in_error(obj):
         return None
     gsettings = GlobalSettings(api.portal.get())
@@ -920,18 +924,20 @@ def documentviewer_text(obj, named_file):
         or not dv_converts(obj, gsettings)
     ):
         return None
+    # the conversion of a file added or modified recently is pending; older, it is lost (failed async job)
+    pending = u"" if obj.modified() > DateTime() - DV_CONVERSION_MAX_DAYS else None
     # successfully_converted is missing (None) until the first conversion ends, then True or False
     converted = settings.get("successfully_converted")
     if converted is False:  # the last conversion failed: no text to use
         return None
-    if converted is None:  # never converted yet: the text will come at the end of the conversion
-        return u""
+    if converted is None:  # never converted yet
+        return pending
     # text blobs are only stored with the Blob storage
     text_names = [name for name in settings.get("blob_files", {}) if name.startswith("text/")]
     if settings.get("filehash") is None or not text_names:
         return None
-    if settings["filehash"] != file_md5(named_file):
-        return u""  # the file was modified since its conversion
+    if settings["filehash"] != file_md5(named_file):  # the file was modified since its conversion
+        return pending
     texts = []
     for name in natsorted(text_names):
         with settings["blob_files"][name].open("r") as text_file:
