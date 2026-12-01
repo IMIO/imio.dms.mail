@@ -1027,7 +1027,10 @@ class ImioDmsOutgoingMailWfConditionsAdapter(object):
         if is_in_user_groups(["expedition"], admin=True):
             return True
         # TODO esign check if esign process is terminated
-        return False
+        if is_esign(self.context):
+            return False
+        # hand signature: an Editor (e.g. decentralized dispatch) can mark as signed
+        return "Editor" in api.user.get_roles(obj=self.context)
 
 
 InitializeClass(ImioDmsOutgoingMailWfConditionsAdapter)
