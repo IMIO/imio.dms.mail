@@ -11,6 +11,7 @@ from collective.dms.basecontent.dmsdocument import IDmsDocument
 from collective.eeafaceted.batchactions.browser.views import BaseARUOBatchActionForm
 from collective.eeafaceted.batchactions.browser.views import BaseBatchActionForm
 from collective.eeafaceted.batchactions.browser.views import ContactBaseBatchActionForm
+from collective.eeafaceted.batchactions.browser.views import TransitionBatchActionForm
 from collective.eeafaceted.batchactions.utils import cannot_modify_field_msg
 from collective.eeafaceted.batchactions.utils import filter_on_permission
 from collective.eeafaceted.batchactions.utils import is_permitted
@@ -31,6 +32,7 @@ from plone import api
 from Products.CMFPlone.utils import safe_unicode
 from Products.statusmessages import STATUSMESSAGEKEY
 from Products.statusmessages.interfaces import IStatusMessage
+from z3c.form.browser.radio import RadioFieldWidget
 from z3c.form.browser.select import SelectFieldWidget
 from z3c.form.field import Fields
 from ZODB.POSException import ConflictError
@@ -172,6 +174,40 @@ class OutgoingDateBatchActionForm(BaseBatchActionForm):
                 obj = brain.getObject()
                 obj.outgoing_date = data["outgoing_date"]
                 modified(obj, Attributes(IImioDmsOutgoingMail, "outgoing_date"))
+
+
+class OMTransitionBatchActionForm(TransitionBatchActionForm):
+    """A mail whose email or print is still to be done is not marked as sent, unless the check is bypassed."""
+
+    def _update(self):
+        super(OMTransitionBatchActionForm, self)._update()
+        if "mark_as_sent" in self.voc:
+            self.fields += Fields(schema.Bool(
+                __name__="bypass_send_check",
+                title=_(u"Bypass the send modes check?"),
+                description=_(u"By default, a mail whose email or print is still to be done is not marked as sent."),
+                default=False,
+                required=False))
+            self.fields["bypass_send_check"].widgetFactory = RadioFieldWidget
+
+    def _apply(self, **data):
+        if data["transition"] == "mark_as_sent" and not data.get("bypass_send_check"):
+            pending, ready = [], []
+            for brain in self.brains:
+                obj = brain.getObject()
+                if obj.email_to_be_sent() or obj.to_be_printed():
+                    pending.append(brain)
+                else:
+                    ready.append(brain)
+            if pending:
+                api.portal.show_message(
+                    _(u"Not marked as sent, the email or the print is still to be done: ${elements}",
+                      mapping={"elements": u", ".join([safe_unicode(brain.Title) for brain in pending])}),
+                    request=self.request,
+                    type="warning",
+                )
+                self.brains = ready
+        super(OMTransitionBatchActionForm, self)._apply(**data)
 
 
 class SendModesBatchActionForm(BaseARUOBatchActionForm):

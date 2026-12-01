@@ -309,6 +309,17 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         self.assertEqual(content[self.b_pdf.getId()], self.b_pdf.file.data)
 
 
+    def test__do_export(self):
+        """The export of an outgoing mail appends the date to print_status."""
+        form = self.omail.restrictedTraverse("@@export-to-pdf-before-signature")
+        self.assertIsNone(self.omail.print_status)
+        self.assertTrue(form._do_export({"elements": [self.b_pdf.getId()], "two_sided": False}))
+        first = self.omail.print_status
+        self.assertTrue(first)
+        form._do_export({"elements": [self.b_pdf.getId()], "two_sided": False})
+        self.assertTrue(self.omail.print_status.startswith(first + u" "))
+
+
 class TestExportToPDFBatchActionForm(ExportToPdfTestCase):
     """Test imio.dms.mail.browser.export_to_pdf.ExportToPDFBatchActionForm."""
 
@@ -439,6 +450,7 @@ class TestExportToPDFBatchActionForm(ExportToPdfTestCase):
         self.assertEqual(self.request.response.getHeader("X-Refresh-Faceted"), "1")
         # already sent: no transition, no error
         form._transition_elements({"do_transition": True, "outgoing_date": outgoing_date})
+        self.assertTrue(self.omail.print_status)
         # sign requests: closed, without outgoing date
         form = self.portal["requests"]["requests-searches"].restrictedTraverse(
             "@@export-to-pdf-after-signature-batch-action")
@@ -446,6 +458,20 @@ class TestExportToPDFBatchActionForm(ExportToPdfTestCase):
         self.assertEqual(form.after_export_transition, "close")
         self.assertIn("do_transition", form.fields)
         self.assertNotIn("outgoing_date", form.fields)
+
+    def test__transition_elements_email_not_sent(self):
+        """A mail also sent by email is not marked as sent while the email is not sent."""
+        self.request["uids"] = self.omail.UID()
+        self.omail.send_modes = [u"email", u"post"]
+        self.omail.can_do_export_to_pdf_after_signature = lambda: True  # signed
+        form = self._form("export-to-pdf-after-signature-batch-action")
+        form.update()
+        self.assertTrue(form._apply(two_sided=False, mailing_appendices=False, do_transition=True))
+        self.assertTrue(self.omail.print_status)
+        self.assertEqual(self.portal.portal_workflow.getInfoFor(self.omail, "review_state"), "created")
+        self.omail.email_status = u"sent"
+        form._transition_elements({"do_transition": True})
+        self.assertEqual(self.portal.portal_workflow.getInfoFor(self.omail, "review_state"), "sent")
 
     def test__transition_elements_before_signature(self):
         """Before signature, do_transition (off by default) puts the mail to be signed, without outgoing date."""

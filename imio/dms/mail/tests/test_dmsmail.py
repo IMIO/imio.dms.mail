@@ -546,6 +546,21 @@ class TestDmsmail(unittest.TestCase, ImioTestHelpers):
         org.email = u"grh@macommune.be"
         self.assertEqual(om.get_sender_email(), u"grh@macommune.be")  # get nearest email
 
+    def test_OM_print_status(self):
+        om = get_object(oid="reponse1", ptype="dmsoutgoingmail")
+        om.send_modes = [u"email"]
+        self.assertIsNone(om.print_status)
+        self.assertFalse(om.to_be_printed())
+        om.send_modes = [u"email", u"post"]
+        self.assertTrue(om.to_be_printed())
+        om.add_print_status()
+        self.assertTrue(om.print_status)
+        self.assertFalse(om.to_be_printed())
+        # dates are concatenated
+        first = om.print_status
+        om.add_print_status()
+        self.assertTrue(om.print_status.startswith(first + u" "))
+
     def test_OM_get_recipient_emails(self):
         om = get_object(oid="reponse1", ptype="dmsoutgoingmail")
         self.assertIsNone(om.orig_sender_email)
@@ -617,6 +632,13 @@ class TestDmsmail(unittest.TestCase, ImioTestHelpers):
         self.assertFalse(adapted.can_be_sent())
         omail.email_status = u"sent at ..."
         self.assertTrue(adapted.can_be_sent())
+        # also sent by post: must be printed
+        omail.send_modes = [u"email", u"post"]
+        self.assertFalse(adapted.can_be_sent())
+        omail.print_status = u"printed at ..."
+        self.assertTrue(adapted.can_be_sent())
+        omail.email_status = None
+        self.assertFalse(adapted.can_be_sent())
         # define as normal mail
         omail.send_modes = [u"post"]
         self.assertFalse(omail.is_email())

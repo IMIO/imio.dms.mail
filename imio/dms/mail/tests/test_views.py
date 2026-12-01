@@ -326,6 +326,21 @@ class TestSendEmail(unittest.TestCase):
         self.assertIn("My email content.", mail_host.messages[0])
         self.assertEqual(api.content.get_state(omail1), "sent")
         self.assertIsNotNone(omail1.email_status)
+        # also sent by post: not closed while not printed
+        omail2 = get_object(oid="reponse2", ptype="dmsoutgoingmail")
+        omail2.send_modes = [u"email", u"post"]
+        omail2.email_subject = u"Email subject"
+        omail2.email_sender = u"sender@mio.be"
+        omail2.email_recipient = u"contakt@mio.be"
+        omail2.email_body = richtextval(u"My email content.")
+        state = api.content.get_state(omail2)
+        view = omail2.unrestrictedTraverse("@@send_email")
+        view()
+        self.assertIsNotNone(omail2.email_status)
+        self.assertEqual(api.content.get_state(omail2), state)
+        omail2.add_print_status()
+        view()
+        self.assertEqual(api.content.get_state(omail2), "sent")
 
 
 class TestRenderEmailSignature(unittest.TestCase):

@@ -41,6 +41,10 @@ class Migrate_To_3_1_8(Migrate_To_3_1):  # noqa
             # Duplicates management group can merge (delete) contacts
             self.contacts.manage_addLocalRoles("gestion_contacts", ["Contributor", "Editor"])
 
+        if self.is_in_part("d"):  # new outgoing mail print_status field (DMS-1270)
+            finished = self.add_print_status()
+            logger.info("Part d is {}finished".format("" if finished else "not "))
+
         if self.is_in_part("t"):  # final steps, adding om_templates_generation external method
             if self.old_version != self.new_version:
                 self.run_finalization()

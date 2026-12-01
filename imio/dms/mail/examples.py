@@ -1079,6 +1079,7 @@ def configure_imio_dms_mail(context):
             "ITask.task_description",
             "ITask.due_date",
             "outgoing_date",
+            "print_status",
             "external_reference_no",
             "IClassificationFolder.classification_categories",
             "IClassificationFolder.classification_folders",

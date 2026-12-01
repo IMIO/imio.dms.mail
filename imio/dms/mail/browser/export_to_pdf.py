@@ -188,6 +188,12 @@ class ExportToPDFForm(PreselectElementsMixin, ExportPDFForm):
         """Odt and docx files are converted to PDF before being concatenated."""
         return {element_id: pdf_content(self.context[element_id].file) for element_id in data["elements"]}
 
+    def _do_export(self, data):
+        pdf_file_content = super(ExportToPDFForm, self)._do_export(data)
+        if pdf_file_content and self.context.portal_type == "dmsoutgoingmail":
+            self.context.add_print_status()
+        return pdf_file_content
+
 
 class ExportToPDFBeforeSignatureForm(ExportToPDFForm):
 
@@ -287,6 +293,10 @@ class ExportToPDFBatchActionForm(ExportPDFBatchActionForm):
         # mailing_appendices is only known now
         self.annexes = self._get_annexes(data)
         pdf_file_content = super(ExportToPDFBatchActionForm, self)._apply(**data)
+        if pdf_file_content:
+            for obj in self._elements():
+                if obj.portal_type == "dmsoutgoingmail":
+                    obj.add_print_status()
         if pdf_file_content and data.get("do_transition"):
             self._transition_elements(data)
         return pdf_file_content
@@ -297,6 +307,8 @@ class ExportToPDFBatchActionForm(ExportPDFBatchActionForm):
         for brain in self.brains:
             obj = brain.getObject()
             if obj in excluded or self.after_export_transition not in get_transitions(obj):
+                continue
+            if self.after_export_transition == "mark_as_sent" and obj.email_to_be_sent():
                 continue
             if data.get("outgoing_date"):
                 obj.outgoing_date = data["outgoing_date"]

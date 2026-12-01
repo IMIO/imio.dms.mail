@@ -1445,6 +1445,7 @@ class IImioDmsMailConfig(model.Schema):
                     "send_modes",
                     "reply_to",
                     "outgoing_date",
+                    "print_status",
                     "internal_reference_no",
                     "email_status",
                     "email_subject",
