@@ -1,8 +1,7 @@
 *** Settings ***
-Documentation  Plone 6 Classic UI keywords. Same keyword names and arguments as ui_plone4.robot.
-...            Robot Framework 3.0 syntax: shared with the Plone 4.3 (Python 2) environment.
+Documentation  Plone 6 Classic UI keywords.
 ...            Checked on iA.Docs (imio.dms.mail) Plone 6.2: the keywords used by the test_*.robot suites.
-...            Not used yet (asset keywords kept for the parity with ui_plone4.robot): Log in with the login form,
+...            Not used yet (asset keywords): Log in with the login form,
 ...            the content action and personal action keywords, Open the add menu, Cancel the modal,
 ...            The page is not an error, The page is not found, The edit link is not available.
 Resource  plone/app/robotframework/selenium.robot
@@ -57,7 +56,7 @@ The personal action is not available
     Page should not contain element  css=#personaltools-${action_id}
 
 The modal is open
-    [Documentation]  Overlay (Plone 4) or modal (Plone 6) showing its loaded content (a form, the quick upload):
+    [Documentation]  Modal showing its loaded content (a form, the quick upload):
     ...              pat-plone-modal only shows the modal once its content is loaded
     Wait until element is visible  ${MODAL} .modal-body
 

@@ -1,9 +1,9 @@
 *** Settings ***
-Documentation  iA.Docs keywords of the test_*.robot suites, built only on the ui_plone${PLONE_MAJOR}.robot
+Documentation  iA.Docs keywords of the test_*.robot suites, built only on the ui_plone6.robot
 ...            keywords and plone.app.robotframework. Robot Framework 3.0 syntax.
 ...            Layer: imio.dms.mail.testing.ACCEPTANCE (examples profile: 9 incoming and 9 outgoing mails,
 ...            users encodeur, agent, chef, dirg..., siteadmin).
-Resource  ui_plone${PLONE_MAJOR}.robot
+Resource  ui_plone6.robot
 
 
 *** Keywords ***
