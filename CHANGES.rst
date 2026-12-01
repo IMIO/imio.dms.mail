@@ -31,8 +31,8 @@ Changelog
   [chris-adam]
 - Ordered imio.esign signers by held position, removed ones dropped from the order (PARAF-527).
   [chris-adam]
-- An agent can mark a hand signed outgoing mail as signed, then send its email (DMS-1269).
-  [chris-adam]
+- As Editor, an agent can mark a hand signed outgoing mail as signed (DMS-1269).
+  [chris-adam,sgeulette]
 
 3.1.7 (2026-11-17)
 ------------------

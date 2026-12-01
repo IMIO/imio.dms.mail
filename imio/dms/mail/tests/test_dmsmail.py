@@ -632,8 +632,10 @@ class TestDmsmail(unittest.TestCase, ImioTestHelpers):
         omail.treating_groups = get_registry_organizations()[0]  # direction-generale
         # admin
         self.assertTrue(adapted.can_mark_as_signed())
-        # hand signature
-        self.change_user("chef")
+        # hand signature: only an Editor
+        self.change_user("lecteur")
+        self.assertFalse(adapted.can_mark_as_signed())
+        omail.manage_addLocalRoles("lecteur", ["Editor"])
         self.assertTrue(adapted.can_mark_as_signed())
         # electronic signature
         omail.esign = True

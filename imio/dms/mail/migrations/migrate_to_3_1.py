@@ -248,7 +248,6 @@ class Migrate_To_3_1(Migrator):  # noqa
                 if changes:
                     api.portal.set_registry_record(key, values)
 
-            self.update_om_signed_localroles()
             # clean catalog
             self.clean_catalog()
             # update permissions, roles and reindex allowedRolesAndUsers
@@ -789,18 +788,6 @@ class Migrate_To_3_1(Migrator):  # noqa
         """Install collective.collabora and set its server url. Collabora edit stays disabled."""
         self.install(["collective.collabora"])
         configure_collabora()
-
-    def update_om_signed_localroles(self):
-        """Agents send the email of a signed outgoing mail, not of a mail to be signed."""
-        lr, fti = fti_configuration(portal_type="dmsoutgoingmail")
-        for field, suffix in (("treating_groups", "encodeur"), ("creating_group", CREATING_GROUP_SUFFIX)):
-            states = lr.get(field, {})
-            if suffix in states.get("signed", {}) and "Editor" not in states["signed"][suffix]["roles"]:
-                states["signed"][suffix]["roles"].append("Editor")
-                lr._p_changed = True
-            if suffix in states.get("to_be_signed", {}) and "Editor" in states["to_be_signed"][suffix]["roles"]:
-                states["to_be_signed"][suffix]["roles"].remove("Editor")
-                lr._p_changed = True
 
 
 def migrate(context):  # noqa
