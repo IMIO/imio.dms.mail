@@ -64,6 +64,7 @@ from zope.lifecycleevent import modified
 from zope.lifecycleevent import ObjectModifiedEvent
 from zope.lifecycleevent import ObjectRemovedEvent
 
+import os
 import unittest
 import zope.event
 
@@ -1744,6 +1745,22 @@ class TestSubscribers(unittest.TestCase, ImioTestHelpers):
         self.assertListEqual(index_value, ["e0010", "title", u"010999900000691", "imio010999900000691", u"691"])
         # event without scan_id attribute
         zope.event.notify(ObjectModifiedEvent(f1))
+
+    def test_reindex_searchable_text_after_conversion(self):
+        pc = self.portal.portal_catalog
+        with open(os.path.join(PRODUCT_DIR, "Extensions", "011500000000001.pdf"), "rb") as fh:
+            pdf = fh.read()
+        category = self.portal["annexes_types"]["incoming_appendix_files"]["incoming-appendix-file"]
+        category.show_preview = 1
+        # documentviewer converts the files when added, then their text is indexed
+        for ptype, oid in (("dmsmainfile", "f1"), ("dmsappendixfile", "a1"), ("annex", "a2")):
+            obj = createContentInContainer(self.imail, ptype, checkConstraints=False, id=oid,
+                                           content_category=calculate_category_id(category),
+                                           file=NamedBlobFile(pdf, filename=u"{}.pdf".format(oid)))
+            self.assertTrue(IAnnotations(obj)["collective.documentviewer"]["successfully_converted"])
+            rid = pc(UID=obj.UID())[0].getRID()
+            index_value = pc._catalog.getIndex("SearchableText").getEntryForObject(rid, default=[])
+            self.assertIn("belleville", index_value, ptype)
 
     def test_user_related_modification(self):
         voc_inst = AssignedUsersWithDeactivatedVocabulary()
