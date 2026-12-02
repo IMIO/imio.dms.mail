@@ -586,8 +586,7 @@ class Migrate_To_3_1(Migrator):  # noqa
             else:  # hand signed: printed to be or already manually signed
                 printed = brain.review_state in ("scanned", "to_be_signed", "signed", "sent")
             if printed and not obj.print_status:
-                obj.print_status = _(u"Printed at ${date_hour}.",
-                                     mapping={"date_hour": obj.modified().strftime("%Y-%m-%d %H:%M")})
+                obj.print_status = safe_unicode(obj.modified().strftime("%Y-%m-%d %H:%M"))
             obj.reindexObject(idxs=["markers"])
             if batch_handle_key(key, batch_keys, batch_config):
                 break

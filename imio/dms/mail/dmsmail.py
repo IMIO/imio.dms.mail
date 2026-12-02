@@ -35,7 +35,6 @@ from datetime import datetime
 from datetime import timedelta
 from dexterity.localrolesfield.field import LocalRolesField
 from imio.dms.mail import _
-from imio.dms.mail import _tr
 from imio.dms.mail import AUC_RECORD
 from imio.dms.mail import BACK_OR_AGAIN_ICONS
 from imio.dms.mail import CONTACTS_PART_SUFFIX
@@ -90,7 +89,6 @@ from zope.component import getUtility
 from zope.interface import alsoProvides
 from zope.interface import implementer
 from zope.interface import Invalid
-from zope.lifecycleevent import modified
 from zope.schema import ValidationError
 from zope.schema.fieldproperty import FieldProperty
 from zope.schema.interfaces import IContextSourceBinder
@@ -730,7 +728,7 @@ class IImioDmsOutgoingMail(IDmsOutgoingMail):
     directives.widget("outgoing_date", DatetimeFieldWidget, show_today_link=True, show_time=True)
 
     print_status = schema.TextLine(
-        title=_(u"Print status"),
+        title=_(u"Print date"),
         required=False,
     )
     directives.write_permission(print_status="cmf.ManagePortal")
@@ -794,11 +792,15 @@ class ImioDmsOutgoingMail(DmsOutgoingMail):
         """
         return any(val.startswith("post") for val in self.send_modes or ())
 
-    def add_print_status(self):
-        """Appends the print date to print_status: the files to send have been exported to be printed."""
-        status = _tr(u"Printed at ${date_hour}.", mapping={"date_hour": datetime.now().strftime("%Y-%m-%d %H:%M")})
-        self.print_status = self.print_status and u"{} {}".format(self.print_status, status) or status
-        modified(self)
+    def add_print_status(self, reindex=True):
+        """Appends the current date to print_status: the files to send have been exported to be printed.
+
+        :param reindex: reindex the markers
+        """
+        date = u"{:%Y-%m-%d %H:%M}".format(datetime.now())
+        self.print_status = self.print_status and u"{}, {}".format(self.print_status, date) or date
+        if reindex:
+            self.reindexObject(idxs=["markers"])
 
     def email_to_be_sent(self):
         """Check if the mail is also sent by email and the email has not been sent yet.

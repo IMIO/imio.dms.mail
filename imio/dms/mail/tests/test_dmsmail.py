@@ -554,12 +554,18 @@ class TestDmsmail(unittest.TestCase, ImioTestHelpers):
         om.send_modes = [u"email", u"post"]
         self.assertTrue(om.to_be_printed())
         om.add_print_status()
-        self.assertTrue(om.print_status)
+        self.assertRegexpMatches(om.print_status, ur"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$")
         self.assertFalse(om.to_be_printed())
         # dates are concatenated
         first = om.print_status
         om.add_print_status()
-        self.assertTrue(om.print_status.startswith(first + u" "))
+        self.assertTrue(om.print_status.startswith(first + u", "))
+        # the markers are reindexed, or not
+        om2 = get_object(oid="reponse2", ptype="dmsoutgoingmail")
+        om2.add_print_status(reindex=False)
+        self.assertFalse(self.portal.portal_catalog(UID=om2.UID(), markers="printed"))
+        om2.add_print_status()
+        self.assertTrue(self.portal.portal_catalog(UID=om2.UID(), markers="printed"))
 
     def test_OM_get_recipient_emails(self):
         om = get_object(oid="reponse1", ptype="dmsoutgoingmail")

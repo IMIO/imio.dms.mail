@@ -322,7 +322,7 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         first = self.omail.print_status
         self.assertTrue(first)
         form._do_export({"elements": [self.b_pdf.getId()], "two_sided": False})
-        self.assertTrue(self.omail.print_status.startswith(first + u" "))
+        self.assertTrue(self.omail.print_status.startswith(first + u", "))
 
     def test__do_export_pdf(self):
         """A single file is returned as is or once converted, several files are concatenated."""
