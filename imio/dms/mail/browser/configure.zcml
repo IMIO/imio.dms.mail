@@ -1292,6 +1292,18 @@
             />
     </unconfigure>
 
+    <!-- the imio.esign acroform errors viewlet is registered for the signable files only, see below -->
+    <unconfigure package="imio.esign.browser">
+        <browser:viewlet
+            for="imio.annex.content.annex.IAnnex"
+            manager="plone.app.layout.viewlets.interfaces.IAboveContentTitle"
+            name="esign-acroform-errors"
+            template="templates/acroform_errors.pt"
+            class=".views.AcroformErrorsViewlet"
+            permission="zope2.View"
+            />
+    </unconfigure>
+
     <!-- Override @@usergroup-userprefs -->
     <configure package="plone.app.controlpanel">
         <browser:page
@@ -1502,13 +1514,21 @@
             permission="zope2.View"
         />
 
+        <!-- only the files that can be signed: not the incoming mail main file (dmsmainfile) nor the annex -->
         <browser:viewlet
-            for="imio.annex.content.annex.IAnnex"
+            for="imio.dms.mail.dmsfile.IImioDmsFile"
             manager="plone.app.layout.viewlets.interfaces.IAboveContentTitle"
             name="esign-acroform-errors"
             class="imio.dms.mail.browser.viewlets.ImioAcroformErrorsViewlet"
             permission="zope2.View"
-            layer="imio.dms.mail.interfaces.IImioDmsMailLayer"
+        />
+
+        <browser:viewlet
+            for="imio.dms.mail.dmsfile.IImioDmsAppendixFile"
+            manager="plone.app.layout.viewlets.interfaces.IAboveContentTitle"
+            name="esign-acroform-errors"
+            class="imio.dms.mail.browser.viewlets.ImioAcroformErrorsViewlet"
+            permission="zope2.View"
         />
 
         <browser:viewlet

@@ -1734,7 +1734,7 @@ def acroform_errors(container, stored=False):
     res = []
     for fobj in container.values():
         if fobj.portal_type not in ("dmsommainfile", "dmsappendixfile") or not getattr(fobj, "to_sign", False) \
-                or getattr(fobj, "signed", False):
+                or getattr(fobj, "signed", False) or getattr(fobj, "esigned", False):
             continue
         errors = check_file(fobj, nb_signers, container.seal, stored)
         if errors:

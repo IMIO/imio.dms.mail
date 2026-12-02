@@ -20,8 +20,8 @@ from imio.dms.mail.browser.table import OMVersionsTable
 from imio.dms.mail.browser.table import SignRequestVersionsTable
 from imio.dms.mail.browser.views import ImioSessionsListingView
 from imio.dms.mail.dmsmail import IImioDmsOutgoingMail
-from imio.dms.mail.dmssignrequest import IImioDmsSignRequest
 from imio.dms.mail.utils import acroform_errors
+from imio.dms.mail.utils import is_esign
 from imio.esign.browser.views import AcroformErrorsViewlet
 from imio.esign.browser.views import BaseSignersOrderViewlet
 from imio.esign.browser.views import FacetedSessionInfoViewlet
@@ -308,8 +308,10 @@ class ImioAcroformErrorsViewlet(AcroformErrorsViewlet):
     def errors(self):
         """Return OrderedDict {file uid: (file object, [translated error messages])}."""
         container = aq_parent(self.context) if IAnnex.providedBy(self.context) else self.context
-        signable = IImioDmsOutgoingMail.providedBy(container) or IImioDmsSignRequest.providedBy(container)
-        if not signable or not container.approval().is_state_before_or_approve():
+        # only an outgoing mail or a sign request can be signed electronically, without it no session to check
+        if not is_esign(container):
+            return OrderedDict()
+        if not container.approval().is_state_before_or_approve():
             return super(ImioAcroformErrorsViewlet, self).errors
         uid = self.context.UID()
         return OrderedDict(

@@ -41,7 +41,7 @@ Changelog
 - As Editor, an agent can mark a hand signed outgoing mail as signed (DMS-1269).
   [chris-adam,sgeulette]
 - Validated the acroform signature and seal tags of the files to sign against the signers and seal (PARAF-503).
-  [chris-adam]
+  [chris-adam,sgeulette]
 
 3.1.7 (2026-11-17)
 ------------------

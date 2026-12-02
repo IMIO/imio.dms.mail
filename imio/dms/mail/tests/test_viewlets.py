@@ -18,6 +18,7 @@ from imio.esign.config import set_esign_registry_enforce_signers_order
 from imio.esign.config import set_esign_registry_signers_order
 from imio.esign.interfaces import IImioEsignLayer
 from imio.helpers.content import get_object
+from mock import patch
 from plone import api
 from plone.app.testing import login
 from plone.dexterity.utils import createContentInContainer
@@ -210,6 +211,33 @@ class TestImioAcroformErrorsViewlet(unittest.TestCase):
         # --- a file of an incoming mail: only its sessions are checked ---
         imail = get_object(oid="courrier1", ptype="dmsincomingmail")
         self.assertEqual(errors(imail.objectValues()[0]), OrderedDict())
+        # --- without electronic signature, nothing is checked, even the sessions ---
+        omail, afile = create_om_with_tags(self.portal, "omail-acroform-no-esign", tag_ids=(1,), nb_signers=2,
+                                           esign=False)
+        with patch("imio.esign.browser.views.get_session_annotation") as mock_get_session_annotation:
+            self.assertEqual(errors(omail), OrderedDict())
+            self.assertEqual(errors(afile), OrderedDict())
+            self.assertEqual(errors(imail.objectValues()[0]), OrderedDict())
+        self.assertFalse(mock_get_session_annotation.called)
+
+    def test_registration(self):
+        """The viewlet is only registered on the signable files, the imio.esign one being unconfigured."""
+        request = self.portal.REQUEST
+        omail, afile = create_om_with_tags(self.portal, "omail-acroform-registration", tag_ids=(1,), nb_signers=1)
+        appendix = createContentInContainer(omail, "dmsappendixfile", id="appendix")
+        imail_file = get_object(oid="courrier1", ptype="dmsincomingmail").objectValues()[0]
+
+        def viewlet(context):
+            view = BrowserView(context, request)
+            manager = queryMultiAdapter((context, request, view), IViewletManager, "plone.abovecontenttitle")
+            return queryMultiAdapter((context, request, view, manager), IViewlet, "esign-acroform-errors")
+
+        self.assertEqual(afile.portal_type, "dmsommainfile")
+        self.assertIsInstance(viewlet(afile), ImioAcroformErrorsViewlet)
+        self.assertIsInstance(viewlet(appendix), ImioAcroformErrorsViewlet)
+        self.assertIsInstance(viewlet(omail), ImioAcroformErrorsViewlet)
+        self.assertEqual(imail_file.portal_type, "dmsmainfile")  # an IAnnex
+        self.assertIsNone(viewlet(imail_file))
 
 
 class TestSignersOrderViewlets(unittest.TestCase):
