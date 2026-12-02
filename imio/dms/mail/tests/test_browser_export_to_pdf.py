@@ -230,7 +230,7 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         self.assertEqual(form.widgets["elements"].value, [self.appendix.getId()])
 
     def test_available(self):
-        """The action needs its condition and more than one exportable file."""
+        """The action needs its condition and an exportable file."""
         form = self.omail.restrictedTraverse("@@export-to-pdf-before-signature")
         self.assertTrue(form.available())
         # 2 exportable files
@@ -240,7 +240,7 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         # 1 exportable file
         self._set_infos(self.b_pdf, to_print=False)
         self._clean_cache()
-        self.assertFalse(form.available())
+        self.assertTrue(form.available())
         # no exportable file
         self._set_infos(self.a_odt, to_print=False)
         self._clean_cache()
@@ -263,6 +263,11 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         self._set_infos(self.appendix, to_print=False)
         self._set_infos(self.b_pdf, to_print=False)
         self._clean_cache()
+        self.assertIn("export-to-pdf-before-signature",
+                      [act["id"] for act in self.omail.restrictedTraverse("@@actions_panel").listObjectButtonsActions()])
+        # no exportable file
+        self._set_infos(self.a_odt, to_print=False)
+        self._clean_cache()
         self.assertNotIn("export-to-pdf-before-signature",
                          [act["id"] for act in self.omail.restrictedTraverse("@@actions_panel").listObjectButtonsActions()])
 
@@ -270,8 +275,8 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         """The cached panel follows the files changes, that don't modify the mail."""
         self.assertIn("export-to-pdf-before-signature",
                       self.omail.restrictedTraverse("@@actions_panel")(useIcons=False, showActions=True))
-        self._set_infos(self.appendix, to_print=False)
-        self._set_infos(self.b_pdf, to_print=False)
+        for obj in (self.appendix, self.b_pdf, self.a_odt):
+            self._set_infos(obj, to_print=False)
         self._clean_cache()
         self.assertNotIn("export-to-pdf-before-signature",
                          self.omail.restrictedTraverse("@@actions_panel")(useIcons=False, showActions=True))
@@ -318,6 +323,24 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         self.assertTrue(first)
         form._do_export({"elements": [self.b_pdf.getId()], "two_sided": False})
         self.assertTrue(self.omail.print_status.startswith(first + u" "))
+
+    def test__do_export_pdf(self):
+        """A single file is returned as is or once converted, several files are concatenated."""
+        form = self.omail.restrictedTraverse("@@export-to-pdf-before-signature")
+        self.assertEqual(form._do_export_pdf({"elements": [self.b_pdf.getId()], "two_sided": True}).getvalue(),
+                         self.b_pdf.file.data)
+        original = export_to_pdf.convert_file
+        export_to_pdf.convert_file = lambda afile, **kwargs: "%PDF-converted"
+        try:
+            content = form._do_export_pdf({"elements": [self.a_odt.getId()], "two_sided": True})
+        finally:
+            export_to_pdf.convert_file = original
+        self.assertEqual(content.getvalue(), "%PDF-converted")
+        self.assertIs(self.request["pdf_file_content"], content)
+        # several files: a new pdf
+        content = form._do_export_pdf({"elements": [self.b_pdf.getId(), self.appendix.getId()], "two_sided": False})
+        self.assertNotEqual(content.getvalue(), self.b_pdf.file.data)
+        self.assertTrue(content.getvalue().startswith("%PDF"))
 
 
 class TestExportToPDFBatchActionForm(ExportToPdfTestCase):

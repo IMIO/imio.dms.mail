@@ -178,7 +178,7 @@ class ExportToPDFForm(PreselectElementsMixin, ExportPDFForm):
         if not getattr(self.context, self.condition)():
             return False
         terms = getUtility(IVocabularyFactory, self.vocabulary)(self.context)
-        return len([term for term in terms if not getattr(term, "disabled", False)]) > 1
+        return any(not getattr(term, "disabled", False) for term in terms)
 
     def __init__(self, context, request):
         super(ExportToPDFForm, self).__init__(context, request)

@@ -5,8 +5,9 @@ Changelog
 ------------------
 
 - Added outgoing mail `print_status` field, filled with the date by the PDF exports (element and batch action).
-  A bulk transition is not done when another action (email or print)
-  must yet be done (DMS-1270).
+  A bulk transition is not done when another action (email or print) must yet be done (DMS-1270).
+  [sgeulette]
+- The element PDF export is also available with a single file, returned as is or once converted.
   [sgeulette]
 - Added commit when adding annexes types in examples step, so the icon_url points to existing category icon scales.
   [sgeulette]
