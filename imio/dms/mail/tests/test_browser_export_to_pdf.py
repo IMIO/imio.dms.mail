@@ -230,7 +230,7 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         self.assertEqual(form.widgets["elements"].value, [self.appendix.getId()])
 
     def test_available(self):
-        """The action needs its condition and more than one exportable file."""
+        """The action needs its condition and an exportable file."""
         form = self.omail.restrictedTraverse("@@export-to-pdf-before-signature")
         self.assertTrue(form.available())
         # 2 exportable files
@@ -240,7 +240,7 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         # 1 exportable file
         self._set_infos(self.b_pdf, to_print=False)
         self._clean_cache()
-        self.assertFalse(form.available())
+        self.assertTrue(form.available())
         # no exportable file
         self._set_infos(self.a_odt, to_print=False)
         self._clean_cache()
@@ -263,6 +263,11 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         self._set_infos(self.appendix, to_print=False)
         self._set_infos(self.b_pdf, to_print=False)
         self._clean_cache()
+        self.assertIn("export-to-pdf-before-signature",
+                      [act["id"] for act in self.omail.restrictedTraverse("@@actions_panel").listObjectButtonsActions()])
+        # no exportable file
+        self._set_infos(self.a_odt, to_print=False)
+        self._clean_cache()
         self.assertNotIn("export-to-pdf-before-signature",
                          [act["id"] for act in self.omail.restrictedTraverse("@@actions_panel").listObjectButtonsActions()])
 
@@ -270,8 +275,8 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         """The cached panel follows the files changes, that don't modify the mail."""
         self.assertIn("export-to-pdf-before-signature",
                       self.omail.restrictedTraverse("@@actions_panel")(useIcons=False, showActions=True))
-        self._set_infos(self.appendix, to_print=False)
-        self._set_infos(self.b_pdf, to_print=False)
+        for obj in (self.appendix, self.b_pdf, self.a_odt):
+            self._set_infos(obj, to_print=False)
         self._clean_cache()
         self.assertNotIn("export-to-pdf-before-signature",
                          self.omail.restrictedTraverse("@@actions_panel")(useIcons=False, showActions=True))
@@ -307,6 +312,35 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         self.assertEqual(content[self.a_odt.getId()], "%PDF-converted")
         self.assertEqual(content[docx.getId()], "%PDF-converted")
         self.assertEqual(content[self.b_pdf.getId()], self.b_pdf.file.data)
+
+
+    def test__do_export(self):
+        """The export of an outgoing mail appends the date to print_status."""
+        form = self.omail.restrictedTraverse("@@export-to-pdf-before-signature")
+        self.assertIsNone(self.omail.print_status)
+        self.assertTrue(form._do_export({"elements": [self.b_pdf.getId()], "two_sided": False}))
+        first = self.omail.print_status
+        self.assertTrue(first)
+        form._do_export({"elements": [self.b_pdf.getId()], "two_sided": False})
+        self.assertTrue(self.omail.print_status.startswith(first + u", "))
+
+    def test__do_export_pdf(self):
+        """A single file is returned as is or once converted, several files are concatenated."""
+        form = self.omail.restrictedTraverse("@@export-to-pdf-before-signature")
+        self.assertEqual(form._do_export_pdf({"elements": [self.b_pdf.getId()], "two_sided": True}).getvalue(),
+                         self.b_pdf.file.data)
+        original = export_to_pdf.convert_file
+        export_to_pdf.convert_file = lambda afile, **kwargs: "%PDF-converted"
+        try:
+            content = form._do_export_pdf({"elements": [self.a_odt.getId()], "two_sided": True})
+        finally:
+            export_to_pdf.convert_file = original
+        self.assertEqual(content.getvalue(), "%PDF-converted")
+        self.assertIs(self.request["pdf_file_content"], content)
+        # several files: a new pdf
+        content = form._do_export_pdf({"elements": [self.b_pdf.getId(), self.appendix.getId()], "two_sided": False})
+        self.assertNotEqual(content.getvalue(), self.b_pdf.file.data)
+        self.assertTrue(content.getvalue().startswith("%PDF"))
 
 
 class TestExportToPDFBatchActionForm(ExportToPdfTestCase):
@@ -439,6 +473,7 @@ class TestExportToPDFBatchActionForm(ExportToPdfTestCase):
         self.assertEqual(self.request.response.getHeader("X-Refresh-Faceted"), "1")
         # already sent: no transition, no error
         form._transition_elements({"do_transition": True, "outgoing_date": outgoing_date})
+        self.assertTrue(self.omail.print_status)
         # sign requests: closed, without outgoing date
         form = self.portal["requests"]["requests-searches"].restrictedTraverse(
             "@@export-to-pdf-after-signature-batch-action")
@@ -446,6 +481,20 @@ class TestExportToPDFBatchActionForm(ExportToPdfTestCase):
         self.assertEqual(form.after_export_transition, "close")
         self.assertIn("do_transition", form.fields)
         self.assertNotIn("outgoing_date", form.fields)
+
+    def test__transition_elements_email_not_sent(self):
+        """A mail also sent by email is not marked as sent while the email is not sent."""
+        self.request["uids"] = self.omail.UID()
+        self.omail.send_modes = [u"email", u"post"]
+        self.omail.can_do_export_to_pdf_after_signature = lambda: True  # signed
+        form = self._form("export-to-pdf-after-signature-batch-action")
+        form.update()
+        self.assertTrue(form._apply(two_sided=False, mailing_appendices=False, do_transition=True))
+        self.assertTrue(self.omail.print_status)
+        self.assertEqual(self.portal.portal_workflow.getInfoFor(self.omail, "review_state"), "created")
+        self.omail.email_status = u"sent"
+        form._transition_elements({"do_transition": True})
+        self.assertEqual(self.portal.portal_workflow.getInfoFor(self.omail, "review_state"), "sent")
 
     def test__transition_elements_before_signature(self):
         """Before signature, do_transition (off by default) puts the mail to be signed, without outgoing date."""

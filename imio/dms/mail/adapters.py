@@ -734,6 +734,8 @@ def om_markers(obj):
     """Calculates IImioDmsOutgoingMail markers:
 
     * lastDmsFileIsOdt
+    * emailSent
+    * printed
     """
     markers = []
     # Set lastDmsFileIsOdt
@@ -743,6 +745,9 @@ def om_markers(obj):
     # Set emailSent:
     if obj.email_status:
         markers.append("emailSent")
+    # Set printed:
+    if obj.print_status:
+        markers.append("printed")
     # Stores on obj
     annot = IAnnotations(obj)
     annot["dmsmail.markers"] = markers

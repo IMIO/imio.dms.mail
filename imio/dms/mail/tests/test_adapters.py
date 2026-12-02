@@ -19,6 +19,7 @@ from imio.dms.mail.adapters import IncomingMailInTreatingGroupCriterion
 from imio.dms.mail.adapters import IncomingMailValidationCriterion
 from imio.dms.mail.adapters import ItemSignersAdapter
 from imio.dms.mail.adapters import OdmSearchableExtender
+from imio.dms.mail.adapters import om_markers
 from imio.dms.mail.adapters import OMApprovalAdapter
 from imio.dms.mail.adapters import org_sortable_title_index
 from imio.dms.mail.adapters import OutgoingMailInCopyGroupCriterion
@@ -259,6 +260,17 @@ class TestAdapters(unittest.TestCase, ImioTestHelpers):
         )
         indexer = im_sender_email_index(imail)
         self.assertEqual(indexer(), u"dexter.morgan@mpd.am")
+
+    def test_om_markers(self):
+        omail = sub_create(
+            self.portal["outgoing-mail"], "dmsoutgoingmail", datetime.now(), "my-id", title="My title",
+            send_modes=["post"]
+        )
+        self.assertEqual(om_markers(omail), [])
+        omail.email_status = u"sent"
+        omail.add_print_status()
+        self.assertEqual(om_markers(omail), ["emailSent", "printed"])
+        self.assertIn("printed", self.portal.portal_catalog(UID=omail.UID())[0].markers)
 
     def test_ready_for_email_index(self):
         omail = sub_create(

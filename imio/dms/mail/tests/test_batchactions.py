@@ -67,6 +67,51 @@ class BatchActions(unittest.TestCase):
         self.assertEqual("proposed_to_manager", api.content.get_state(self.im1))
         self.assertEqual("proposed_to_manager", api.content.get_state(self.im2))
 
+    def test_OMTransitionBatchActionForm(self):
+        om1 = get_object(oid="reponse1", ptype="dmsoutgoingmail")
+        om2 = get_object(oid="reponse2", ptype="dmsoutgoingmail")
+        om3 = get_object(oid="reponse3", ptype="dmsoutgoingmail")
+        om1.send_modes = [u"email", u"post"]  # email and print to be done
+        om2.send_modes = [u"email", u"post"]
+        om2.email_status = u"sent"  # print to be done
+        om3.send_modes = [u"post"]  # print to be done
+        view = self.portal["outgoing-mail"]["mail-searches"].unrestrictedTraverse("@@transition-batch-action")
+        view.request.form["form.widgets.uids"] = ",".join([om1.UID(), om2.UID(), om3.UID()])
+        view.update()
+        self.assertEqual(view.widgets["bypass_send_check"].value, ["false"])
+        view.widgets.extract = lambda *a, **kw: ({"transition": u"mark_as_sent", "comment": u""}, [])
+        view.handleApply(view, "apply")
+        self.assertEqual("created", api.content.get_state(om1))
+        self.assertEqual("created", api.content.get_state(om2))
+        self.assertEqual("created", api.content.get_state(om3))
+        messages = [msg.message for msg in IStatusMessage(view.request).show()]
+        titles = [om.Title().decode("utf8") for om in (om1, om2, om3)]
+        self.assertTrue([msg for msg in messages if all(title in msg for title in titles)])
+        # done
+        om1.email_status = u"sent"
+        om1.add_print_status()
+        om3.add_print_status()
+        view = self.portal["outgoing-mail"]["mail-searches"].unrestrictedTraverse("@@transition-batch-action")
+        view.request.form["form.widgets.uids"] = ",".join([om1.UID(), om3.UID()])
+        view.update()
+        view.widgets.extract = lambda *a, **kw: ({"transition": u"mark_as_sent", "comment": u""}, [])
+        view.handleApply(view, "apply")
+        self.assertEqual("sent", api.content.get_state(om1))
+        self.assertEqual("sent", api.content.get_state(om3))
+        # bypassed check
+        view = self.portal["outgoing-mail"]["mail-searches"].unrestrictedTraverse("@@transition-batch-action")
+        view.request.form["form.widgets.uids"] = om2.UID()
+        view.update()
+        view.widgets.extract = lambda *a, **kw: (
+            {"transition": u"mark_as_sent", "comment": u"", "bypass_send_check": True}, [])
+        view.handleApply(view, "apply")
+        self.assertEqual("sent", api.content.get_state(om2))
+        # no mark_as_sent transition: no bypass field
+        view = self.portal["outgoing-mail"]["mail-searches"].unrestrictedTraverse("@@transition-batch-action")
+        view.request.form["form.widgets.uids"] = om2.UID()
+        view.update()
+        self.assertNotIn("bypass_send_check", view.fields)
+
     def test_TreatingGroupBatchActionForm(self):
         self.assertEqual(self.im1.treating_groups, self.pgof["direction-generale"].UID())
         self.assertEqual(self.im2.treating_groups, self.pgof["direction-generale"]["secretariat"].UID())

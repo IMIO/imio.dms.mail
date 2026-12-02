@@ -727,6 +727,12 @@ class IImioDmsOutgoingMail(IDmsOutgoingMail):
     )
     directives.widget("outgoing_date", DatetimeFieldWidget, show_today_link=True, show_time=True)
 
+    print_status = schema.TextLine(
+        title=_(u"Print date"),
+        required=False,
+    )
+    directives.write_permission(print_status="cmf.ManagePortal")
+
     directives.omitted("related_docs", "notes")
 
 
@@ -778,7 +784,35 @@ class ImioDmsOutgoingMail(DmsOutgoingMail):
         """Check if send_modes is related to email.
         :return: boolean
         """
-        return bool([val for val in self.send_modes or [] if val.startswith("email")])
+        return any(val.startswith("email") for val in self.send_modes or ())
+
+    def is_post_mail(self):
+        """Check if send_modes is related to post.
+        :return: boolean
+        """
+        return any(val.startswith("post") for val in self.send_modes or ())
+
+    def add_print_status(self, reindex=True):
+        """Appends the current date to print_status: the files to send have been exported to be printed.
+
+        :param reindex: reindex the markers
+        """
+        date = u"{:%Y-%m-%d %H:%M}".format(datetime.now())
+        self.print_status = self.print_status and u"{}, {}".format(self.print_status, date) or date
+        if reindex:
+            self.reindexObject(idxs=["markers"])
+
+    def email_to_be_sent(self):
+        """Check if the mail is also sent by email and the email has not been sent yet.
+        :return: boolean
+        """
+        return not self.email_status and self.is_email()
+
+    def to_be_printed(self):
+        """Check if the mail is also sent by a post mode and has not been printed yet.
+        :return: boolean
+        """
+        return not self.print_status and self.is_post_mail()
 
     def get_sender_info(self):
         """Returns related sender information:
@@ -965,11 +999,9 @@ class ImioDmsOutgoingMailWfConditionsAdapter(object):
         # expedition can always sent
         if is_in_user_groups(["expedition"], admin=True):
             return True
-        # email, is sent ?
+        # email sent and, if also sent by post, printed ? Else consumer will not can "close": ok
         if self.context.is_email():
-            if self.context.email_status:  # has been sent
-                return True
-            return False  # consumer will not can "close": ok
+            return bool(self.context.email_status) and not self.context.to_be_printed()
         state = api.content.get_state(self.context)
         if state in ("to_be_signed",):
             return False
@@ -1177,6 +1209,8 @@ class OMEdit(BaseOMEdit):
 
         if not self.widgets["orig_sender_email"].value:
             self.widgets["orig_sender_email"].mode = HIDDEN_MODE
+        if "print_status" in self.widgets and not self.widgets["print_status"].value:
+            self.widgets["print_status"].mode = HIDDEN_MODE
 
         if not sm.checkPermission("imio.dms.mail: Write treating group field", self.context):
             # cannot do disabled = True because ConstraintNotSatisfied: (True, 'disabled')
@@ -1250,6 +1284,8 @@ class OMView(DmsDocumentView):
         super(OMView, self).updateWidgets()
         if not self.widgets["orig_sender_email"].value:
             self.widgets["orig_sender_email"].mode = HIDDEN_MODE
+        if "print_status" in self.widgets and not self.widgets["print_status"].value:
+            self.widgets["print_status"].mode = HIDDEN_MODE
 
     def legend_extra(self, group):
         if group.__name__ == 'signing':

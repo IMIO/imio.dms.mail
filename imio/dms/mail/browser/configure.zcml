@@ -214,6 +214,13 @@
 
     <browser:page
         for="imio.dms.mail.interfaces.IOMDashboardBatchActions"
+        name="transition-batch-action"
+        class=".batchactions.OMTransitionBatchActionForm"
+        permission="zope2.View"
+        />
+
+    <browser:page
+        for="imio.dms.mail.interfaces.IOMDashboardBatchActions"
         name="approve-batch-action"
         class=".batchactions.ApproveBatchActionForm"
         permission="zope2.View"

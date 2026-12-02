@@ -34,6 +34,7 @@ from imio.dms.mail.setuphandlers import createStateCollections
 from imio.dms.mail.setuphandlers import get_dashboard_collections
 from imio.dms.mail.setuphandlers import order_1st_level
 from imio.dms.mail.setuphandlers import setup_iconified_categories
+from imio.dms.mail.utils import is_esign
 from imio.dms.mail.utils import message_status
 from imio.dms.mail.utils import update_solr_config
 from imio.helpers.batching import batch_delete_files
@@ -260,8 +261,8 @@ class Migrate_To_3_1(Migrator):  # noqa
             logger.info("Part d is {}finished".format("" if finished else "not "))
 
         if self.is_in_part("e"):
-            # reindex om markers
-            finished = self.reindexIndexes(['markers'], portal_types=['dmsoutgoingmail'])
+            # new outgoing mail print_status field (DMS-1270) and reindex om markers
+            finished = self.add_print_status()
             logger.info("Part e is {}finished".format("" if finished else "not "))
 
         if self.is_in_part("f"):  # reload types, added categories and update items using categories
@@ -555,6 +556,46 @@ class Migrate_To_3_1(Migrator):  # noqa
             action = category.get(aid)
             if action is not None and "}/import_scanned" in action.url_expr:
                 action._setPropValue("url_expr", action.url_expr.replace("}/import_scanned", "}/docs_import_scanned"))
+
+    def add_print_status(self):
+        """Adds print_status in the outgoing mail fields config and sets it on each outgoing mail, batched.
+
+        Existing mails are considered printed at their last modification date: if hand signed, when in
+        scanned (created signed by the consumer), to_be_signed, signed or sent state; if electronically signed,
+        when sent. The markers of each outgoing mail
+        are reindexed.
+        :return: True if the batched loop is finished
+        """
+        key = "imio.dms.mail.browser.settings.IImioDmsMailConfig.omail_fields"
+        om_fields = api.portal.get_registry_record(key)
+        names = [field["field_name"] for field in om_fields]
+        if "print_status" not in names:
+            om_fields.insert(names.index("outgoing_date") + 1,
+                             {"field_name": u"print_status", "read_tal_condition": u"", "write_tal_condition": u""})
+            api.portal.set_registry_record(key, om_fields)
+        brains = self.catalog.unrestrictedSearchResults(portal_type="dmsoutgoingmail")
+        pklfile = batch_hashed_filename("imio.dms.mail.add_print_status.pkl")
+        batch_keys, batch_config = batch_get_keys(pklfile, loop_length=len(brains), log=True)
+        for brain in brains:
+            key = brain.UID
+            if batch_skip_key(key, batch_keys, batch_config):
+                continue
+            obj = brain._unrestrictedGetObject()
+            if is_esign(obj):
+                printed = brain.review_state == "sent"
+            else:  # hand signed: printed to be or already manually signed
+                printed = brain.review_state in ("scanned", "to_be_signed", "signed", "sent")
+            if printed and not obj.print_status:
+                obj.print_status = safe_unicode(obj.modified().strftime("%Y-%m-%d %H:%M"))
+            obj.reindexObject(idxs=["markers"])
+            if batch_handle_key(key, batch_keys, batch_config):
+                break
+        else:
+            batch_loop_else(batch_keys, batch_config)
+        if can_delete_batch_files(batch_keys, batch_config):
+            batch_delete_files(batch_keys, batch_config, log=True)
+            return True
+        return False
 
     def add_contact_type_search_term(self):
         """Type term (organisation, personne, poste, role, liste) in contacts SearchableText. BATCHED"""
