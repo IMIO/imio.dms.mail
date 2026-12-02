@@ -34,6 +34,7 @@ from imio.dms.mail.setuphandlers import createStateCollections
 from imio.dms.mail.setuphandlers import get_dashboard_collections
 from imio.dms.mail.setuphandlers import order_1st_level
 from imio.dms.mail.setuphandlers import setup_iconified_categories
+from imio.dms.mail.utils import is_esign
 from imio.dms.mail.utils import message_status
 from imio.dms.mail.utils import update_solr_config
 from imio.helpers.batching import batch_delete_files
@@ -559,7 +560,9 @@ class Migrate_To_3_1(Migrator):  # noqa
     def add_print_status(self):
         """Adds print_status in the outgoing mail fields config and sets it on each outgoing mail, batched.
 
-        Existing mails are considered printed at their last modification date. The markers of each outgoing mail
+        Existing mails are considered printed at their last modification date: if hand signed, when in
+        scanned (created signed by the consumer), to_be_signed, signed or sent state; if electronically signed,
+        when sent. The markers of each outgoing mail
         are reindexed.
         :return: True if the batched loop is finished
         """
@@ -578,7 +581,11 @@ class Migrate_To_3_1(Migrator):  # noqa
             if batch_skip_key(key, batch_keys, batch_config):
                 continue
             obj = brain._unrestrictedGetObject()
-            if not obj.print_status:
+            if is_esign(obj):
+                printed = brain.review_state == "sent"
+            else:  # hand signed: printed to be or already manually signed
+                printed = brain.review_state in ("scanned", "to_be_signed", "signed", "sent")
+            if printed and not obj.print_status:
                 obj.print_status = _(u"Printed at ${date_hour}.",
                                      mapping={"date_hour": obj.modified().strftime("%Y-%m-%d %H:%M")})
             obj.reindexObject(idxs=["markers"])
