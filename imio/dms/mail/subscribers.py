@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Subscribers."""
 from Acquisition import aq_get  # noqa
+from Acquisition import aq_parent
 from collective.behavior.talcondition.utils import _evaluateExpression
 from collective.classification.folder.content.vocabularies import set_folders_tree
 from collective.contact.core.interfaces import IContactCoreParameters
@@ -56,6 +57,7 @@ from imio.dms.mail.utils import get_dms_config
 from imio.dms.mail.utils import has_real_signers
 from imio.dms.mail.utils import has_signing_values
 from imio.dms.mail.utils import invalidate_users_groups
+from imio.dms.mail.utils import is_esign
 from imio.dms.mail.utils import is_hp_used_in_signer_rules
 from imio.dms.mail.utils import is_in_user_groups
 from imio.dms.mail.utils import update_approvers_settings
@@ -66,6 +68,9 @@ from imio.esign.browser.views import ExternalSessionCreateView
 from imio.esign.config import get_esign_registry_seal_code
 from imio.esign.config import get_esign_registry_seal_email
 from imio.esign.config import update_esign_registry_signers_order
+from imio.esign.events import on_annex_added
+from imio.esign.events import on_annex_modified
+from imio.esign.events import on_annex_to_sign_changed
 from imio.esign.utils import get_session_annotation
 from imio.esign.utils import remove_files_from_session
 from imio.helpers.cache import invalidate_cachekey_volatile_for
@@ -476,17 +481,6 @@ def start_seal_session(obj, approval):
         if seal_code and seal_email:
             for sid in approval.session_ids:
                 ExternalSessionCreateView(obj, obj.REQUEST)(session_id=sid)
-
-
-def signing_before_transition(obj, event):
-    """Refuse to advance towards signing when the acroform tags of a signable file are wrong.
-    Only checked from a state before "to_approve": the automatic post-approval transition must never fail."""
-    if not event.transition or event.transition.id not in ("propose_to_approve", "propose_to_be_signed") \
-            or not obj.approval().is_state_before_approve(state=event.old_state.id):
-        return
-    # the errors are listed by the acroform errors viewlet
-    if acroform_errors(obj):
-        raise Invalid(_(u"The transition cannot be done while signature or seal tags are wrong."))
 
 
 def dmsoutgoingmail_transition(mail, event):
@@ -925,6 +919,37 @@ def _apply_template_first_signer_rules(mail):
         if not mail.signers:
             mail.signers = get_empty_signers_value()
         zope.event.notify(ObjectModifiedEvent(mail, Attributes(ISigningBehavior, "ISigningBehavior.signers")))
+
+
+def signing_before_transition(obj, event):
+    """Refuse to advance towards signing when the acroform tags of a signable file are wrong.
+    Only checked from a state before "to_approve": the automatic post-approval transition must never fail."""
+    if not event.transition or event.transition.id not in ("propose_to_approve", "propose_to_be_signed") \
+            or not obj.approval().is_state_before_approve(state=event.old_state.id):
+        return
+    if not is_esign(obj):
+        return
+    # the errors are listed by the acroform errors viewlet
+    if acroform_errors(obj):
+        raise Invalid(_(u"The transition cannot be done while signature or seal tags are wrong."))
+
+
+def esign_annex_added(obj, event):
+    """imio.esign on_annex_added, only for a file of an electronically signed mail."""
+    if is_esign(aq_parent(obj)):
+        on_annex_added(obj, event)
+
+
+def esign_annex_to_sign_changed(obj, event):
+    """imio.esign on_annex_to_sign_changed, only for a file of an electronically signed mail."""
+    if is_esign(aq_parent(obj)):
+        on_annex_to_sign_changed(obj, event)
+
+
+def esign_annex_modified(obj, event):
+    """imio.esign on_annex_modified, only for a file of an electronically signed mail."""
+    if is_esign(aq_parent(obj)):
+        on_annex_modified(obj, event)
 
 
 def i_annex_added(obj, event):

@@ -1726,8 +1726,6 @@ def acroform_errors(container, stored=False):
     :param stored: trust the acroform tags stored on the files, see imio.esign get_file_acroform_tags
     :return: list of (file object, [error messages]) for the files in error only
     """
-    if not is_esign(container):
-        return []
     nb_signers = None
     if container.esign:
         nb_signers = len([s for s in (container.signers or []) if s["signer"] != u"_empty_"])
