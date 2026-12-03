@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-11-29 16:20+0000\n"
+"POT-Creation-Date: 2026-12-03 14:24+0000\n"
 "PO-Revision-Date: 2016-04-13 16:52+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -29,7 +29,7 @@ msgstr " [pas marqué à imprimer]"
 msgid " [pdf required]"
 msgstr " [format pdf requis]"
 
-#: ./adapters.py:2141
+#: ./adapters.py:2146
 msgid "${count} file(s) added to session(s) ${session_ids}"
 msgstr "${count} fichier(s) ajouté(s) dans session(s) ${session_ids}"
 
@@ -37,11 +37,11 @@ msgstr "${count} fichier(s) ajouté(s) dans session(s) ${session_ids}"
 msgid "${element_title} (Inactive)"
 msgstr "${element_title} (Désactivé)"
 
-#: ./browser/batchactions.py:441
+#: ./browser/batchactions.py:477
 msgid "${files} file(s) approved on ${elements} element(s)."
 msgstr "${files} fichier(s) approuvé(s) sur ${elements} élément(s)."
 
-#: ./browser/batchactions.py:438
+#: ./browser/batchactions.py:474
 msgid "${files} file(s) approved on ${elements} element(s). ${skipped} element(s) skipped."
 msgstr "${files} fichier(s) approuvé(s) sur ${elements} élément(s). ${skipped} élément(s) passé(s)."
 
@@ -242,7 +242,7 @@ msgstr "Un signataire est manquant aux positions ${positions} !"
 msgid "A signer is missing at position: ${positions} ! You have to adapt the rules !"
 msgstr "Un signataire est manquant aux positions ${positions} ! Il faut adapter les règles dans la configuration !"
 
-#: ./adapters.py:1862
+#: ./adapters.py:1867
 msgid "A signing session has been created: ${msg}."
 msgstr "Une session de signature a été créée: ${msg}."
 
@@ -330,7 +330,7 @@ msgstr "Formats de fichier autorisés pour la signature électronique"
 msgid "Allowed main file formats"
 msgstr "Formats de fichier autorisés comme fichier ged"
 
-#: ./browser/batchactions.py:87
+#: ./browser/batchactions.py:89
 msgid "An assigned user is not in this new treating group. Mail \"${mail}\" !"
 msgstr "Un utilisateur assigné n'est pas dans le nouveau service traitant. Courrier « ${mail} » !"
 
@@ -346,7 +346,7 @@ msgstr "Annexe"
 msgid "Annexes Types"
 msgstr "Types d'annexes"
 
-#: ./browser/export_to_pdf.py:254
+#: ./browser/export_to_pdf.py:260
 msgid "Appendix files for each mailed version?"
 msgstr "Intégrer les annexes pour chacune des versions publipostées ?"
 
@@ -354,7 +354,7 @@ msgstr "Intégrer les annexes pour chacune des versions publipostées ?"
 msgid "Apply"
 msgstr "Appliquer"
 
-#: ./browser/batchactions.py:445
+#: ./browser/batchactions.py:481
 msgid "Approval cancelled for: ${elements}"
 msgstr "Approbation annulée pour: ${elements}"
 
@@ -362,7 +362,7 @@ msgstr "Approbation annulée pour: ${elements}"
 msgid "Approving"
 msgstr "Approbateur"
 
-#: ./browser/batchactions.py:380
+#: ./browser/batchactions.py:416
 msgid "Approving too many files at once may take a long time"
 msgstr "Approuver beaucoup d'éléments en même temps peut prendre un certain temps. Même si une page d'expiration/erreur apparaît, l'opération tourne toujours en arrière plan. Merci de patienter"
 
@@ -392,7 +392,7 @@ msgstr "Utilisateur obligatoire seulement au niveau n+1"
 msgid "Assigned user value"
 msgstr "Valeur utilisateur assigné"
 
-#: ./adapters.py:2095
+#: ./adapters.py:2100
 msgid "Bad scan_id for file uid ${uid}"
 msgstr "Mauvais scan ID pour le fichier avec UID ${uid}"
 
@@ -404,11 +404,11 @@ msgstr "Modèle de base"
 msgid "Batch action form"
 msgstr "Formulaire d'action sur un lot"
 
-#: ./browser/batchactions.py:236
+#: ./browser/batchactions.py:272
 msgid "Batch copy to"
 msgstr "Copie par lot vers les dossiers sélectionnés"
 
-#: ./browser/batchactions.py:331
+#: ./browser/batchactions.py:367
 msgid "Batch files approval"
 msgstr "Approbation en lot par le signataire"
 
@@ -420,23 +420,23 @@ msgstr "Importation depuis dossier"
 msgid "Batch import of dms document"
 msgstr "Importation de fichier ged depuis un dossier du système de fichier"
 
-#: ./browser/batchactions.py:154
+#: ./browser/batchactions.py:156
 msgid "Batch outgoing date change"
 msgstr "Changement de date d'expédition par lot"
 
-#: ./browser/batchactions.py:104
+#: ./browser/batchactions.py:106
 msgid "Batch recipient groups change"
 msgstr "Changement de services en copie par lot"
 
-#: ./browser/batchactions.py:198
+#: ./browser/batchactions.py:234
 msgid "Batch recipients contact field change"
 msgstr "Changement des destinataires par lot"
 
-#: ./browser/batchactions.py:179
+#: ./browser/batchactions.py:215
 msgid "Batch send modes change"
 msgstr "Changement des formes d'envoi par lot"
 
-#: ./browser/batchactions.py:139
+#: ./browser/batchactions.py:141
 msgid "Batch sender contact field change"
 msgstr "Changement des expéditeurs par lot"
 
@@ -444,9 +444,17 @@ msgstr "Changement des expéditeurs par lot"
 msgid "Batch state change"
 msgstr "Changement d'état par lot"
 
-#: ./browser/batchactions.py:59
+#: ./browser/batchactions.py:61
 msgid "Batch treating group change"
 msgstr "Changement de service traitant par lot"
+
+#: ./browser/batchactions.py:188
+msgid "By default, a mail whose email or print is still to be done is not marked as sent."
+msgstr "Si oui, une fiche dont l'envoi par email ou l'export PDF n'a pas été fait <b>sera quand même indiquée comme envoyée</b> !"
+
+#: ./browser/batchactions.py:187
+msgid "Bypass the send modes check?"
+msgstr "Ignorer la forme d'envoi (et ses actions) pour indiquer comme envoyé ?"
 
 #: ./content/configure.zcml:35
 msgid "Can choose possible usages (on held position)"
@@ -456,7 +464,7 @@ msgstr "Champ « Utilisé comme » (pour fonction occupée)"
 msgid "Cancel & Close"
 msgstr "Annuler et fermer"
 
-#: ./adapters.py:2110
+#: ./adapters.py:2115
 msgid "Cannot split odt file uid ${uid}"
 msgstr "Le fichier ODT avec UID ${uid} ne peut pas être fractionné"
 
@@ -468,7 +476,7 @@ msgstr "vous ne pouvez pas utiliser 'localhost' comme serveur smtp"
 msgid "Category to apply on generated documents from this template."
 msgstr "Catégorie à appliquer sur les documents générés depuis ce modèle."
 
-#: ./browser/views.py:640
+#: ./browser/views.py:643
 msgid "Changes saved."
 msgstr "Changements sauvegardés."
 
@@ -506,7 +514,7 @@ msgstr "Choisir dans quel état un email, transféré manuellement par un agent,
 msgid "Close outgoing mail on email send"
 msgstr "Clôturer la fiche courrier sortant lors de l'expédition de l'email"
 
-#: ./browser/export_to_pdf.py:229
+#: ./browser/export_to_pdf.py:235
 msgid "Close the exported elements?"
 msgstr "Clôturer l'élément après l'export ?"
 
@@ -538,7 +546,7 @@ msgstr "<span class='beware'>À modifier en toute connaissance de cause !</span>
 msgid "Configure this carefully. You can order with arrows."
 msgstr "<span class='beware'>À modifier en toute connaissance de cause !</span><br />L'ordre se gère via les flèches. Configurer les conditions précautionneusement (expression <a href='https://pagetemplates.readthedocs.io/en/latest/tal.html' target='_blank'>TAL</a> avec les variables: portal, context, member, etc.)"
 
-#: ./browser/documentgenerator.py:108
+#: ./browser/documentgenerator.py:109
 msgid "Conflicting signer rules: ${template} is being used out of ${templates}"
 msgstr "Signataires définis à plusieurs endroits : seul « ${template} » sera utilisé parmi « ${templates} »"
 
@@ -585,7 +593,7 @@ msgstr "Groupe indicateur"
 msgid "Creating groups : to be used in kofax index"
 msgstr "Groupes indicateur : à coller dans l'index de Kofax"
 
-#: ./browser/settings.py:1940
+#: ./browser/settings.py:1941
 msgid "Current product version"
 msgstr "Version actuelle du produit"
 
@@ -625,7 +633,7 @@ msgstr "Les règles sont lues dans l'ordre. Pour chaque signataire, la première
 msgid "Deliberation"
 msgstr "Déliberation"
 
-#: ./browser/settings.py:1944
+#: ./browser/settings.py:1945
 msgid "Displayed first level tabs"
 msgstr "Onglets de premier niveau à afficher"
 
@@ -661,11 +669,11 @@ msgstr "Le fichier ged doit être au format odt (Libre Office)"
 msgid "Do mailing for each postal sending type."
 msgstr "Effectuer un publipostage pour les formes d'envoi postales"
 
-#: ./browser/settings.py:1928
+#: ./browser/settings.py:1929
 msgid "Document viewer preservation date"
 msgstr "Date de conservation pour les prévisualisations"
 
-#: ./browser/settings.py:1924
+#: ./browser/settings.py:1925
 msgid "Document viewer preservation days number"
 msgstr "Nombre de jours de conservation pour les prévisualisations"
 
@@ -677,7 +685,7 @@ msgstr "Sous-document avec QR code de téléchargement"
 msgid "Due date extension"
 msgstr "Échéance par défaut"
 
-#: ./browser/export_to_pdf.py:348
+#: ./browser/export_to_pdf.py:360
 msgid "E-signature or seal set, or already signed"
 msgstr "Signature ou cachet électroniques ou déjà signé"
 
@@ -760,11 +768,11 @@ msgstr "Entrez une expression régulière python"
 msgid "Expand/Collapse row"
 msgstr "Augmenter/réduire la hauteur de ligne"
 
-#: ./browser/export_to_pdf.py:214
+#: ./browser/export_to_pdf.py:220
 msgid "Export to PDF after signature"
 msgstr "Concaténation des PDF après signature électronique (pour impression)"
 
-#: ./browser/export_to_pdf.py:194
+#: ./browser/export_to_pdf.py:200
 msgid "Export to PDF before signature"
 msgstr "Concaténation des PDF avant signature manuscrite (pour impression)"
 
@@ -788,11 +796,11 @@ msgstr "Champ"
 msgid "Field name"
 msgstr "Nom du champ"
 
-#: ./adapters.py:2103
+#: ./adapters.py:2108
 msgid "File '${file}' cannot be split for signing: ${error}."
 msgstr "Le fichier publiposté '${file}' ne peut être reséparé en documents différents: ${error}."
 
-#: ./adapters.py:2088
+#: ./adapters.py:2093
 msgid "File '${file}' has no or a wrong scan id, it cannot be added to sign session."
 msgstr "Le fichier '${file}' a un identifiant de scan manquant ou invalide. Il ne peut être ajouté à la session de signature."
 
@@ -808,12 +816,12 @@ msgstr "Compléter automatiquement le code de classement d'une fiche courrier"
 msgid "Firstname Lastname"
 msgstr "Prénom Nom"
 
-#: ./browser/batchactions.py:254
+#: ./browser/batchactions.py:290
 #: ./setuphandlers.py:195
 msgid "Folders"
 msgstr "Dossiers"
 
-#: ./migrations/migrate_to_3_1.py:295
+#: ./migrations/migrate_to_3_1.py:296
 #: ./setuphandlers.py:659
 msgid "Folders Appendix Files"
 msgstr "Annexes dossiers"
@@ -926,7 +934,7 @@ msgstr "Recherches courriers entrants"
 msgid "Incoming mails"
 msgstr "Courrier entrant"
 
-#: ./browser/settings.py:1932
+#: ./browser/settings.py:1933
 msgid "Incoming mails folder period (month, week, day)"
 msgstr "Regroupement des fiches du dossier Courrier entrant (mont, week, day)"
 
@@ -966,7 +974,7 @@ msgstr "Avis légal"
 msgid "Let several users edit a document at the same time: their changes are shared and anyone's « Save & Close » saves them all. Otherwise, the others open it read-only."
 msgstr "Permettre l'édition à plusieurs: les changements sont visibles en temps réel par tous et le bouton « Enregistrer et fermer » sauvegarde tout. Sinon cela ouvre en lecture seule à partir du second éditeur."
 
-#: ./browser/export_to_pdf.py:208
+#: ./browser/export_to_pdf.py:214
 msgid "LibreOffice server ${server} does not answer on port(s) ${ports}: odt and docx files cannot be converted."
 msgstr "Libreoffice ne répond pas sur le serveur ${server} et le port ${ports}: les fichiers odt et docx ne peuvent être convertis."
 
@@ -1043,15 +1051,15 @@ msgstr "Aucune transition commune ou valide. Recommencez en modifiant votre sél
 msgid "No common or available treating group, or no available assigned user. Modify your selection."
 msgstr "Aucun service traitant commun ou valide, ou aucun utilisateur assigné. Recommencez en modifiant votre sélection."
 
-#: ./browser/export_to_pdf.py:336
+#: ./browser/export_to_pdf.py:348
 msgid "No file to print"
 msgstr "Aucun fichier trouvé à exporter pour impression"
 
-#: ./adapters.py:2061
+#: ./adapters.py:2066
 msgid "No files"
 msgstr "Aucun fichier"
 
-#: ./browser/batchactions.py:259
+#: ./browser/batchactions.py:295
 msgid "No folder available where you can add templates."
 msgstr "Il n'y a aucun dossier où vous pouvez ajouter des modèles."
 
@@ -1059,15 +1067,19 @@ msgstr "Il n'y a aucun dossier où vous pouvez ajouter des modèles."
 msgid "No incoming mail !"
 msgstr "Aucun courrier entrant trouvé !"
 
-#: ./browser/batchactions.py:377
+#: ./browser/batchactions.py:413
 msgid "None of the selected mails can be batch approved: only a signer approving for themself can."
 msgstr "Aucun des éléments sélectionnés n'est approuvable: seul un signataire peut approuver pour lui-même."
 
-#: ./adapters.py:2064
+#: ./adapters.py:2069
 msgid "Not all files approved"
 msgstr "Tous les fichiers ne sont pas approuvés"
 
-#: ./browser/export_to_pdf.py:362
+#: ./browser/batchactions.py:204
+msgid "Not marked as sent, the email or the print is still to be done: ${elements}"
+msgstr "Non marqués comme envoyé car une action liée à la forme d'envoi doit encore être effectuée: ${elements}"
+
+#: ./browser/export_to_pdf.py:374
 msgid "Not signed"
 msgstr "Non signé électroniquement"
 
@@ -1092,7 +1104,7 @@ msgstr "<span class='beware'>Une fois activée, cette option ne peut pas être a
 msgid "Once created and used, value doesn't be changed anymore. None can be used for a 'choose' value."
 msgstr "Une fois l'élément créé et utilisé, la zone 'Valeur stockée' ne doit plus être modifiée."
 
-#: ./browser/export_to_pdf.py:370
+#: ./browser/export_to_pdf.py:382
 msgid "Only sent by email"
 msgstr "À envoyer par email"
 
@@ -1146,8 +1158,8 @@ msgstr "Fichier ged CS"
 msgid "Outgoing DMS Files"
 msgstr "Fichiers ged CS"
 
-#: ./browser/batchactions.py:162
-#: ./browser/export_to_pdf.py:271
+#: ./browser/batchactions.py:164
+#: ./browser/export_to_pdf.py:277
 #: ./dmsmail.py:723
 msgid "Outgoing Date"
 msgstr "Date d'expédition"
@@ -1181,7 +1193,7 @@ msgstr "Recherches courriers sortants"
 msgid "Outgoing mails"
 msgstr "Courrier sortant"
 
-#: ./browser/settings.py:1936
+#: ./browser/settings.py:1937
 msgid "Outgoing mails folder period (month, week, day)"
 msgstr "Regroupement des fiches du dossier Courrier sortant (mont, week, day)"
 
@@ -1189,7 +1201,7 @@ msgstr "Regroupement des fiches du dossier Courrier sortant (mont, week, day)"
 msgid "PDF Document (.pdf)"
 msgstr "Document Pdf (.pdf)"
 
-#: ./browser/views.py:726
+#: ./browser/views.py:729
 msgid "Permission denied to rename «${title}»."
 msgstr "Vous n'êtes pas autorisé à renommer «${title}»."
 
@@ -1215,7 +1227,7 @@ msgstr "Recherches personnes"
 msgid "Pipeline to use to import contacts"
 msgstr "Pipeline pour importer des contacts"
 
-#: ./browser/views.py:739
+#: ./browser/views.py:742
 msgid "Please provide a title."
 msgstr "Merci de fournir un titre."
 
@@ -1235,7 +1247,11 @@ msgstr "Publipostage postal"
 msgid "Precise scan date"
 msgstr "Date précise de scan"
 
-#: ./browser/export_to_pdf.py:352
+#: ./dmsmail.py:731
+msgid "Print date"
+msgstr "Date de l'export PDF"
+
+#: ./browser/export_to_pdf.py:364
 msgid "Put the exported elements to signature?"
 msgstr "Mettre l'élément à la signature ?"
 
@@ -1281,12 +1297,12 @@ msgstr "Répondre"
 msgid "Reply to ${ref}"
 msgstr "Répondre à ${ref}"
 
-#: ./migrations/migrate_to_3_1.py:607
+#: ./migrations/migrate_to_3_1.py:648
 #: ./setuphandlers.py:328
 msgid "Requests"
 msgstr "Demandes de signature"
 
-#: ./migrations/migrate_to_3_1.py:607
+#: ./migrations/migrate_to_3_1.py:648
 #: ./setuphandlers.py:328
 msgid "Requests searches"
 msgstr "Recherches demandes sign"
@@ -1327,11 +1343,11 @@ msgstr "Le code du cachet électronique doit être défini dans la configuration
 msgid "Seal email must be defined in eSign settings before sending session"
 msgstr "L'email du cachet doit être défini dans la configuration du module de signature externe"
 
-#: ./browser/batchactions.py:258
+#: ./browser/batchactions.py:294
 msgid "Select multiple values (CTRL+click)"
 msgstr "Sélectionner les éléments (CTRL+clic)"
 
-#: ./browser/settings.py:1945
+#: ./browser/settings.py:1946
 msgid "Select tabs to show in navigation."
 msgstr "Sélectionner les onglets à afficher"
 
@@ -1408,7 +1424,7 @@ msgstr "Règles de signataires"
 msgid "Signer substitutes"
 msgstr "Règles d'absence des signataires"
 
-#: ./browser/documentgenerator.py:861
+#: ./browser/documentgenerator.py:865
 #: ./content/behaviors.py:199
 msgid "Signers"
 msgstr "Signataires"
@@ -1425,7 +1441,7 @@ msgstr "Les signataires sont déterminés depuis le premier modèle utilisé, et
 msgid "Signers are only defined from signer rules"
 msgstr "Les signataires sont déterminés depuis les règles de signataires uniquement"
 
-#: ./browser/documentgenerator.py:111
+#: ./browser/documentgenerator.py:112
 msgid "Signers defined"
 msgstr "Des signataires sont définis"
 
@@ -1433,7 +1449,7 @@ msgstr "Des signataires sont définis"
 msgid "Signers defined via sub template"
 msgstr "Des signataires sont définis via un sous modèle"
 
-#: ./browser/documentgenerator.py:114
+#: ./browser/documentgenerator.py:115
 msgid "Signers defined via sub template: ${template}"
 msgstr "Signataires définis via le sous-document: « ${template} »"
 
@@ -1538,7 +1554,7 @@ msgstr "Recherches tâches"
 msgid "Technical specifications"
 msgstr "Spécifications techniques"
 
-#: ./adapters.py:1608
+#: ./adapters.py:1613
 #: ./content/behaviors.py:326
 msgid "The ${userid} already exists in the approvings with another order ${o} <=> ${c}"
 msgstr "L'utilisateur ${userid} existe déjà dans les approbateurs lignes ${o} <=> ${c}"
@@ -1551,7 +1567,7 @@ msgstr "The 'workflow' menu - allows the user to execute workflow transitions"
 msgid "The approving with UID ${uid} does not exist !"
 msgstr "L'approbateur dont le UID de sa personne est ${uid} n'existe pas !"
 
-#: ./dmsmail.py:1286
+#: ./dmsmail.py:1325
 msgid "The assigned user is not in the selected group !"
 msgstr "L'utilisateur assigné n'est pas dans le groupe sélectionné !"
 
@@ -1567,7 +1583,7 @@ msgstr "Le fichier '${file_title}' ne peut être signé électroniquement car so
 msgid "The file '${file}' has been approved by ${user}. All approvals have been done for this file."
 msgstr "Le fichier '${file}' a été approuvé par ${user}. Toutes les approbations ont été effectuées."
 
-#: ./adapters.py:1806
+#: ./adapters.py:1811
 msgid "The file '${file}' has been approved by ${user}. However, there is/are yet ${nb} files to approve on this mail."
 msgstr "Le fichier '${file}' a été approuvé par ${user}. Cependant, il y a encore ${nb} fichier(s) à approuver sur cette fiche."
 
@@ -1587,11 +1603,15 @@ msgstr "Les documents suivants ont été générés avec d'autres signataires qu
 msgid "The following file(s) have an invalid signature/approval combination (a file to be signed must also be approved, and vice versa): ${files}."
 msgstr "Les fichiers suivants ont une combinaison invalide signature / approbation (un fichier « à signer » doit être « à approuver », et vice-versa): « ${files} »."
 
+#: ./browser/views.py:337
+msgid "The mail is not marked as sent: it has still to be printed."
+msgstr "La fiche n'est pas indiquée comme envoyée car elle doit encore être imprimée via l'export PDF"
+
 #: ./content/behaviors.py:256
 msgid "The signer '${signer_title}' has no userid, you cannot use it !"
 msgstr "Le signataire '${signer_title}' n'a pas d'utilisateur Plone sélectionné sur sa personne !"
 
-#: ./adapters.py:1581
+#: ./adapters.py:1586
 msgid "The signer held position with UID ${uid} does not exist !"
 msgstr "La fonction occupée signataire avec l'UID ${uid} n'existe plus !"
 
@@ -1607,11 +1627,11 @@ msgstr "Signataire absent"
 msgid "The signer with UID ${uid} does not exist !"
 msgstr "Le signataire avec la position occupée dont l'UID est ${uid} n'existe pas !"
 
-#: ./adapters.py:1853
+#: ./adapters.py:1858
 msgid "There was an error while creating the signing session: ${msg} !"
 msgstr "Erreur lors de la création de la session de signature: ${msg} !"
 
-#: ./browser/batchactions.py:383
+#: ./browser/batchactions.py:419
 msgid "These mails will be skipped, you do not approve them for yourself as signer:"
 msgstr "Ces éléments ne sont pas concernés, car vous ne pouvez approuver en lot qu'en tant que signataire:"
 
@@ -1635,11 +1655,11 @@ msgstr "Cette adaptation de workflow est seulement valable pour le workflow '${w
 msgid "Those rules are only used if group encoder option is activated ! Configure creating group rules carefully. You can order with arrows. Only first rule giving a usable creating group is used. Rules are applied after routing ones."
 msgstr "<span class='beware'>À modifier en toute connaissance de cause ! Ces règles sont seulement utilisées si la fonctionnalité de « groupe indicateur » est activée pour le courrier entrant !</span><br />Seule la première règle valide s'applique. L'ordre se gère via les flèches. Conditions <a href='https://pagetemplates.readthedocs.io/en/latest/tal.html' target='_blank'>TAL</a> avec les variables disponibles suivantes :<br />- dict. maildata (headers de l'email), avec les clés Subject = texte ; From, To, Cc, Agent = listes de [nom, email]<br />- agent_id : identifiant de l'agent qui a transféré ou None<br />- member : utilisateur pour cet agent<br />- treating_groups : uid du service traitant<br />- assigned_user : id de l'utilisateur assigné<br />- context : le dossier des emails entrants, pas l'email<br />- portal, modules"
 
-#: ./browser/views.py:749
+#: ./browser/views.py:752
 msgid "Title changed."
 msgstr "Titre modifié."
 
-#: ./migrations/migrate_to_3_1.py:765
+#: ./migrations/migrate_to_3_1.py:806
 msgid "To sign files print template"
 msgstr "Impression en lot pour signature"
 
@@ -1667,7 +1687,7 @@ msgstr "Service traitant"
 msgid "Treating group value"
 msgstr "Valeur service traitant"
 
-#: ./browser/batchactions.py:67
+#: ./browser/batchactions.py:69
 #: ./browser/table.py:96
 #: ./dmsmail.py:221
 msgid "Treating groups"
@@ -1722,15 +1742,15 @@ msgstr "Au (inclus)"
 msgid "Video guides"
 msgstr "Guides Vidéo"
 
-#: ./browser/documentgenerator.py:439
+#: ./browser/documentgenerator.py:443
 msgid "Warning: cannot determine the page count of document '${doc}' of mail '${mail}'. This document will not be included in the printing."
 msgstr "Attention: impossible de déterminer le nombre de pages du document '${doc}' dans le courrier '${mail}'. Ce document ne sera pas inclus dans l'impression !"
 
-#: ./browser/documentgenerator.py:530
+#: ./browser/documentgenerator.py:534
 msgid "Warning: no preview image found for document '${doc}' of mail '${mail}'. This document will not be included in the printing."
 msgstr "Attention: aucune prévisualisation pour le document '${doc}' dans le courrier '${mail}'. Ce document ne sera pas inclus dans l'impression !"
 
-#: ./browser/documentgenerator.py:763
+#: ./browser/documentgenerator.py:767
 msgid "Warning: the mail already has signers configured that differ from the template. The template signers were not applied."
 msgstr "Attention: cette fiche a déjà des signataires configurés qui diffère de ceux de ce modèle, qui ne seront donc pas appliqués à la fiche."
 
@@ -1738,11 +1758,11 @@ msgstr "Attention: cette fiche a déjà des signataires configurés qui diffère
 msgid "When saving a mail without classification categories, take those of its classification folders (or those of the parent folder for a subfolder without categories)."
 msgstr "Après l'édition d'une fiche courrier sans code de classement, les codes des dossiers associés (ou de leur parent) remplissent le champ automatiquement."
 
-#: ./browser/export_to_pdf.py:353
+#: ./browser/export_to_pdf.py:365
 msgid "Will made transition to be signed"
 msgstr "Cela va effectuer la transition vers l'état « À la signature »"
 
-#: ./browser/export_to_pdf.py:230
+#: ./browser/export_to_pdf.py:236
 msgid "Will made transition to final state and set an outgoing date"
 msgstr "Cela va effectuer la transition vers l'état final (envoyé ou clôturé) et définir la date d'expédition"
 
@@ -1754,7 +1774,7 @@ msgstr "Condition d'édition"
 msgid "Write email"
 msgstr "Rédiger email"
 
-#: ./browser/batchactions.py:373
+#: ./browser/batchactions.py:409
 msgid "You can approve at most ${limit} element(s) at once: select fewer elements."
 msgstr "Vous ne pouvez approuver que ${limit} élément(s) à la fois: il faut en sélectionner moins."
 
@@ -1826,7 +1846,7 @@ msgstr "Vous ne pouvez pas avoir un approbateur à la ligne ${c} qui a déjà le
 msgid "You cannot have empty and defined approvings at the same time !"
 msgstr "Vous ne pouvez pas avoir des lignes avec des approbateurs parfois vides, parfois non !"
 
-#: ./adapters.py:1590
+#: ./adapters.py:1595
 #: ./content/behaviors.py:302
 msgid "You cannot have the same email (${email}) for multiple signers !"
 msgstr "Vous ne pouvez pas avoir le même email (${email}) pour plusieurs signataires !"
@@ -1859,7 +1879,7 @@ msgstr "Vous ne pouvez pas sélectionner des approbateurs et pas de signature en
 msgid "You have to define approvings for each signer if electronic signature is used !"
 msgstr "Vous devez définir des approbateurs pour chaque signataire si la signature électronique est utilisée !"
 
-#: ./dmsmail.py:1314
+#: ./dmsmail.py:1353
 msgid "You must select an assigned user because the treating group modification to another without validators will cause the mail state change !"
 msgstr "Vous devez sélectionner un utilisateur assigné car le nouveau service traitant n'a pas de validateur et l'état va être modifié !"
 
@@ -2160,11 +2180,11 @@ msgstr "Objet"
 msgid "listing_sender_title"
 msgstr "Expéditeur"
 
-#: ./browser/export_to_pdf.py:255
+#: ./browser/export_to_pdf.py:261
 msgid "mailing_appendices description after signature"
 msgstr "Les annexes sont dupliquées et incorporées dans le PDF généré après chaque document publiposté"
 
-#: ./browser/export_to_pdf.py:256
+#: ./browser/export_to_pdf.py:262
 msgid "mailing_appendices description before signature"
 msgstr "Les annexes sont dupliquées et incorporées à la fin du PDF généré, afin que l'envoi centralisé dispose de toutes les copies"
 
@@ -2245,7 +2265,7 @@ msgstr "À approuver"
 msgid "req_to_treat"
 msgstr "Qui m'est assigné"
 
-#: ./migrations/migrate_to_3_1.py:599
+#: ./migrations/migrate_to_3_1.py:640
 #: ./setuphandlers.py:320
 msgid "requests_tab"
 msgstr "Demandes sign."

@@ -40,9 +40,8 @@ msgid "export-to-zip-batch-action-but"
 msgstr "Fichiers en Zip"
 
 #. Default: "<p>This will export selected PDF annexes of selected elements as one single PDF file with a limit of <strong>${max_size}</strong>. If the selected annexes are too large you will have a message, in this case select fewer annexes.</p>"
-#, fuzzy
 msgid "export_pdf_batch_action_descr"
-msgstr "<p class='discreet'>Cette action permet de grouper des documents en un seul PDF téléchargeable. La taille maximum du fichier exporté est de <strong>${max_size}</strong>. Si un message vous indique que c'est trop volumineux, sélectionnez moins d'éléments à exporter. Lorsque vous cliquez sur «Télécharger», veuillez patienter jusqu'à ce que le fichier PDF soit disponible.<p>"
+msgstr "<p class='discreet'>Cette action permet d'exporter des documents dans un seul PDF. La taille maximum du fichier exporté est de <strong>${max_size}</strong>. Si un message vous indique que c'est trop volumineux, sélectionnez moins d'éléments à exporter. Lorsque vous cliquez sur «Télécharger», veuillez patienter jusqu'à ce que le fichier PDF soit disponible.<p>"
 
 #. Default: "Change senders"
 msgid "im-sender-batch-action-but"

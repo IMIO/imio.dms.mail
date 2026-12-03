@@ -334,7 +334,8 @@ class SendEmail(BrowserView):
             "imio.dms.mail.browser.settings.IImioDmsMailConfig.omail_close_on_email_send"
         )
         if close and self.context.to_be_printed():
-            api.portal.show_message(_("The mail is not marked as sent: it has still to be printed."), self.request)
+            api.portal.show_message(_("The mail is not marked as sent: it has still to be printed."), self.request,
+                                    type="warn")
             close = False
         if close:
             trans = {
