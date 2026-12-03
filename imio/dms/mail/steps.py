@@ -39,10 +39,13 @@ from imio.dms.mail.wfadaptations import OMServiceValidation
 from imio.dms.mail.wfadaptations import OMToApproveAdaptation
 from imio.dms.mail.wfadaptations import OMToPrintAdaptation
 from imio.dms.mail.wfadaptations import TaskServiceValidation
+from imio.esign.config import get_esign_registry_enabled
 from imio.esign.config import get_esign_registry_external_watchers
 from imio.esign.config import get_esign_registry_file_url
 from imio.esign.config import get_esign_registry_signers_order
 from imio.esign.config import get_esign_registry_vat_number
+from imio.esign.config import set_esign_registry_check_annexes_tags_outside_session
+from imio.esign.config import set_esign_registry_check_generated_annexes_tags
 from imio.esign.config import set_esign_registry_enabled
 from imio.esign.config import set_esign_registry_enforce_signers_order
 from imio.esign.config import set_esign_registry_external_watchers
@@ -121,6 +124,10 @@ def install_and_configure_esign(site):
         site.manage_permission("plone.restapi: Use REST API", ("Member",), acquire=0)
 
     # Configured imio.esign
+    if not get_esign_registry_enabled():  # first activation only: a later manual unchecking is kept
+        set_esign_registry_check_annexes_tags_outside_session(True)
+        set_esign_registry_check_generated_annexes_tags(True)
+
     set_esign_registry_enabled(True)
     watchers = [
         ("geulette", "stephan"),
