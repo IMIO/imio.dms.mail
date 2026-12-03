@@ -489,10 +489,14 @@ class TestExportToPDFBatchActionForm(ExportToPdfTestCase):
         self.omail.can_do_export_to_pdf_after_signature = lambda: True  # signed
         form = self._form("export-to-pdf-after-signature-batch-action")
         form.update()
+        # announced in the form: the pdf is downloaded in a new tab, without portal message
+        self.assertIn(u"email is still to be sent", form.description)
+        self.assertIn(self.omail.absolute_url(), form.description)
         self.assertTrue(form._apply(two_sided=False, mailing_appendices=False, do_transition=True))
         self.assertTrue(self.omail.print_status)
         self.assertEqual(self.portal.portal_workflow.getInfoFor(self.omail, "review_state"), "created")
         self.omail.email_status = u"sent"
+        self.assertNotIn(u"email is still to be sent", form.description)
         form._transition_elements({"do_transition": True})
         self.assertEqual(self.portal.portal_workflow.getInfoFor(self.omail, "review_state"), "sent")
 

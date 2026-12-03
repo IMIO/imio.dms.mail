@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Export the files to print of an outgoing mail or a signing request as a single PDF."""
 
+from cgi import escape
 from collective.documentgenerator.config import get_oo_port_list
 from collective.documentgenerator.config import get_oo_server
 from collective.documentgenerator.utils import convert_file
@@ -18,6 +19,7 @@ from imio.esign.interfaces import IItemOrderProvider
 from imio.helpers.workflow import get_transitions
 from plone import api
 from plone.app.uuid.utils import uuidToObject
+from Products.CMFPlone.utils import safe_unicode
 from z3c.form.browser.radio import RadioFieldWidget
 from z3c.form.field import Fields
 from zope import schema
@@ -248,6 +250,25 @@ class ExportToPDFBatchActionForm(ExportPDFBatchActionForm):
         except NotDashboardContextException:
             return False
         return collection is not None and collection.getId() in self.collections
+
+    @property
+    def description(self):
+        """The pdf is downloaded in a new tab, where no portal message is shown: the elements that will not be
+        marked as sent are listed here, before the export."""
+        descr = super(ExportToPDFBatchActionForm, self).description
+        if self.after_export_transition != "mark_as_sent":
+            return descr
+        pending = [obj for obj in self._elements() if obj.email_to_be_sent()]
+        if not pending:
+            return descr
+        items = u"".join(
+            u'<li><a href="%s" target="_blank">%s</a></li>' % (obj.absolute_url(), escape(safe_unicode(obj.Title())))
+            for obj in pending)
+        return u'%s<div class="portalMessage warning"><p>%s</p><ul>%s</ul></div>' % (
+            descr,
+            translate(_(u"These elements will not be marked as sent: their email is still to be sent."),
+                      context=self.request),
+            items)
 
     def _update(self):
         super(ExportToPDFBatchActionForm, self)._update()

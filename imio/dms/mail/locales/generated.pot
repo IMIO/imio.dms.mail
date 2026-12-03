@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-03 14:24+0000\n"
+"POT-Creation-Date: 2026-12-03 17:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -294,7 +294,7 @@ msgstr ""
 msgid "Annexes Types"
 msgstr ""
 
-#: ./browser/export_to_pdf.py:260
+#: ./browser/export_to_pdf.py:281
 msgid "Appendix files for each mailed version?"
 msgstr ""
 
@@ -412,7 +412,7 @@ msgstr ""
 msgid "Category to apply on generated documents from this template."
 msgstr ""
 
-#: ./browser/views.py:643
+#: ./browser/views.py:644
 msgid "Changes saved."
 msgstr ""
 
@@ -438,7 +438,7 @@ msgstr ""
 msgid "Close outgoing mail on email send"
 msgstr ""
 
-#: ./browser/export_to_pdf.py:235
+#: ./browser/export_to_pdf.py:237
 msgid "Close the exported elements?"
 msgstr ""
 
@@ -593,7 +593,7 @@ msgstr ""
 msgid "Due date extension"
 msgstr ""
 
-#: ./browser/export_to_pdf.py:360
+#: ./browser/export_to_pdf.py:381
 msgid "E-signature or seal set, or already signed"
 msgstr ""
 
@@ -660,11 +660,11 @@ msgstr ""
 msgid "Expand/Collapse row"
 msgstr ""
 
-#: ./browser/export_to_pdf.py:220
+#: ./browser/export_to_pdf.py:222
 msgid "Export to PDF after signature"
 msgstr ""
 
-#: ./browser/export_to_pdf.py:200
+#: ./browser/export_to_pdf.py:202
 msgid "Export to PDF before signature"
 msgstr ""
 
@@ -862,7 +862,7 @@ msgstr ""
 msgid "Let several users edit a document at the same time: their changes are shared and anyone's « Save & Close » saves them all. Otherwise, the others open it read-only."
 msgstr ""
 
-#: ./browser/export_to_pdf.py:214
+#: ./browser/export_to_pdf.py:216
 msgid "LibreOffice server ${server} does not answer on port(s) ${ports}: odt and docx files cannot be converted."
 msgstr ""
 
@@ -919,7 +919,7 @@ msgstr ""
 msgid "No check"
 msgstr ""
 
-#: ./browser/export_to_pdf.py:348
+#: ./browser/export_to_pdf.py:369
 msgid "No file to print"
 msgstr ""
 
@@ -947,7 +947,7 @@ msgstr ""
 msgid "Not marked as sent, the email or the print is still to be done: ${elements}"
 msgstr ""
 
-#: ./browser/export_to_pdf.py:374
+#: ./browser/export_to_pdf.py:395
 msgid "Not signed"
 msgstr ""
 
@@ -972,7 +972,7 @@ msgstr ""
 msgid "Once created and used, value doesn't be changed anymore. None can be used for a 'choose' value."
 msgstr ""
 
-#: ./browser/export_to_pdf.py:382
+#: ./browser/export_to_pdf.py:403
 msgid "Only sent by email"
 msgstr ""
 
@@ -1023,7 +1023,7 @@ msgid "Outgoing DMS Files"
 msgstr ""
 
 #: ./browser/batchactions.py:164
-#: ./browser/export_to_pdf.py:277
+#: ./browser/export_to_pdf.py:298
 #: ./dmsmail.py:723
 msgid "Outgoing Date"
 msgstr ""
@@ -1065,7 +1065,7 @@ msgstr ""
 msgid "PDF Document (.pdf)"
 msgstr ""
 
-#: ./browser/views.py:729
+#: ./browser/views.py:730
 msgid "Permission denied to rename «${title}»."
 msgstr ""
 
@@ -1087,7 +1087,7 @@ msgstr ""
 msgid "Persons searches"
 msgstr ""
 
-#: ./browser/views.py:742
+#: ./browser/views.py:743
 msgid "Please provide a title."
 msgstr ""
 
@@ -1107,7 +1107,7 @@ msgstr ""
 msgid "Print date"
 msgstr ""
 
-#: ./browser/export_to_pdf.py:364
+#: ./browser/export_to_pdf.py:385
 msgid "Put the exported elements to signature?"
 msgstr ""
 
@@ -1467,6 +1467,10 @@ msgstr ""
 msgid "There was an error while creating the signing session: ${msg} !"
 msgstr ""
 
+#: ./browser/export_to_pdf.py:269
+msgid "These elements will not be marked as sent: their email is still to be sent."
+msgstr ""
+
 #: ./browser/batchactions.py:419
 msgid "These mails will be skipped, you do not approve them for yourself as signer:"
 msgstr ""
@@ -1487,7 +1491,7 @@ msgstr ""
 msgid "Those rules are only used if group encoder option is activated ! Configure creating group rules carefully. You can order with arrows. Only first rule giving a usable creating group is used. Rules are applied after routing ones."
 msgstr ""
 
-#: ./browser/views.py:752
+#: ./browser/views.py:753
 msgid "Title changed."
 msgstr ""
 
@@ -1582,11 +1586,11 @@ msgstr ""
 msgid "When saving a mail without classification categories, take those of its classification folders (or those of the parent folder for a subfolder without categories)."
 msgstr ""
 
-#: ./browser/export_to_pdf.py:365
+#: ./browser/export_to_pdf.py:386
 msgid "Will made transition to be signed"
 msgstr ""
 
-#: ./browser/export_to_pdf.py:236
+#: ./browser/export_to_pdf.py:238
 msgid "Will made transition to final state and set an outgoing date"
 msgstr ""
 
@@ -1924,11 +1928,11 @@ msgstr ""
 msgid "listing_sender_title"
 msgstr ""
 
-#: ./browser/export_to_pdf.py:261
+#: ./browser/export_to_pdf.py:282
 msgid "mailing_appendices description after signature"
 msgstr ""
 
-#: ./browser/export_to_pdf.py:262
+#: ./browser/export_to_pdf.py:283
 msgid "mailing_appendices description before signature"
 msgstr ""
 
