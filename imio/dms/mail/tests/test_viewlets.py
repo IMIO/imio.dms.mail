@@ -195,6 +195,10 @@ class TestImioAcroformErrorsViewlet(unittest.TestCase):
 
         expected = OrderedDict([(afile.UID(), (afile, [u"La balise de signature de Signer2 est manquante."]))])
         self.assertEqual(errors(omail), expected)
+        # --- only the file title is displayed, without link ---
+        html = ImioAcroformErrorsViewlet(omail, self.portal.REQUEST, None, None).index()
+        self.assertIn(u"<li>La balise de signature de Signer2 est manquante: \xab {} \xbb</li>".format(afile.Title()), html)
+        self.assertNotIn(u"<a ", html)
         self.assertEqual(errors(afile), expected)
         # --- the stored tags are used, updated when the file is modified ---
         afile.file = odt_with_tags(1, 2)

@@ -318,3 +318,7 @@ class ImioAcroformErrorsViewlet(AcroformErrorsViewlet):
             [(fobj.UID(), (fobj, [translate(msg, context=self.request) for msg in messages]))
              for fobj, messages in acroform_errors(container, stored=True) if uid in (container.UID(), fobj.UID())]
         )
+
+    def file_url(self, obj):
+        """No link: the viewlet is mostly displayed on the mail, where the file title is enough."""
+        return None
