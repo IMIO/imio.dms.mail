@@ -82,7 +82,7 @@ setup(
         "imio.dashboard",
         "imio.dms.soap2pm",
         "imio.pm.wsclient>=2",
-        "imio.esign>1.0.4",
+        "imio.esign>1.0.6",
         "imio.fpaudit",
         "imio.helpers[pdf]",
         "imio.migrator",

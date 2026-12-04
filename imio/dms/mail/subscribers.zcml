@@ -97,6 +97,13 @@
              Products.DCWorkflow.interfaces.IBeforeTransitionEvent"
         handler=".subscribers.sign_approve_before_transition"
       />
+
+    <subscriber
+        for="imio.dms.mail.dmsmail.IImioDmsOutgoingMail
+             Products.DCWorkflow.interfaces.IBeforeTransitionEvent"
+        handler=".subscribers.signing_before_transition"
+      />
+
     <subscriber
         for="imio.dms.mail.dmsmail.IImioDmsOutgoingMail
              Products.DCWorkflow.interfaces.IAfterTransitionEvent"
@@ -121,6 +128,13 @@
              Products.DCWorkflow.interfaces.IBeforeTransitionEvent"
         handler=".subscribers.sign_approve_before_transition"
       />
+
+    <subscriber
+        for="imio.dms.mail.dmssignrequest.IImioDmsSignRequest
+             Products.DCWorkflow.interfaces.IBeforeTransitionEvent"
+        handler=".subscribers.signing_before_transition"
+      />
+
     <subscriber
         for="imio.dms.mail.dmssignrequest.IImioDmsSignRequest
              Products.DCWorkflow.interfaces.IAfterTransitionEvent"
@@ -196,6 +210,53 @@
         for="imio.annex.content.annex.IAnnex
              zope.app.container.interfaces.IObjectRemovedEvent"
         handler=".subscribers.i_annex_removed" />
+
+    <!-- imio.esign acroform tags subscribers: only for the files of an electronically signed mail,
+         not for annex, dmsmainfile nor the files of a mail without esign or seal -->
+    <unconfigure>
+        <subscriber
+            for="imio.annex.content.annex.IAnnex
+                 zope.lifecycleevent.interfaces.IObjectAddedEvent"
+            handler="imio.esign.events.on_annex_added" />
+        <subscriber
+            for="imio.annex.content.annex.IAnnex
+                 collective.iconifiedcategory.interfaces.IIconifiedAttrChangedEvent"
+            handler="imio.esign.events.on_annex_to_sign_changed" />
+        <subscriber
+            for="imio.annex.content.annex.IAnnex
+                 zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+            handler="imio.esign.events.on_annex_modified" />
+    </unconfigure>
+
+    <subscriber
+        for="imio.dms.mail.dmsfile.IImioDmsFile
+             zope.lifecycleevent.interfaces.IObjectAddedEvent"
+        handler=".subscribers.esign_annex_added" />
+
+    <subscriber
+        for="imio.dms.mail.dmsfile.IImioDmsAppendixFile
+             zope.lifecycleevent.interfaces.IObjectAddedEvent"
+        handler=".subscribers.esign_annex_added" />
+
+    <subscriber
+        for="imio.dms.mail.dmsfile.IImioDmsFile
+             collective.iconifiedcategory.interfaces.IIconifiedAttrChangedEvent"
+        handler=".subscribers.esign_annex_to_sign_changed" />
+
+    <subscriber
+        for="imio.dms.mail.dmsfile.IImioDmsAppendixFile
+             collective.iconifiedcategory.interfaces.IIconifiedAttrChangedEvent"
+        handler=".subscribers.esign_annex_to_sign_changed" />
+
+    <subscriber
+        for="imio.dms.mail.dmsfile.IImioDmsFile
+             zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+        handler=".subscribers.esign_annex_modified" />
+
+    <subscriber
+        for="imio.dms.mail.dmsfile.IImioDmsAppendixFile
+             zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+        handler=".subscribers.esign_annex_modified" />
 
     <subscriber
         for="collective.dms.basecontent.dmsfile.IDmsFile
