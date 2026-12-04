@@ -249,6 +249,13 @@ class Migrate_To_3_1(Migrator):  # noqa
                 if changes:
                     api.portal.set_registry_record(key, values)
 
+            # demo sites: encoder cannot edit templates (local roles updated by subscriber)
+            page = self.portal.get(self.portal.getDefaultPage() or "")
+            if page is not None and "Explications démo" in page.getText():
+                api.portal.set_registry_record(
+                    "imio.dms.mail.browser.settings.IImioDmsMailConfig.org_templates_encoder_can_edit", False
+                )
+
             # clean catalog
             self.clean_catalog()
             # update permissions, roles and reindex allowedRolesAndUsers

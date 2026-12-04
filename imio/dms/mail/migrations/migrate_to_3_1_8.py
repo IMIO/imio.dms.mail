@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from imio.dms.mail.migrations.migrate_to_3_1 import Migrate_To_3_1
 from imio.helpers.setup import load_type_from_package
+from plone import api
 from Products.ExternalMethod.ExternalMethod import manage_addExternalMethod
 
 import logging
@@ -44,6 +45,12 @@ class Migrate_To_3_1_8(Migrate_To_3_1):  # noqa
                 load_type_from_package(type_name, "imio.dms.mail:default")
             # Duplicates management group can merge (delete) contacts
             self.contacts.manage_addLocalRoles("gestion_contacts", ["Contributor", "Editor"])
+            # demo sites: encoder cannot edit templates (local roles updated by subscriber)
+            page = self.portal.get(self.portal.getDefaultPage() or "")
+            if page is not None and "Explications démo" in page.getText():
+                api.portal.set_registry_record(
+                    "imio.dms.mail.browser.settings.IImioDmsMailConfig.org_templates_encoder_can_edit", False
+                )
 
         if self.is_in_part("d"):  # new outgoing mail print_status field (DMS-1270)
             finished = self.add_print_status()
