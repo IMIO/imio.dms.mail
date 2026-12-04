@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-03 17:13+0000\n"
+"POT-Creation-Date: 2026-12-04 19:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -222,7 +222,7 @@ msgstr ""
 msgid "2 OM global readers"
 msgstr ""
 
-#: ./subscribers.py:1336
+#: ./subscribers.py:1373
 msgid "<a href=\"${url}\" target=\"_blank\">Linked groups</a> : ${list}"
 msgstr ""
 
@@ -589,7 +589,7 @@ msgstr ""
 msgid "Creating group value"
 msgstr ""
 
-#: ./utils.py:939
+#: ./utils.py:940
 msgid "Creating groups : to be used in kofax index"
 msgstr ""
 
@@ -821,7 +821,7 @@ msgstr ""
 msgid "Folders"
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:296
+#: ./migrations/migrate_to_3_1.py:303
 #: ./setuphandlers.py:659
 msgid "Folders Appendix Files"
 msgstr ""
@@ -978,7 +978,7 @@ msgstr ""
 msgid "LibreOffice server ${server} does not answer on port(s) ${ports}: odt and docx files cannot be converted."
 msgstr ""
 
-#: ./subscribers.py:1363
+#: ./subscribers.py:1400
 msgid "Linked objects: ${list}"
 msgstr ""
 
@@ -1201,7 +1201,7 @@ msgstr ""
 msgid "PDF Document (.pdf)"
 msgstr ""
 
-#: ./browser/views.py:730
+#: ./browser/views.py:732
 msgid "Permission denied to rename «${title}»."
 msgstr ""
 
@@ -1227,7 +1227,7 @@ msgstr ""
 msgid "Pipeline to use to import contacts"
 msgstr ""
 
-#: ./browser/views.py:743
+#: ./browser/views.py:745
 msgid "Please provide a title."
 msgstr ""
 
@@ -1297,12 +1297,12 @@ msgstr ""
 msgid "Reply to ${ref}"
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:648
+#: ./migrations/migrate_to_3_1.py:655
 #: ./setuphandlers.py:328
 msgid "Requests"
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:648
+#: ./migrations/migrate_to_3_1.py:655
 #: ./setuphandlers.py:328
 msgid "Requests searches"
 msgstr ""
@@ -1335,11 +1335,11 @@ msgstr ""
 msgid "Seal"
 msgstr ""
 
-#: ./subscribers.py:465
+#: ./subscribers.py:471
 msgid "Seal code must be defined in eSign settings before sending session"
 msgstr ""
 
-#: ./subscribers.py:471
+#: ./subscribers.py:477
 msgid "Seal email must be defined in eSign settings before sending session"
 msgstr ""
 
@@ -1575,7 +1575,7 @@ msgstr ""
 msgid "The document could not be saved."
 msgstr ""
 
-#: ./subscribers.py:829
+#: ./subscribers.py:835
 msgid "The file '${file_title}' cannot be electronically signed because its type is not allowed. It has been removed from the signing and approval process."
 msgstr ""
 
@@ -1591,15 +1591,15 @@ msgstr ""
 msgid "The file '${file}' has been approved by ${user}. Next approval number is ${nb}."
 msgstr ""
 
-#: ./browser/viewlets.py:138
+#: ./browser/viewlets.py:145
 msgid "The file '${title}' has an invalid signature/approval combination: a file to be signed must also be approved, and vice versa."
 msgstr ""
 
-#: ./subscribers.py:636
+#: ./subscribers.py:642
 msgid "The following documents have been generated with other signers than the current ones. You may have to delete and generate them again: ${titles}."
 msgstr ""
 
-#: ./subscribers.py:441
+#: ./subscribers.py:447
 msgid "The following file(s) have an invalid signature/approval combination (a file to be signed must also be approved, and vice versa): ${files}."
 msgstr ""
 
@@ -1625,6 +1625,10 @@ msgstr ""
 
 #: ./browser/settings.py:302
 msgid "The signer with UID ${uid} does not exist !"
+msgstr ""
+
+#: ./subscribers.py:934
+msgid "The transition cannot be done while signature or seal tags are wrong."
 msgstr ""
 
 #: ./adapters.py:1858
@@ -1659,11 +1663,11 @@ msgstr ""
 msgid "Those rules are only used if group encoder option is activated ! Configure creating group rules carefully. You can order with arrows. Only first rule giving a usable creating group is used. Rules are applied after routing ones."
 msgstr ""
 
-#: ./browser/views.py:753
+#: ./browser/views.py:755
 msgid "Title changed."
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:806
+#: ./migrations/migrate_to_3_1.py:813
 msgid "To sign files print template"
 msgstr ""
 
@@ -1697,7 +1701,7 @@ msgstr ""
 msgid "Treating groups"
 msgstr ""
 
-#: ./utils.py:943
+#: ./utils.py:944
 msgid "Treating groups : to be used in kofax index"
 msgstr ""
 
@@ -1786,7 +1790,7 @@ msgstr ""
 msgid "You can only upload \".odt\" file (Libre Office format)"
 msgstr ""
 
-#: ./subscribers.py:1499
+#: ./subscribers.py:1536
 msgid "You cannot add a group in a group !"
 msgstr ""
 
@@ -1794,39 +1798,39 @@ msgstr ""
 msgid "You cannot change the userid because the user is in approvals on following objects ${paths}"
 msgstr ""
 
-#: ./subscribers.py:147
+#: ./subscribers.py:153
 msgid "You cannot copy this item '${title}' ! If you are in a table, you have to use the buttons below the table."
 msgstr ""
 
-#: ./subscribers.py:980
+#: ./subscribers.py:1017
 msgid "You cannot delete a file '${title}' part of already started esign process !"
 msgstr ""
 
-#: ./subscribers.py:1041
+#: ./subscribers.py:1078
 msgid "You cannot delete a file '${title}' when there are still linked pdf files !"
 msgstr ""
 
-#: ./subscribers.py:1459
+#: ./subscribers.py:1496
 msgid "You cannot delete the group '${group}', used in '${idx}' index."
 msgstr ""
 
-#: ./subscribers.py:1398
+#: ./subscribers.py:1435
 msgid "You cannot delete the group '${group}'."
 msgstr ""
 
-#: ./subscribers.py:1357
+#: ./subscribers.py:1394
 msgid "You cannot delete the user name '${user}', used in '${idx}' index."
 msgstr ""
 
-#: ./subscribers.py:1327
+#: ./subscribers.py:1364
 msgid "You cannot delete the user name '${user}', used in following groups."
 msgstr ""
 
-#: ./subscribers.py:1316
+#: ./subscribers.py:1353
 msgid "You cannot delete the user name '${user}'."
 msgstr ""
 
-#: ./subscribers.py:172
+#: ./subscribers.py:178
 msgid "You cannot delete, cut or rename this item '${title}' !"
 msgstr ""
 
@@ -1863,7 +1867,7 @@ msgstr ""
 msgid "You cannot have the same signer (${signer_title}) multiple times !"
 msgstr ""
 
-#: ./subscribers.py:586
+#: ./subscribers.py:592
 msgid "You cannot have the same signer (${signer_title}) multiple times ! You have to adapt the rules !"
 msgstr ""
 
@@ -2245,7 +2249,7 @@ msgid "outgoing_mail_tab"
 msgstr ""
 
 #. Default: "You have been redirected here because you do not have access anymore to the element you just edited."
-#: ./subscribers.py:397
+#: ./subscribers.py:403
 msgid "redirected_after_edition"
 msgstr ""
 
@@ -2269,7 +2273,7 @@ msgstr ""
 msgid "req_to_treat"
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:640
+#: ./migrations/migrate_to_3_1.py:647
 #: ./setuphandlers.py:320
 msgid "requests_tab"
 msgstr ""

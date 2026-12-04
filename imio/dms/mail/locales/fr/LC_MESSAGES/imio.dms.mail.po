@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-03 17:13+0000\n"
+"POT-Creation-Date: 2026-12-04 19:17+0000\n"
 "PO-Revision-Date: 2016-04-13 16:52+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -222,7 +222,7 @@ msgstr "2 Lecteurs Globaux CE"
 msgid "2 OM global readers"
 msgstr "2 Lecteurs Globaux CS"
 
-#: ./subscribers.py:1336
+#: ./subscribers.py:1373
 msgid "<a href=\"${url}\" target=\"_blank\">Linked groups</a> : ${list}"
 msgstr "<a href=\"${url}\" target=\"_blank\">Groupes liés</a> : ${list}"
 
@@ -589,7 +589,7 @@ msgstr "Groupe indicateur"
 msgid "Creating group value"
 msgstr "Groupe indicateur"
 
-#: ./utils.py:939
+#: ./utils.py:940
 msgid "Creating groups : to be used in kofax index"
 msgstr "Groupes indicateur : à coller dans l'index de Kofax"
 
@@ -821,7 +821,7 @@ msgstr "Prénom Nom"
 msgid "Folders"
 msgstr "Dossiers"
 
-#: ./migrations/migrate_to_3_1.py:296
+#: ./migrations/migrate_to_3_1.py:303
 #: ./setuphandlers.py:659
 msgid "Folders Appendix Files"
 msgstr "Annexes dossiers"
@@ -978,7 +978,7 @@ msgstr "Permettre l'édition à plusieurs: les changements sont visibles en temp
 msgid "LibreOffice server ${server} does not answer on port(s) ${ports}: odt and docx files cannot be converted."
 msgstr "Libreoffice ne répond pas sur le serveur ${server} et le port ${ports}: les fichiers odt et docx ne peuvent être convertis."
 
-#: ./subscribers.py:1363
+#: ./subscribers.py:1400
 msgid "Linked objects: ${list}"
 msgstr "Éléments liés: ${list}"
 
@@ -1201,7 +1201,7 @@ msgstr "Regroupement des fiches du dossier Courrier sortant (mont, week, day)"
 msgid "PDF Document (.pdf)"
 msgstr "Document Pdf (.pdf)"
 
-#: ./browser/views.py:730
+#: ./browser/views.py:732
 msgid "Permission denied to rename «${title}»."
 msgstr "Vous n'êtes pas autorisé à renommer «${title}»."
 
@@ -1227,7 +1227,7 @@ msgstr "Recherches personnes"
 msgid "Pipeline to use to import contacts"
 msgstr "Pipeline pour importer des contacts"
 
-#: ./browser/views.py:743
+#: ./browser/views.py:745
 msgid "Please provide a title."
 msgstr "Merci de fournir un titre."
 
@@ -1297,12 +1297,12 @@ msgstr "Répondre"
 msgid "Reply to ${ref}"
 msgstr "Répondre à ${ref}"
 
-#: ./migrations/migrate_to_3_1.py:648
+#: ./migrations/migrate_to_3_1.py:655
 #: ./setuphandlers.py:328
 msgid "Requests"
 msgstr "Demandes de signature"
 
-#: ./migrations/migrate_to_3_1.py:648
+#: ./migrations/migrate_to_3_1.py:655
 #: ./setuphandlers.py:328
 msgid "Requests searches"
 msgstr "Recherches demandes sign"
@@ -1335,11 +1335,11 @@ msgstr "Scanner"
 msgid "Seal"
 msgstr "Sceau"
 
-#: ./subscribers.py:465
+#: ./subscribers.py:471
 msgid "Seal code must be defined in eSign settings before sending session"
 msgstr "Le code du cachet électronique doit être défini dans la configuration avant de l'utiliser dans une session"
 
-#: ./subscribers.py:471
+#: ./subscribers.py:477
 msgid "Seal email must be defined in eSign settings before sending session"
 msgstr "L'email du cachet doit être défini dans la configuration du module de signature externe"
 
@@ -1575,7 +1575,7 @@ msgstr "L'utilisateur assigné n'est pas dans le groupe sélectionné !"
 msgid "The document could not be saved."
 msgstr "Le document ne peut pas être enregistré !"
 
-#: ./subscribers.py:829
+#: ./subscribers.py:835
 msgid "The file '${file_title}' cannot be electronically signed because its type is not allowed. It has been removed from the signing and approval process."
 msgstr "Le fichier '${file_title}' ne peut être signé électroniquement car son type n'est pas permis. Il a été retiré du processus de signature."
 
@@ -1591,15 +1591,15 @@ msgstr "Le fichier '${file}' a été approuvé par ${user}. Cependant, il y a en
 msgid "The file '${file}' has been approved by ${user}. Next approval number is ${nb}."
 msgstr "Le fichier '${file}' a été approuvé par ${user}. Le prochain numéro d'approbation est ${nb}."
 
-#: ./browser/viewlets.py:138
+#: ./browser/viewlets.py:145
 msgid "The file '${title}' has an invalid signature/approval combination: a file to be signed must also be approved, and vice versa."
 msgstr "Le fichier « ${title} » a une combinaison invalide signature / approbation: un fichier « à signer » doit être « à approuver », et vice-versa."
 
-#: ./subscribers.py:636
+#: ./subscribers.py:642
 msgid "The following documents have been generated with other signers than the current ones. You may have to delete and generate them again: ${titles}."
 msgstr "Les documents suivants ont été générés avec d'autres signataires que ceux enregistrés. Il faut peut-être les effacer et les regénérer: « ${titles} »."
 
-#: ./subscribers.py:441
+#: ./subscribers.py:447
 msgid "The following file(s) have an invalid signature/approval combination (a file to be signed must also be approved, and vice versa): ${files}."
 msgstr "Les fichiers suivants ont une combinaison invalide signature / approbation (un fichier « à signer » doit être « à approuver », et vice-versa): « ${files} »."
 
@@ -1626,6 +1626,10 @@ msgstr "Signataire absent"
 #: ./browser/settings.py:302
 msgid "The signer with UID ${uid} does not exist !"
 msgstr "Le signataire avec la position occupée dont l'UID est ${uid} n'existe pas !"
+
+#: ./subscribers.py:934
+msgid "The transition cannot be done while signature or seal tags are wrong."
+msgstr "La transition ne peut être effectuée si des balises de signature ou sceau dans les documents sont erronés."
 
 #: ./adapters.py:1858
 msgid "There was an error while creating the signing session: ${msg} !"
@@ -1659,11 +1663,11 @@ msgstr "Cette adaptation de workflow est seulement valable pour le workflow '${w
 msgid "Those rules are only used if group encoder option is activated ! Configure creating group rules carefully. You can order with arrows. Only first rule giving a usable creating group is used. Rules are applied after routing ones."
 msgstr "<span class='beware'>À modifier en toute connaissance de cause ! Ces règles sont seulement utilisées si la fonctionnalité de « groupe indicateur » est activée pour le courrier entrant !</span><br />Seule la première règle valide s'applique. L'ordre se gère via les flèches. Conditions <a href='https://pagetemplates.readthedocs.io/en/latest/tal.html' target='_blank'>TAL</a> avec les variables disponibles suivantes :<br />- dict. maildata (headers de l'email), avec les clés Subject = texte ; From, To, Cc, Agent = listes de [nom, email]<br />- agent_id : identifiant de l'agent qui a transféré ou None<br />- member : utilisateur pour cet agent<br />- treating_groups : uid du service traitant<br />- assigned_user : id de l'utilisateur assigné<br />- context : le dossier des emails entrants, pas l'email<br />- portal, modules"
 
-#: ./browser/views.py:753
+#: ./browser/views.py:755
 msgid "Title changed."
 msgstr "Titre modifié."
 
-#: ./migrations/migrate_to_3_1.py:806
+#: ./migrations/migrate_to_3_1.py:813
 msgid "To sign files print template"
 msgstr "Impression en lot pour signature"
 
@@ -1697,7 +1701,7 @@ msgstr "Valeur service traitant"
 msgid "Treating groups"
 msgstr "Service traitant"
 
-#: ./utils.py:943
+#: ./utils.py:944
 msgid "Treating groups : to be used in kofax index"
 msgstr "Services traitant : à coller dans l'index de Kofax"
 
@@ -1786,7 +1790,7 @@ msgstr "Vous ne pouvez approuver que ${limit} élément(s) à la fois: il faut e
 msgid "You can only upload \".odt\" file (Libre Office format)"
 msgstr "Vous pouvez seulement uploader un fichier «.odt» (format Libre Office)"
 
-#: ./subscribers.py:1499
+#: ./subscribers.py:1536
 msgid "You cannot add a group in a group !"
 msgstr "Vous ne pouvez pas ajouter un groupe dans un groupe !"
 
@@ -1794,39 +1798,39 @@ msgstr "Vous ne pouvez pas ajouter un groupe dans un groupe !"
 msgid "You cannot change the userid because the user is in approvals on following objects ${paths}"
 msgstr "Vous ne pouvez pas changer l'utilisateur Plone car l'ancienne valeur est utilisée dans la mécanique d'approbation sur les courriers suivants ${paths}"
 
-#: ./subscribers.py:147
+#: ./subscribers.py:153
 msgid "You cannot copy this item '${title}' ! If you are in a table, you have to use the buttons below the table."
 msgstr "Vous ne pouvez pas copier cet élément '${title}' ! Pour un élément du tableau, vous devez utiliser les boutons sous le tableau."
 
-#: ./subscribers.py:980
+#: ./subscribers.py:1017
 msgid "You cannot delete a file '${title}' part of already started esign process !"
 msgstr "Vous ne pouvez pas supprimer le fichier '${title}' qui est déjà engagé dans une procédure de signature électronique !"
 
-#: ./subscribers.py:1041
+#: ./subscribers.py:1078
 msgid "You cannot delete a file '${title}' when there are still linked pdf files !"
 msgstr "Vous ne pouvez pas effacer un fichier '${title}' avec des pdfs associés !"
 
-#: ./subscribers.py:1459
+#: ./subscribers.py:1496
 msgid "You cannot delete the group '${group}', used in '${idx}' index."
 msgstr "Vous ne pouvez pas effacer le groupe '${group}', utilisé dans l'index '${idx}'."
 
-#: ./subscribers.py:1398
+#: ./subscribers.py:1435
 msgid "You cannot delete the group '${group}'."
 msgstr "Vous ne pouvez pas effacer le groupe '${group}'."
 
-#: ./subscribers.py:1357
+#: ./subscribers.py:1394
 msgid "You cannot delete the user name '${user}', used in '${idx}' index."
 msgstr "Vous ne pouvez pas effacer l'utilisateur '${user}', utilisé dans l'index '${idx}'."
 
-#: ./subscribers.py:1327
+#: ./subscribers.py:1364
 msgid "You cannot delete the user name '${user}', used in following groups."
 msgstr "Vous ne pouvez pas effacer l'utilisateur '${user}', utilisé dans les groupes."
 
-#: ./subscribers.py:1316
+#: ./subscribers.py:1353
 msgid "You cannot delete the user name '${user}'."
 msgstr "Vous ne pouvez pas effacer l'utilisateur '${user}'."
 
-#: ./subscribers.py:172
+#: ./subscribers.py:178
 msgid "You cannot delete, cut or rename this item '${title}' !"
 msgstr "Vous ne pouvez pas effacer, déplacer ou renommer cet élément '${title}' !"
 
@@ -1863,7 +1867,7 @@ msgstr "Vous ne pouvez pas utiliser le même numéro pour plusieurs signataires 
 msgid "You cannot have the same signer (${signer_title}) multiple times !"
 msgstr "Vous ne pouvez pas avoir le même signataire plusieurs fois (${signer_title}) !"
 
-#: ./subscribers.py:586
+#: ./subscribers.py:592
 msgid "You cannot have the same signer (${signer_title}) multiple times ! You have to adapt the rules !"
 msgstr "Vous ne pouvez pas avoir le même signataire plusieurs fois (${signer_title}) ! Il faut adapter les règles dans la configuration !"
 
@@ -2245,7 +2249,7 @@ msgid "outgoing_mail_tab"
 msgstr "Sortant"
 
 #. Default: "You have been redirected here because you do not have access anymore to the element you just edited."
-#: ./subscribers.py:397
+#: ./subscribers.py:403
 msgid "redirected_after_edition"
 msgstr "Vous avez été redirigé ici parce que vous n'avez plus accès au courrier que vous venez de modifier."
 
@@ -2269,7 +2273,7 @@ msgstr "À approuver"
 msgid "req_to_treat"
 msgstr "Qui m'est assigné"
 
-#: ./migrations/migrate_to_3_1.py:640
+#: ./migrations/migrate_to_3_1.py:647
 #: ./setuphandlers.py:320
 msgid "requests_tab"
 msgstr "Demandes sign."

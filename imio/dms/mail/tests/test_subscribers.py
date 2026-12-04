@@ -227,7 +227,7 @@ class TestSubscribers(unittest.TestCase, ImioTestHelpers):
 
     def test_fill_categories_from_folders(self):
         folders = [b.getObject() for b in api.content.find(portal_type="ClassificationFolder",
-                                                              sort_on="getObjPositionInParent")]
+                                                           sort_on="getObjPositionInParent")]
         cat1 = folders[0].classification_categories[0]
         cat2 = folders[2].classification_categories[0]
         self.assertNotEqual(cat1, cat2)
