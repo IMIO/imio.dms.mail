@@ -161,4 +161,20 @@
     Activate sign_request functionality for imio.dms.mail
  </import-step>
 
+ <import-step
+    id="imiodmsmail-deactivate-light-mode"
+    handler="imio.dms.mail.steps.deactivate_light_mode"
+    title="Deactivate light mode in imio.dms.mail"
+    version="2026-12-04T12:00:00.00000">
+    Deactivate light mode (only requests tab displayed) in imio.dms.mail
+ </import-step>
+
+ <import-step
+    id="imiodmsmail-activate-light-mode"
+    handler="imio.dms.mail.steps.activate_light_mode"
+    title="Activate light mode in imio.dms.mail"
+    version="2026-12-04T12:00:00.00000">
+    Activate light mode (only requests tab displayed) in imio.dms.mail
+ </import-step>
+
 </import-steps>

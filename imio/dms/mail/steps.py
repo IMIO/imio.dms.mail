@@ -19,6 +19,7 @@ from dexterity.localroles.utils import update_roles_in_fti
 from eea.facetednavigation.criteria.interfaces import ICriteria
 from ftw.labels.interfaces import ILabeling
 from imio.dms.mail import ALL_SERVICE_FUNCTIONS
+from imio.dms.mail import DEFAULT_DISPLAYED_TABS
 from imio.dms.mail import FIRST_LEVEL_TABS
 from imio.dms.mail import IM_READER_SERVICE_FUNCTIONS
 from imio.dms.mail import OM_READER_SERVICE_FUNCTIONS
@@ -515,6 +516,29 @@ def activate_classification(context):
     if not context.readDataFile("imiodmsmail_singles_marker.txt"):
         return
     manage_classification(context, True)
+
+
+def manage_light_mode(context, active):
+    """Activate or deactivate light mode: only the requests tab is displayed"""
+    logger.info("Manage light mode by {}activating it".format(not active and "de-" or ""))
+    if active:
+        activate_sign_request(context)  # light mode is built on sign requests
+        tabs = ["requests"]
+    else:
+        tabs = DEFAULT_DISPLAYED_TABS + ["requests"]
+    api.portal.set_registry_record("imio.dms.mail.displayed_tabs", [tab for tab in FIRST_LEVEL_TABS if tab in tabs])
+
+
+def deactivate_light_mode(context):
+    if not context.readDataFile("imiodmsmail_singles_marker.txt"):
+        return
+    manage_light_mode(context, False)
+
+
+def activate_light_mode(context):
+    if not context.readDataFile("imiodmsmail_singles_marker.txt"):
+        return
+    manage_light_mode(context, True)
 
 
 def reset_workflows_bad(context):

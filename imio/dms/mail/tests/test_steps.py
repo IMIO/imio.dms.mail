@@ -1,4 +1,6 @@
 from collective.contact.plonegroup.config import get_registry_organizations
+from imio.dms.mail import DEFAULT_DISPLAYED_TABS
+from imio.dms.mail import FIRST_LEVEL_TABS
 from imio.dms.mail.testing import change_user
 from imio.dms.mail.testing import DMSMAIL_INTEGRATION_TESTING
 from imio.esign.config import get_esign_registry_enforce_signers_order
@@ -89,3 +91,21 @@ class TestSteps(unittest.TestCase):
             [pf["bourgmestre"]["bourgmestre"].UID(), pf["dirg"]["directeur-general"].UID(),
              pf["agent"]["college"].UID()],
         )
+
+    def test_light_mode(self):
+        def run(step):
+            self.portal.portal_setup.runImportStepFromProfile("imio.dms.mail:singles", step, run_dependencies=False)
+
+        run("imiodmsmail-activate-light-mode")
+        self.assertListEqual(api.portal.get_registry_record("imio.dms.mail.displayed_tabs"), ["requests"])
+        self.assertFalse(self.portal["requests"].exclude_from_nav())
+        self.assertTrue(self.portal["incoming-mail"].exclude_from_nav())
+        self.assertTrue(self.portal["plus"].exclude_from_nav())
+        run("imiodmsmail-deactivate-light-mode")
+        self.assertListEqual(
+            api.portal.get_registry_record("imio.dms.mail.displayed_tabs"),
+            [tab for tab in FIRST_LEVEL_TABS if tab in DEFAULT_DISPLAYED_TABS + ["requests"]],
+        )
+        self.assertFalse(self.portal["requests"].exclude_from_nav())
+        self.assertFalse(self.portal["incoming-mail"].exclude_from_nav())
+        self.assertFalse(self.portal["plus"].exclude_from_nav())

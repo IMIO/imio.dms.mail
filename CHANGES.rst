@@ -4,6 +4,8 @@ Changelog
 3.1.8 (unreleased)
 ------------------
 
+- Added `activate-light-mode` and `deactivate-light-mode` singles steps: light mode displays only the requests tab.
+  [sgeulette]
 - Demo site: `org_templates_encoder_can_edit` set to False by migrations (as in `configure_demo_site` step).
   [sgeulette]
 - Added outgoing mail `print_status` field, filled with the date by the PDF exports (element and batch action).
