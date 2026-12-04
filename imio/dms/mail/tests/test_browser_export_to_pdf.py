@@ -254,22 +254,26 @@ class TestExportToPDFForm(ExportToPdfTestCase):
     def test_actions_panel(self):
         """The object action is shown on the mail view only, not in dashboards."""
         self.assertIn("export-to-pdf-before-signature",
-                      [act["id"] for act in self.omail.restrictedTraverse("@@actions_panel").listObjectButtonsActions()])
+                      [act["id"] for act in
+                       self.omail.restrictedTraverse("@@actions_panel").listObjectButtonsActions()])
         self.request["URL"] = "http://nohost/plone/@@faceted_query"
         self.assertNotIn("export-to-pdf-before-signature",
-                         [act["id"] for act in self.omail.restrictedTraverse("@@actions_panel").listObjectButtonsActions()])
+                         [act["id"] for act in
+                          self.omail.restrictedTraverse("@@actions_panel").listObjectButtonsActions()])
         # only one exportable file
         self.request["URL"] = "http://nohost/plone/outgoing-mail/om-export"
         self._set_infos(self.appendix, to_print=False)
         self._set_infos(self.b_pdf, to_print=False)
         self._clean_cache()
         self.assertIn("export-to-pdf-before-signature",
-                      [act["id"] for act in self.omail.restrictedTraverse("@@actions_panel").listObjectButtonsActions()])
+                      [act["id"] for act in
+                       self.omail.restrictedTraverse("@@actions_panel").listObjectButtonsActions()])
         # no exportable file
         self._set_infos(self.a_odt, to_print=False)
         self._clean_cache()
         self.assertNotIn("export-to-pdf-before-signature",
-                         [act["id"] for act in self.omail.restrictedTraverse("@@actions_panel").listObjectButtonsActions()])
+                         [act["id"] for act in
+                          self.omail.restrictedTraverse("@@actions_panel").listObjectButtonsActions()])
 
     def test_actions_panel_cache(self):
         """The cached panel follows the files changes, that don't modify the mail."""
@@ -312,7 +316,6 @@ class TestExportToPDFForm(ExportToPdfTestCase):
         self.assertEqual(content[self.a_odt.getId()], "%PDF-converted")
         self.assertEqual(content[docx.getId()], "%PDF-converted")
         self.assertEqual(content[self.b_pdf.getId()], self.b_pdf.file.data)
-
 
     def test__do_export(self):
         """The export of an outgoing mail appends the date to print_status."""
@@ -490,13 +493,15 @@ class TestExportToPDFBatchActionForm(ExportToPdfTestCase):
         form = self._form("export-to-pdf-after-signature-batch-action")
         form.update()
         # announced in the form: the pdf is downloaded in a new tab, without portal message
-        self.assertIn(u"email is still to be sent", form.description)
+        self.assertIn(u"Ces éléments ne seront pas indiqués comme envoyé car l'envoi par email n'a pas encore été "
+                      u"effectué.", form.description)
         self.assertIn(self.omail.absolute_url(), form.description)
         self.assertTrue(form._apply(two_sided=False, mailing_appendices=False, do_transition=True))
         self.assertTrue(self.omail.print_status)
         self.assertEqual(self.portal.portal_workflow.getInfoFor(self.omail, "review_state"), "created")
         self.omail.email_status = u"sent"
-        self.assertNotIn(u"email is still to be sent", form.description)
+        self.assertNotIn(u"Ces éléments ne seront pas indiqués comme envoyé car l'envoi par email n'a pas encore été "
+                         u"effectué.", form.description)
         form._transition_elements({"do_transition": True})
         self.assertEqual(self.portal.portal_workflow.getInfoFor(self.omail, "review_state"), "sent")
 
