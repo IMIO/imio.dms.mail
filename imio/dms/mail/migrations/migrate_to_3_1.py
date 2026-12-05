@@ -116,6 +116,7 @@ class Migrate_To_3_1(Migrator):  # noqa
                 # Update d-print model
                 if "d-print" in self.portal["templates"]["om"]:
                     self.update_print_template()
+                self.update_audit_contacts_template()
                 # Correct external method names
                 self.rename_external_methods()
                 # Add new external method
@@ -817,6 +818,15 @@ class Migrate_To_3_1(Migrator):  # noqa
         cols = get_dashboard_collections(self.omf["mail-searches"])
         obj.dashboard_collections = [b.UID for b in cols if b.UID in obj.dashboard_collections
                                      and b.id in om_print_to_sign_cols]
+
+    def update_audit_contacts_template(self):
+        """Enable the contacts audit template only when the contacts audit is activated."""
+        template = self.portal["templates"].get("audit-contacts")
+        if template is None:
+            return
+        template.enabled = bool(api.portal.get_registry_record(
+            "collective.contact.core.interfaces.IContactCoreParameters.audit_contact_access", default=False))
+        template.reindexObject(idxs=["enabled"])
 
     def normalize_compound_criterion_values(self):
         """Store CompoundCriterion values as list, not as string."""

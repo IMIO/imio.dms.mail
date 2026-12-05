@@ -43,6 +43,8 @@ class Migrate_To_3_1_8(Migrate_To_3_1):  # noqa
             for type_name in ("dmsincomingmail", "dmsincoming_email", "dmsoutgoingmail", "sign_request",
                               "ClassificationFolder", "ClassificationSubfolder"):
                 load_type_from_package(type_name, "imio.dms.mail:default")
+            # contacts audit template only enabled with audit activation
+            self.update_audit_contacts_template()
             # Duplicates management group can merge (delete) contacts
             self.contacts.manage_addLocalRoles("gestion_contacts", ["Contributor", "Editor"])
             # demo sites: encoder cannot edit templates (local roles updated by subscriber)

@@ -49,6 +49,8 @@ Changelog
   [chris-adam,sgeulette]
 - Validated the acroform signature and seal tags of the files to sign against the signers and seal (PARAF-503).
   [chris-adam,sgeulette]
+- The "audit-contacts" template is disabled at install and enabled with the `audit_contact_access` setting.
+  [sgeulette]
 
 3.1.7 (2026-11-17)
 ------------------

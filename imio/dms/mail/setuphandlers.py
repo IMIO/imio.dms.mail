@@ -3012,6 +3012,7 @@ def add_templates(site):
             "type": "ConfigurablePODTemplate",
             # "trans": ["show_internally"],
             "attrs": {
+                "enabled": False,  # enabled with audit_contact_access setting (subscriber)
                 "pod_formats": ["ods"],
                 "rename_page_styles": False,
                 "tal_condition": "python: context.absolute_url() == context.portal_url() and "

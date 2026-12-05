@@ -2003,6 +2003,24 @@ class TestSubscribers(unittest.TestCase, ImioTestHelpers):
         modified(hp.get_person())
         self.assertIn(u"Renamed", get_vocab(self.portal, "imio.esign.signers").getTerm(hp.UID()).title)
 
+    def test_record_modified(self):
+        key = "collective.contact.core.interfaces.IContactCoreParameters.audit_contact_access"
+        action = self.portal.portal_actions.user["audit-contacts"]
+        template = self.portal.templates["audit-contacts"]
+        # audit off at install: the template is not proposed, even to an admin
+        self.assertFalse(api.portal.get_registry_record(key))
+        self.assertFalse(action.visible)
+        self.assertFalse(template.can_be_generated(self.portal))
+        # audit on: action shown and template generable
+        api.portal.set_registry_record(key, True)
+        self.assertTrue(action.visible)
+        self.assertTrue(template.enabled)
+        self.assertTrue(template.can_be_generated(self.portal))
+        # audit off again
+        api.portal.set_registry_record(key, False)
+        self.assertFalse(action.visible)
+        self.assertFalse(template.enabled)
+
     def test_imiodmsfile_modified(self):
         omail = get_object(oid="reponse1", ptype="dmsoutgoingmail")
         omf = omail["1"]
