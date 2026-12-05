@@ -1008,6 +1008,9 @@ les informations d'envoi d'un email et il est possible alors de l'envoyer dans u
             "profile-imio.dms.mail:singles", "imiodmsmail-task_n_plus_1_wfadaptation", run_dependencies=False
         )
 
+    # activate collabora edition
+    api.portal.set_registry_record("imio.dms.mail.browser.settings.IImioDmsMailConfig.collabora_edit", True)
+
     # activate om signing
     osr_rk = "imio.dms.mail.browser.settings.IImioDmsMailConfig.omail_signer_rules"
     om_signer_rules = deepcopy(api.portal.get_registry_record(osr_rk, default=[]))
