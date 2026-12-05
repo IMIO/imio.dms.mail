@@ -655,7 +655,6 @@ def remove_om_nplus1_wfadaptation(context):
     update_transitions_levels_config(["dmsoutgoingmail"])
     # remove collections, update some
     folder = site["outgoing-mail"]["mail-searches"]
-    val_col_uid = folder["searchfor_{}".format(val_states[0])].UID()
     for state_id in val_states:
         col_id = "searchfor_{}".format(state_id)
         if col_id in folder:
@@ -674,15 +673,6 @@ def remove_om_nplus1_wfadaptation(context):
                     dic["v"] = [st for st in dic["v"] if st != st_id]
     if modif:
         col.query = query
-    # Remove collection from template
-    for name in ("d-print-to-sign", "d-print-signed"):
-        tmpl = site["templates"]["om"].get(name)
-        if tmpl is None:  # no more created, replaced by the "export to pdf" forms
-            continue
-        cols = tmpl.dashboard_collections
-        if val_col_uid in cols:
-            cols.remove(val_col_uid)
-            tmpl.dashboard_collections = cols
     # update cache
     invalidate_cachekey_volatile_for("collective.eeafaceted.collectionwidget.cachedcollectionvocabulary")
     invalidate_cachekey_volatile_for("imio.dms.mail.utils.list_wf_states.dmsoutgoingmail")

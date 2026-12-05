@@ -31,7 +31,6 @@ from imio.dms.mail.setuphandlers import configure_signrequest_rolefields
 from imio.dms.mail.setuphandlers import create_personnel_dashboard
 from imio.dms.mail.setuphandlers import createReqCollections
 from imio.dms.mail.setuphandlers import createStateCollections
-from imio.dms.mail.setuphandlers import get_dashboard_collections
 from imio.dms.mail.setuphandlers import order_1st_level
 from imio.dms.mail.setuphandlers import setup_iconified_categories
 from imio.dms.mail.utils import is_esign
@@ -113,9 +112,8 @@ class Migrate_To_3_1(Migrator):  # noqa
                 self.add_collabora()
                 # Correct compound criterin values in collections
                 self.normalize_compound_criterion_values()
-                # Update d-print model
-                if "d-print" in self.portal["templates"]["om"]:
-                    self.update_print_template()
+                # Delete d-print models
+                self.remove_print_templates()
                 self.update_audit_contacts_template()
                 # Correct external method names
                 self.rename_external_methods()
@@ -804,20 +802,13 @@ class Migrate_To_3_1(Migrator):  # noqa
                 emptied.append(brain.getPath())
         logger.info("Emptied predefined_title on categories: %s", emptied)
 
-    def update_print_template(self):
-        """Rename d-print template and display the print template only on the concerned collections."""
-        om_print_to_sign_cols = ("to_treat", "searchfor_created", "searchfor_validated", "searchfor_to_print")
+    def remove_print_templates(self):
+        """Delete the d-print templates, replaced by the "export to pdf" forms."""
         om_tmplts = self.portal["templates"]["om"]
-        if "d-print" in om_tmplts:
-            api.content.rename(obj=om_tmplts["d-print"], new_id="d-print-to-sign", safe_id=False)
-        obj = om_tmplts["d-print-to-sign"]
-        obj.title = _(u"To sign files print template")
-        obj.enabled = False
-        obj.reindexObject(idxs=["enabled", "Title", "sortable_title", "SearchableText"])
-        obj.tal_condition = ""
-        cols = get_dashboard_collections(self.omf["mail-searches"])
-        obj.dashboard_collections = [b.UID for b in cols if b.UID in obj.dashboard_collections
-                                     and b.id in om_print_to_sign_cols]
+        for tid in ("d-print", "d-print-to-sign", "d-print-signed"):
+            if tid in om_tmplts:
+                api.content.delete(obj=om_tmplts[tid])
+                logger.info("Deleted template %s", tid)
 
     def update_audit_contacts_template(self):
         """Enable the contacts audit template only when the contacts audit is activated."""

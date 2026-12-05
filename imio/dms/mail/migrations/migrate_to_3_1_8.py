@@ -43,6 +43,8 @@ class Migrate_To_3_1_8(Migrate_To_3_1):  # noqa
             for type_name in ("dmsincomingmail", "dmsincoming_email", "dmsoutgoingmail", "sign_request",
                               "ClassificationFolder", "ClassificationSubfolder"):
                 load_type_from_package(type_name, "imio.dms.mail:default")
+            # d-print templates replaced by the "export to pdf" forms
+            self.remove_print_templates()
             # contacts audit template only enabled with audit activation
             self.update_audit_contacts_template()
             # Duplicates management group can merge (delete) contacts

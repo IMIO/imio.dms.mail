@@ -51,6 +51,9 @@ Changelog
   [chris-adam,sgeulette]
 - The "audit-contacts" template is disabled at install and enabled with the `audit_contact_access` setting.
   [sgeulette]
+- Removed the "d-print" templates, replaced by the "Export to PDF" forms: migration deletes them.
+  Removed `DocumentGenerationOMDashboardHelper` print helpers, the parent dashboard helper is used.
+  [sgeulette]
 
 3.1.7 (2026-11-17)
 ------------------
