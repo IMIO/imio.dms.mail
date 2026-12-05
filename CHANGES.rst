@@ -1,7 +1,7 @@
 Changelog
 =========
 
-3.1.8 (unreleased)
+3.1.8 (2026-12-05)
 ------------------
 
 - Added `activate-light-mode` and `deactivate-light-mode` singles steps: light mode displays only the requests tab.
