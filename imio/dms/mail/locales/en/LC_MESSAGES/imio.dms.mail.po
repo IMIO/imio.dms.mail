@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-04 19:17+0000\n"
+"POT-Creation-Date: 2026-12-05 10:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -184,39 +184,39 @@ msgstr "This item has the same state again."
 msgid "++resource++imio.dms.mail/wf_back.png"
 msgstr "This item has a transition back."
 
-#: ./setuphandlers.py:3316
+#: ./setuphandlers.py:3281
 msgid "1 Contacts audit"
 msgstr ""
 
-#: ./setuphandlers.py:3311
+#: ./setuphandlers.py:3276
 msgid "1 Duplicate contacts management"
 msgstr ""
 
-#: ./setuphandlers.py:3314
+#: ./setuphandlers.py:3279
 msgid "1 Folders creators"
 msgstr ""
 
-#: ./setuphandlers.py:3298
+#: ./setuphandlers.py:3263
 msgid "1 General manager"
 msgstr ""
 
-#: ./setuphandlers.py:3291
+#: ./setuphandlers.py:3256
 msgid "1 IM encoders"
 msgstr ""
 
-#: ./setuphandlers.py:3305
+#: ./setuphandlers.py:3270
 msgid "1 OM dispatch"
 msgstr ""
 
-#: ./setuphandlers.py:3322
+#: ./setuphandlers.py:3287
 msgid "2 External signing watchers"
 msgstr ""
 
-#: ./setuphandlers.py:3318
+#: ./setuphandlers.py:3283
 msgid "2 IM global readers"
 msgstr ""
 
-#: ./setuphandlers.py:3320
+#: ./setuphandlers.py:3285
 msgid "2 OM global readers"
 msgstr ""
 
@@ -312,7 +312,7 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: ./setuphandlers.py:2981
+#: ./setuphandlers.py:2978
 msgid "All contacts export"
 msgstr ""
 
@@ -394,7 +394,7 @@ msgstr ""
 msgid "Bad scan_id for file uid ${uid}"
 msgstr ""
 
-#: ./setuphandlers.py:3111
+#: ./setuphandlers.py:3076
 msgid "Base template"
 msgstr ""
 
@@ -528,7 +528,7 @@ msgstr ""
 msgid "Comment"
 msgstr ""
 
-#: ./setuphandlers.py:2885
+#: ./setuphandlers.py:2882
 msgid "Common templates"
 msgstr ""
 
@@ -544,7 +544,7 @@ msgstr ""
 msgid "Configure this carefully. You can order with arrows."
 msgstr ""
 
-#: ./browser/documentgenerator.py:109
+#: ./browser/documentgenerator.py:107
 msgid "Conflicting signer rules: ${template} is being used out of ${templates}"
 msgstr ""
 
@@ -562,7 +562,7 @@ msgstr ""
 msgid "Contacts"
 msgstr ""
 
-#: ./setuphandlers.py:3011
+#: ./setuphandlers.py:3008
 msgid "Contacts audit"
 msgstr ""
 
@@ -675,7 +675,7 @@ msgstr ""
 msgid "Document viewer preservation days number"
 msgstr ""
 
-#: ./setuphandlers.py:3060
+#: ./setuphandlers.py:3058
 msgid "Download barcode subtemplate"
 msgstr ""
 
@@ -685,10 +685,6 @@ msgstr ""
 
 #: ./browser/export_to_pdf.py:381
 msgid "E-signature or seal set, or already signed"
-msgstr ""
-
-#: ./setuphandlers.py:3071
-msgid "E-signed files print template"
 msgstr ""
 
 #: ./browser/settings.py:1062
@@ -709,7 +705,7 @@ msgstr ""
 msgid "Element is electronically signed"
 msgstr ""
 
-#: ./setuphandlers.py:3213
+#: ./setuphandlers.py:3178
 msgid "Email general template"
 msgstr ""
 
@@ -754,7 +750,7 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: ./setuphandlers.py:3054
+#: ./setuphandlers.py:3052
 msgid "Ending template"
 msgstr ""
 
@@ -778,7 +774,7 @@ msgstr ""
 msgid "Export to zip"
 msgstr ""
 
-#: ./setuphandlers.py:2996
+#: ./setuphandlers.py:2993
 msgid "Export users and groups"
 msgstr ""
 
@@ -819,7 +815,7 @@ msgstr ""
 msgid "Folders"
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:303
+#: ./migrations/migrate_to_3_1.py:302
 #: ./setuphandlers.py:659
 msgid "Folders Appendix Files"
 msgstr ""
@@ -836,7 +832,7 @@ msgstr ""
 msgid "Following treating group"
 msgstr ""
 
-#: ./setuphandlers.py:3042
+#: ./setuphandlers.py:3040
 msgid "Footer template"
 msgstr ""
 
@@ -868,7 +864,7 @@ msgstr ""
 msgid "Has response icon"
 msgstr ""
 
-#: ./setuphandlers.py:3036
+#: ./setuphandlers.py:3034
 msgid "Header template"
 msgstr ""
 
@@ -944,7 +940,7 @@ msgstr ""
 msgid "Internal Reference Number"
 msgstr ""
 
-#: ./setuphandlers.py:3048
+#: ./setuphandlers.py:3046
 msgid "Intro template"
 msgstr ""
 
@@ -988,15 +984,15 @@ msgstr ""
 msgid "Lowest N+ level, or agent"
 msgstr ""
 
-#: ./setuphandlers.py:2933
+#: ./setuphandlers.py:2930
 msgid "Mail listing template"
 msgstr ""
 
-#: ./setuphandlers.py:2949
+#: ./setuphandlers.py:2946
 msgid "Mail listing template sheet"
 msgstr ""
 
-#: ./setuphandlers.py:2965
+#: ./setuphandlers.py:2962
 msgid "Mail listing template sheet with details"
 msgstr ""
 
@@ -1009,7 +1005,7 @@ msgstr ""
 msgid "Mailing"
 msgstr ""
 
-#: ./setuphandlers.py:3066
+#: ./setuphandlers.py:3064
 msgid "Mailing template"
 msgstr ""
 
@@ -1171,13 +1167,13 @@ msgid "Outgoing Signable Appendix File"
 msgstr ""
 
 #: ./browser/settings.py:908
-#: ./setuphandlers.py:3193
+#: ./setuphandlers.py:3158
 msgid "Outgoing email"
 msgstr ""
 
 #: ./browser/settings.py:756
 #: ./migrations/migrate_to_0_2.py:126
-#: ./setuphandlers.py:2884
+#: ./setuphandlers.py:2881
 msgid "Outgoing mail"
 msgstr ""
 
@@ -1257,7 +1253,7 @@ msgstr ""
 msgid "Read TAL condition"
 msgstr ""
 
-#: ./setuphandlers.py:3132
+#: ./setuphandlers.py:3097
 msgid "Receipt template"
 msgstr ""
 
@@ -1295,12 +1291,12 @@ msgstr ""
 msgid "Reply to ${ref}"
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:655
+#: ./migrations/migrate_to_3_1.py:654
 #: ./setuphandlers.py:328
 msgid "Requests"
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:655
+#: ./migrations/migrate_to_3_1.py:654
 #: ./setuphandlers.py:328
 msgid "Requests searches"
 msgstr ""
@@ -1325,7 +1321,7 @@ msgstr ""
 msgid "Saving..."
 msgstr ""
 
-#: ./setuphandlers.py:3285
+#: ./setuphandlers.py:3250
 msgid "Scanner"
 msgstr ""
 
@@ -1422,7 +1418,7 @@ msgstr ""
 msgid "Signer substitutes"
 msgstr ""
 
-#: ./browser/documentgenerator.py:865
+#: ./browser/documentgenerator.py:699
 #: ./content/behaviors.py:199
 msgid "Signers"
 msgstr ""
@@ -1439,7 +1435,7 @@ msgstr ""
 msgid "Signers are only defined from signer rules"
 msgstr ""
 
-#: ./browser/documentgenerator.py:112
+#: ./browser/documentgenerator.py:110
 msgid "Signers defined"
 msgstr ""
 
@@ -1447,7 +1443,7 @@ msgstr ""
 msgid "Signers defined via sub template"
 msgstr ""
 
-#: ./browser/documentgenerator.py:115
+#: ./browser/documentgenerator.py:113
 msgid "Signers defined via sub template: ${template}"
 msgstr ""
 
@@ -1488,7 +1484,7 @@ msgstr ""
 msgid "Stored value/id"
 msgstr ""
 
-#: ./setuphandlers.py:3028
+#: ./setuphandlers.py:3026
 msgid "Style template"
 msgstr ""
 
@@ -1665,10 +1661,6 @@ msgstr ""
 msgid "Title changed."
 msgstr ""
 
-#: ./migrations/migrate_to_3_1.py:813
-msgid "To sign files print template"
-msgstr ""
-
 #: ./browser/templates/sections.pt:30
 msgid "Toggle preview read mode"
 msgstr ""
@@ -1748,15 +1740,7 @@ msgstr ""
 msgid "Video guides"
 msgstr ""
 
-#: ./browser/documentgenerator.py:443
-msgid "Warning: cannot determine the page count of document '${doc}' of mail '${mail}'. This document will not be included in the printing."
-msgstr ""
-
-#: ./browser/documentgenerator.py:534
-msgid "Warning: no preview image found for document '${doc}' of mail '${mail}'. This document will not be included in the printing."
-msgstr ""
-
-#: ./browser/documentgenerator.py:767
+#: ./browser/documentgenerator.py:601
 msgid "Warning: the mail already has signers configured that differ from the template. The template signers were not applied."
 msgstr ""
 
@@ -2214,11 +2198,11 @@ msgstr "In copy"
 msgid "om_in_my_group"
 msgstr "In my group"
 
-#: ./wfadaptations.py:1270
+#: ./wfadaptations.py:1264
 msgid "om_in_sessions"
 msgstr "In sign sessions"
 
-#: ./wfadaptations.py:1243
+#: ./wfadaptations.py:1237
 msgid "om_to_approve"
 msgstr "To approve"
 
@@ -2271,7 +2255,7 @@ msgstr "To approve"
 msgid "req_to_treat"
 msgstr "Assigned to me"
 
-#: ./migrations/migrate_to_3_1.py:647
+#: ./migrations/migrate_to_3_1.py:646
 #: ./setuphandlers.py:320
 msgid "requests_tab"
 msgstr "Requests"
@@ -2395,7 +2379,7 @@ msgstr "To assign"
 msgid "tasks_to_close"
 msgstr "To close"
 
-#: ./setuphandlers.py:2883
+#: ./setuphandlers.py:2880
 msgid "templates_tab"
 msgstr "Templates"
 
