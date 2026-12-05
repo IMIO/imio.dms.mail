@@ -75,24 +75,32 @@ class ImioDmsFileSchemaPolicy(DexteritySchemaPolicy):
         return (IImioDmsFile,)
 
 
-class AppendixFileAddForm(DefaultAddForm):
-    portal_type = "dmsappendixfile"
+class ContainerRedirectAddForm(DefaultAddForm):
+    """Add form going back to the container after add."""
 
     def nextURL(self):
-        # after adding an annex via the UI, go back to the container, not the annex view
+        # after adding a file via the UI, go back to the container, not the file view
         return self.context.absolute_url()
+
+
+class MainFileAddForm(ContainerRedirectAddForm):
+    """Add form of dmsmainfile and dmsommainfile: portal_type is set by the add view."""
+
+
+class AddMainFile(DefaultAddView):
+    form = MainFileAddForm
+
+
+class AppendixFileAddForm(ContainerRedirectAddForm):
+    portal_type = "dmsappendixfile"
 
 
 class AddAppendixFile(DefaultAddView):
     form = AppendixFileAddForm
 
 
-class AnnexAddForm(DefaultAddForm):
+class AnnexAddForm(ContainerRedirectAddForm):
     portal_type = "annex"
-
-    def nextURL(self):
-        # after adding an annex via the UI, go back to the container, not the annex view
-        return self.context.absolute_url()
 
 
 class AddAnnex(DefaultAddView):

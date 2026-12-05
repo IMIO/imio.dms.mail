@@ -54,6 +54,8 @@ Changelog
 - Removed the "d-print" templates, replaced by the "Export to PDF" forms: migration deletes them.
   Removed `DocumentGenerationOMDashboardHelper` print helpers, the parent dashboard helper is used.
   [sgeulette]
+- Redirected to container after a dmsmainfile or dmsommainfile is added, as for annexes.
+  [sgeulette]
 
 3.1.7 (2026-11-17)
 ------------------

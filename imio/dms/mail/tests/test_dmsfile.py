@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """ dmsfile.py tests for this package."""
 from datetime import datetime
+from imio.dms.mail.dmsfile import AddAppendixFile
+from imio.dms.mail.dmsfile import AddMainFile
 from imio.dms.mail.dmsfile import AppendixFileAddForm
 from imio.dms.mail.dmsfile import RestrictedNamedBlobFile
 from imio.dms.mail.testing import change_user
@@ -52,6 +54,17 @@ class TestDmsfile(unittest.TestCase):
         # bad file, validation adapted
         registry["imio.dms.mail.browser.settings.IImioDmsMailConfig.omail_formats_mainfile"] = ["odt", "pdf"]
         field._validate(otherblob)
+
+    def test_ContainerRedirectAddForm(self):
+        # after adding a file via the UI, the user goes back to the mail
+        omail = get_object(oid="reponse1", ptype="dmsoutgoingmail")
+        for container, ptype, view_class in ((self.imail, "dmsmainfile", AddMainFile),
+                                             (omail, "dmsommainfile", AddMainFile),
+                                             (omail, "dmsappendixfile", AddAppendixFile)):
+            view = container.restrictedTraverse("++add++{}".format(ptype))
+            self.assertIsInstance(view, view_class)
+            self.assertEqual(view.form_instance.portal_type, ptype)
+            self.assertEqual(view.form_instance.nextURL(), container.absolute_url())
 
     def test_AppendixFileAddForm(self):
         # the annex form shows one title field and does not require it (DMS-1217, DMS-605)

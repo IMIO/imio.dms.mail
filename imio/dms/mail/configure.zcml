@@ -217,7 +217,29 @@
             />
     </class>
 
-    <!-- Custom add form for annexes: redirect back to the container after add -->
+    <!-- Custom add forms for files: redirect back to the container after add -->
+    <adapter
+        for="Products.CMFCore.interfaces.IFolderish
+             zope.publisher.interfaces.browser.IDefaultBrowserLayer
+             plone.dexterity.interfaces.IDexterityFTI"
+        provides="zope.publisher.interfaces.browser.IBrowserPage"
+        factory=".dmsfile.AddMainFile"
+        name="dmsmainfile"
+        />
+    <adapter
+        for="Products.CMFCore.interfaces.IFolderish
+             zope.publisher.interfaces.browser.IDefaultBrowserLayer
+             plone.dexterity.interfaces.IDexterityFTI"
+        provides="zope.publisher.interfaces.browser.IBrowserPage"
+        factory=".dmsfile.AddMainFile"
+        name="dmsommainfile"
+        />
+    <class class=".dmsfile.AddMainFile">
+        <require
+            permission="cmf.AddPortalContent"
+            interface="zope.publisher.interfaces.browser.IBrowserPage"
+            />
+    </class>
     <adapter
         for="Products.CMFCore.interfaces.IFolderish
              zope.publisher.interfaces.browser.IDefaultBrowserLayer
