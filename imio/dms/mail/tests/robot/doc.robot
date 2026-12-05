@@ -500,13 +500,16 @@ CS nouveau
     Go to  ${PLONE_URL}/${om_path}
     Sleep  2
     Wait until element is visible  css=.DV-pageImage  10
+    Set Window Size  1475  1920
+    Sleep  0.5
     Capture and crop page screenshot  doc/utilisation/2-3-2-cs-2-visualisation.png  css=table.actionspanel-no-style-table  id=fieldset-versions
 
     ## Chande send_modes to email
     Set field value  ${UID}  send_modes  ['post', 'email']  list
     Go to  ${PLONE_URL}/${om_path}
     Wait until element is visible  css=#viewlet-below-content-body table.actionspanel-no-style-table  10
-    Capture and crop page screenshot  doc/utilisation/2-3-4-cs-mode-email.png  css=table.actionspanel-no-style-table  id=formfield-form-widgets-send_modes
+    Capture and crop page screenshot  doc/utilisation/2-3-4-cs-mode-email.png  css=table.actionspanel-no-style-table  css=div.viewlet_workflowstate  id=formfield-form-widgets-send_modes
+    Set Window Size  1200  2800
     Go to  ${PLONE_URL}/${om_path}/edit?edit-email=1#fieldsetlegend-email
     Sleep  0.5
     Wait until element is visible  css=.DV-pageImage  10
@@ -515,11 +518,10 @@ CS nouveau
     Click button  id=form-buttons-save
     # Set field value  ${UID}  email_body  <meta charset="UTF-8"><p>Bonjour Monsieur,</p><p>Vous trouverez en pièce jointe un document concernant la réfection des trottoirs dans votre rue.</p><p>Cordialement</p><p>&nbsp;</p><p><span style="font-size:large;font-family:Quicksand,Arial">Fred Agent</span></p><p>&nbsp;</p><div style="float:left;"><div style="font-size:small; float:left;clear:both;width:350px"><span>Agent Voiries</span><br /><span>Direction technique</span><br /><span>Voiries</span><br /><a href="mailto:fred.agent@macommune.be" style="display: inline-block; padding-top: 1em;" target="_blank">fred.agent@macommune.be</a><br /><span>012/34.56.70</span><br /><span style="display: inline-block; padding-top: 0.5em;">Rue de la commune, 1</span><br /><span>0010 Ma ville</span><br /></div><div style="float:left;display: inline-grid;"><a href="" target="_blank"><img alt="" src="/++resource++imio.dms.mail/belleville.png" /></a><br /><span style="font-size:small;text-align: center;">Administration communale de Belleville</span></div><p>&nbsp;</p><div style="font-size: x-small;color:#424242;clear:both"><br />Limite de responsabilité: les informations contenues dans ce courrier électronique (annexes incluses) sont confidentielles et réservées à l'usage exclusif des destinataires repris ci-dessus. Si vous n'êtes pas le destinataire, soyez informé par la présente que vous ne pouvez ni divulguer, ni reproduire, ni faire usage de ces informations pour vous-même ou toute tierce personne. Si vous avez reçu ce courrier électronique par erreur, vous êtes prié d'en avertir immédiatement l'expéditeur et d'effacer le message e-mail de votre ordinateur.</div>  text/html
     # Go to  ${PLONE_URL}/${om_path}
-    Set Window Size  1300  2200
+    Set Window Size  1580  2200
     Wait until element is visible  css=#viewlet-below-content-body table.actionspanel-no-style-table  10
     Capture and crop page screenshot  doc/utilisation/2-3-4-cs-email-visualisation.png  css=table.actionspanel-no-style-table  id=fieldset-versions  id=form-groups-email
-    # Restore window size
-    Set Window Size  1200  1920
+    Set Window Size  1200  2800
     # Click element  css=input.apButtonAction_sendemail # not working on test env
 
 CS depuis le scanner
@@ -881,12 +883,14 @@ Workflow ce
     Select from list by value  id=form-widgets-ITask-due_date-year  2015
     Click button  id=form-buttons-save
     Set field value  ${UID}  assigned_user  agent  field_type normal
+    Set Window Size  1250  1920
     Go to  ${PLONE_URL}/${im_path}
     Sleep  0.5
     Wait until element is visible  css=.DV-pageImage  10
     Capture and crop page screenshot  doc/utilisation/2-8-2-etat-chef-assigne.png  css=table.actionspanel-no-style-table  css=div.viewlet_workflowstate  id=formfield-form-widgets-recipient_groups
     Fire transition  ${UID}  propose_to_agent
     Enable autologin as  agent
+    Set Window Size  1200  2800
     Go to  ${PLONE_URL}/${im_path}
     Sleep  0.5
     Wait until element is visible  css=.DV-pageImage  10
@@ -945,7 +949,10 @@ Workflow cs
     Go to  ${PLONE_URL}/${om_path}
     Sleep  2
     Wait until element is visible  css=.DV-pageImage  10
+    Set Window Size  1475  1920
+    Sleep  0.5
     Capture and crop page screenshot  doc/utilisation/2-8-3-etat-en-creation.png  css=div.viewlet_workflowstate  id=content-history  css=table.actionspanel-no-style-table
+    Set Window Size  1200  2800
     # transitions
     Fire transition  ${UID}  propose_to_n_plus_1
     Go to  ${PLONE_URL}/${om_path}
@@ -953,6 +960,7 @@ Workflow cs
     Wait until element is visible  css=.DV-pageImage  10
     Capture and crop page screenshot  doc/utilisation/2-8-3-transition-vers-chef.png  id=viewlet-above-content  id=formfield-form-widgets-recipients
     Enable autologin as  chef
+    Set Window Size  1400  1920
     Go to  ${PLONE_URL}/${om_path}
     Sleep  0.5
     Wait until element is visible  css=.DV-pageImage  10
@@ -963,11 +971,13 @@ Workflow cs
     Wait until element is visible  css=.DV-pageImage  10
     Capture and crop page screenshot  doc/utilisation/2-8-3-transition-vers-signature.png  css=div.viewlet_workflowstate  id=content-history  id=portal-breadcrumbs
     Enable autologin as  encodeur
+    Set Window Size  1250  1920
     Go to  ${PLONE_URL}/${om_path}
     Sleep  0.5
     Wait until element is visible  css=.DV-pageImage  10
     Capture and crop page screenshot  doc/utilisation/2-8-3-etat-a-la-signature.png  css=div.viewlet_workflowstate  id=content-history  id=portal-breadcrumbs
     Fire transition  ${UID}  mark_as_sent
+    Set Window Size  1200  2800
     Go to  ${PLONE_URL}/${om_path}
     Sleep  0.5
     Wait until element is visible  css=.DV-pageImage  10
@@ -1402,6 +1412,7 @@ Annexes dossiers
     Click button  id=uploadify-upload
     # Link a CE in the new subfolder
     Go to  ${PLONE_URL}/incoming-mail
+    Wait until element is not visible  css=.faceted-lock-overlay  10
     Click Element  id=newIMCreation
     Input Text  id=form-widgets-IDublinCore-title  Création d'une fiche courrier entrant
     # Sender Field
@@ -1450,10 +1461,11 @@ Signature manuscrite
     Capture and crop page screenshot  doc/utilisation/2-13-1-signature-electronique-off.png  id=form-groups-signing  ${note2}
     Remove element  id=${note2}
     # Génération d'un fichier ged depuis un modèle
-    Capture and crop page screenshot  doc/utilisation/2-13-1-generation-modele.png  css=#parent-fieldname-title span.pretty_link_content
+#    Capture and crop page screenshot  doc/utilisation/2-13-1-generation-modele.png  css=#parent-fieldname-title span.pretty_link_content
     ${TPL} =  Path to uid  /${PLONE_SITE_ID}/templates/om/main
     Go to  ${PLONE_URL}/${om_path}/persistent-document-generation?template_uid=${TPL}&output_format=odt
     Sleep  2
+    Set Window Size  1400  1920
     Go to  ${PLONE_URL}/${om_path}
     Sleep  1
     Wait until element is visible  css=.DV-pageImage  10
@@ -1462,6 +1474,12 @@ Signature manuscrite
     # created -> to_be_validated (encodeur) -> to_be_signed (chef)
     Fire transition  ${UID}  propose_to_n_plus_1
     Enable autologin as  chef
+    Fire transition  ${UID}  set_validated
+    Sleep  1
+    Wait until element is visible  css=.DV-pageImage  10
+    Capture and crop page screenshot  doc/utilisation/2-13-1-courrier-valide.png  id=content
+    # TODO must add pdf export screenshots
+    Set Window Size  1200  2800
     Fire transition  ${UID}  propose_to_be_signed
     Go to  ${PLONE_URL}/${om_path}
     Sleep  0.5
@@ -1469,9 +1487,9 @@ Signature manuscrite
     Show connected user  Michel Chef (responsable de service, n+1)  2-13-1-user-chef.png
     Capture and crop page screenshot  doc/utilisation/2-13-1-a-la-signature.png  css=div.viewlet_workflowstate  css=table.actionspanel-no-style-table
     # Scan step not automatable in RF: auto-transition to sent requires physical scan.
-    ${note4}  Add pointy note  css=div.viewlet_workflowstate  Numérisation du document signé (scan papier) puis envoi  position=bottom  color=blue
-    Capture and crop page screenshot  doc/utilisation/2-13-1-etape-numerisation.png  css=div.viewlet_workflowstate  ${note4}
-    Remove element  id=${note4}
+    #${note4}  Add pointy note  css=div.viewlet_workflowstate  Numérisation du document signé (scan papier) puis envoi  position=bottom  color=blue
+    #Capture and crop page screenshot  doc/utilisation/2-13-1-etape-numerisation.png  css=div.viewlet_workflowstate  ${note4}
+    #Remove element  id=${note4}
 
 Signature électronique
 # partie 2.13.2 Mise à l'approbation et signature électronique
@@ -1566,7 +1584,7 @@ Signature électronique
     Sleep  0.5
     Wait until element is visible  css=span.state-title-draft  10
     Show connected user  Gestionnaire de signatures  2-13-2-user-gestionnaire.png
-    ${note4}  Add pointy note  css=span.state-title-draft  Session eSign en cours de création  position=bottom  color=blue
+    ${note4}  Add pointy note  css=span.state-title-draft  Session en cours de création  position=bottom  color=blue
     Capture and crop page screenshot  doc/utilisation/2-13-2-session-en-creation.png  id=session-info  ${note4}
     Remove element  id=${note4}
     Wait until page contains element  css=#fieldset-versions a.version-link[title*=".pdf"]  10
@@ -1580,16 +1598,14 @@ Signature électronique
     Remove element  id=${note5}
     Click element  id=portaltab-parapheo
     Wait until element is visible  css=img[onclick*="external-esign-session-create"]  10
-    # Resize the window to show the actions column
-    Set Window Size  2200  1920
+    # The files column has a 700px width (imio.esign td, imioapps th): let it shrink so the actions column fits
+    Execute Javascript  document.querySelectorAll('.sessions-table .documents-column, .sessions-table .th_header_sessions_documents').forEach(function(c){c.style.setProperty('width', 'auto', 'important'); c.style.setProperty('min-width', '0', 'important');});
     Sleep  0.5
     Wait until element is visible  css=img[onclick*="external-esign-session-create"]  10
-    ${note6}  Add pointy note  css=img[onclick*="external-esign-session-create"]  Bouton de création de session externe  position=left  color=blue
+    ${note6}  Add pointy note  css=img[onclick*="external-esign-session-create"]  Bouton de création de session externe  position=top  color=blue
     Capture and crop page screenshot  doc/utilisation/2-13-2-creation-session-externe.png  id=content  ${note6}
     Sleep  0.5
     Remove element  id=${note6}
-    # Restore window size
-    Set Window Size  1200  1920
 
 Debug
     [TAGS]  DBG
