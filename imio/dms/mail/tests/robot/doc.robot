@@ -24,7 +24,6 @@ après finalisation/restructuration de la doc, tout renuméroter ?
 signataires sur les modèles
 créer screenshots pour "Gérer vos groupes" (@@manage-own-groups-users)
 créer screenshots pour lien délib avec du mock pour simulation
-créer demande sign
 
 *** Test Cases ***
 
@@ -733,6 +732,21 @@ Visualisation
     ${note1}  Add pointy note  css=#labeling-viewlet .pers-edit-1  En vert, pour indiquer la lecture  position=right  color=blue
     Capture and crop page screenshot  doc/utilisation/2-5-courrier-entrant-lu.png  parent-fieldname-title  parent-fieldname-description
     Remove element  id=${note1}
+    # Annexes multiples
+    ${note2}  Add pointy note  css=.apButtonAction_annexes  Bouton "Annexes multiples"  position=bottom  color=blue
+    Capture and crop page screenshot  doc/utilisation/2-5-bouton-annexes-multiples.png  css=table.actionspanel-no-style-table  ${note2}
+    Remove element  id=${note2}
+    Click element  css=.apButtonAction_annexes
+    ${overlay} =  Set variable  xpath=//div[contains(@class, "overlay-ajax") and .//input[@name="file"]]
+    Wait until element is visible  ${overlay}  10
+    ${pb_id} =  Get element attribute  ${overlay}  id
+    ${overlay} =  Set variable  id=${pb_id}
+    Sleep  1
+    Capture and crop page screenshot  doc/utilisation/2-5-annexes-multiples.png  ${overlay}
+    Choose File  name:file  ${CURDIR}/annexe.pdf
+    Choose File  name:file  ${CURDIR}/Document Kickoff.odt
+    Sleep  1
+    Capture and crop page screenshot  doc/utilisation/2-5-annexes-multiples-fichiers.png  ${overlay}
     ##Remove element  ${pointer}
     ## La capture du tooltip title ne fonctionne pas!
     #Mouse over  css=a.version-link
@@ -1606,6 +1620,38 @@ Signature électronique
     Capture and crop page screenshot  doc/utilisation/2-13-2-creation-session-externe.png  id=content  ${note6}
     Sleep  0.5
     Remove element  id=${note6}
+
+Demande de signature
+# partie 2.14 Demande de signature
+    [TAGS]  RUN214
+    Enable autologin as  chef
+    Go to  ${PLONE_URL}/requests
+    Wait until element is visible  css=.faceted-table-results  10
+    Sleep  0.5
+    Capture and crop page screenshot  doc/utilisation/2-14-onglet-demandes.png  css=.site-plone  id=portal-footer-wrapper
+    Go to  ${PLONE_URL}/requests/++add++sign_request
+    Wait until element is visible  name=form.widgets.IBasic.title  10
+    Input text  name=form.widgets.IBasic.title  Convention de partenariat avec l'ASBL Les Jardins
+    Sleep  0.5
+    Capture and crop page screenshot  doc/utilisation/2-14-ajout-demande.png  id=content
+    Click button  id=form-buttons-save
+    Wait until element is visible  css=.apButtonAction_annexes  10
+    ${sr_url} =  Get location
+    Sleep  1
+    Capture and crop page screenshot  doc/utilisation/2-14-demande-creee.png  css=.site-plone  id=portal-footer-wrapper
+    # Ajout des documents à signer en annexes
+    Click element  css=.apButtonAction_annexes
+    ${overlay} =  Set variable  xpath=//div[contains(@class, "overlay-ajax") and .//input[@name="file"]]
+    Wait until element is visible  ${overlay}  10
+    Choose File  name:file  ${CURDIR}/annexe.pdf
+    Choose File  name:file  ${CURDIR}/Document Kickoff.odt
+    Sleep  1
+    Click button  id=uploadify-upload
+    Sleep  5
+    Go to  ${sr_url}
+    Wait until page contains  Document Kickoff  10
+    Sleep  1
+    Capture and crop page screenshot  doc/utilisation/2-14-demande-avec-annexes.png  css=.site-plone  id=portal-footer-wrapper
 
 Debug
     [TAGS]  DBG
