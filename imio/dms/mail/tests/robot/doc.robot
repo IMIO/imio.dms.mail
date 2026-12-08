@@ -386,6 +386,22 @@ CS en réponse
     ${note52}  Add pointy note  css=#fieldset-versions tr.selected a.apButtonAction_form_external_edit  Édition externe  position=top  color=blue
     Capture and crop page screenshot  doc/utilisation/2-3-1-cs-3-ged-edition-externe.png  css=#fieldset-versions table  ${note52}
     Remove element  id=${note52}
+    # Édition en ligne avec Collabora (needs the collabora container, see docker-compose.yaml)
+    Set registry record  imio.dms.mail.browser.settings.IImioDmsMailConfig.collabora_edit  ${True}
+    ${edit_url} =  Get element attribute  css=#fieldset-versions tr.selected a.apButtonAction_form_external_edit  href
+    # Collabora fills the window height: a smaller window for this screenshot
+    Set Window Size  1200  1100
+    Go to  ${edit_url}
+    Wait until element is visible  id=cool-iframe  20
+    Select frame  id=cool-iframe
+    Wait until element is visible  id=document-canvas  30
+    Unselect frame
+    Sleep  5
+    Capture and crop page screenshot  doc/utilisation/2-3-1-cs-3-ged-edition-collabora.png  id=content
+    Click element  css=section.section-collabora-actions a.cancel
+    Set Window Size  1200  2800
+    Wait until element is visible  css=.DV-pageImage  20
+    Set registry record  imio.dms.mail.browser.settings.IImioDmsMailConfig.collabora_edit  ${False}
     Delete content  /plone/${om_path}/012999900000001
 
     # Mailing on recipients

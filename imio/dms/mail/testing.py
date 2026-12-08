@@ -272,6 +272,10 @@ class DmsmailRemote(RemoteLibrary):
             api.portal.get_tool("portal_url").getRelativeContentPath(get_object(ptype=ptype, oid=oid, title=title))
         )
 
+    def set_registry_record(self, name, value):
+        """Set a registry record"""
+        api.portal.set_registry_record(name, value)
+
 
 DMSMAIL_FIXTURE = DmsmailLayer(
     zcml_filename="testing.zcml",
