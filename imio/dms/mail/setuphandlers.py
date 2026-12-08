@@ -3286,6 +3286,26 @@ def create_users_and_groups(site):
     if api.group.get("esign_watchers") is None:
         api.group.create("esign_watchers", safe_encode(_("2 External signing watchers")))
 
+    add_support_user(site)
+
+
+def add_support_user(site):
+    """Add the iMio support user, who reads the templates for the iMio tools (mcp-imio-podtemplates).
+
+    Its password comes from the IMIO_SUPPORT_PASSWORD environment variable. Without it, the password is random.
+    """
+    uid = "imio-support"
+    try:
+        member = site.portal_registration.addMember(
+            id=uid, password=os.getenv("IMIO_SUPPORT_PASSWORD") or generate_password(), roles=["Member"]
+        )
+        member.setMemberProperties({"fullname": u"iMio Support", "email": "support-docs@imio.be"})
+    except ValueError as exc:
+        if not str(exc).startswith("The login name you selected is already in use"):
+            logger.error("Error creating user '%s': %s" % (uid, exc))
+    site["templates"].manage_addLocalRoles(uid, ["Reader"])
+    site["templates"].reindexObjectSecurity()
+
 
 def clean_examples_step(context):
     """Clean some examples"""
