@@ -105,16 +105,23 @@ class TestSetuphandlers(unittest.TestCase):
         self.assertEqual(member.getProperty("email"), "support-docs@imio.be")
         self.assertIn("Member", api.user.get_roles(username=uid))
         self.assertIn("Reader", self.portal["templates"].get_local_roles_for_userid(uid))
-        # the password comes from the environment
         api.user.delete(username=uid)
-        password = generate_password()
-        os.environ["IMIO_SUPPORT_PASSWORD"] = password
+        self.portal["templates"].manage_delLocalRoles([uid])
         try:
+            # a refused password: no user, so no local role
+            os.environ["IMIO_SUPPORT_PASSWORD"] = "x"
+            add_support_user(self.portal)
+            self.assertIsNone(api.user.get(uid))
+            self.assertEqual(self.portal["templates"].get_local_roles_for_userid(uid), ())
+            # the password comes from the environment
+            password = generate_password()
+            os.environ["IMIO_SUPPORT_PASSWORD"] = password
             add_support_user(self.portal)
         finally:
             del os.environ["IMIO_SUPPORT_PASSWORD"]
         users = self.portal.acl_users.source_users
         self.assertEqual(users.authenticateCredentials({"login": uid, "password": password}), (uid, uid))
+        self.assertEqual(self.portal["templates"].get_local_roles_for_userid(uid), ("Reader",))
         # a second call keeps the user and its roles
         add_support_user(self.portal)
         self.assertEqual(self.portal["templates"].get_local_roles_for_userid(uid), ("Reader",))

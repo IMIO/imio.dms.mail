@@ -3295,14 +3295,15 @@ def add_support_user(site):
     Its password comes from the IMIO_SUPPORT_PASSWORD environment variable. Without it, the password is random.
     """
     uid = "imio-support"
-    try:
-        member = site.portal_registration.addMember(
-            id=uid, password=os.getenv("IMIO_SUPPORT_PASSWORD") or generate_password(), roles=["Member"]
-        )
+    if api.user.get(username=uid) is None:
+        try:
+            member = site.portal_registration.addMember(
+                id=uid, password=os.getenv("IMIO_SUPPORT_PASSWORD") or generate_password(), roles=["Member"]
+            )
+        except ValueError as exc:  # e.g. a password that the password policy refuses
+            logger.error("Error creating user '%s': %r", uid, exc)
+            return
         member.setMemberProperties({"fullname": u"iMio Support", "email": "support-docs@imio.be"})
-    except ValueError as exc:
-        if not str(exc).startswith("The login name you selected is already in use"):
-            logger.error("Error creating user '%s': %s" % (uid, exc))
     site["templates"].manage_addLocalRoles(uid, ["Reader"])
     site["templates"].reindexObjectSecurity()
 
