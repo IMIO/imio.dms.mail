@@ -4,7 +4,7 @@ Changelog
 3.1.9 (unreleased)
 ------------------
 
-- Added the `imio-support` user at install, with Reader on `templates` and its password from `IMIO_SUPPORT_PASSWORD`.
+- Added the `imio-support` user at install: Reader on `templates`, password from `IMIO_SUPPORT_PASSWORD`, hidden in the dashboard user filter.
   [chris-adam]
 
 

@@ -170,7 +170,6 @@ class TestVocabularies(unittest.TestCase, ImioTestHelpers):
                 ("bourgmestre", u"Paul BM"),
                 ("siteadmin", u"siteadmin"),
                 ("agent1", u"Stef Agent"),
-                ("imio-support", u"iMio Support (Désactivé)"),
                 ("test-user", u"test-user (Désactivé)"),
             ],
         )
