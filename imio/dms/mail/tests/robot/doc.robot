@@ -1669,6 +1669,57 @@ Demande de signature
     Sleep  1
     Capture and crop page screenshot  doc/utilisation/2-14-demande-avec-annexes.png  css=.site-plone  id=portal-footer-wrapper
 
+FAQ
+# images spécifiques de la FAQ (les autres images de la FAQ réutilisent celles des chapitres)
+    [TAGS]  RUNFAQ
+    # Champ "Services en copie"
+    Enable autologin as  encodeur
+    Go to  ${PLONE_URL}/docs_import_scanned
+    Wait until element is visible  css=.faceted-table-results  10
+    ${im_path} =  Get mail path  oid=dmsincomingmail
+    Go to  ${PLONE_URL}/${im_path}/edit
+    Wait until element is visible  id=formfield-form-widgets-recipient_groups  10
+    Sleep  1
+    ${note1}  Add pointy note  id=formfield-form-widgets-recipient_groups  Services pouvant consulter la fiche  position=right  color=blue
+    Capture and crop page screenshot  doc/utilisation/faq-agents-service-copy-field.png  id=formfield-form-widgets-treating_groups  id=formfield-form-widgets-recipient_groups  ${note1}
+    Remove element  id=${note1}
+    # Copie du modèle de base pour un service
+    Enable autologin as  Manager
+    Set autologin username  chef
+    Go to  ${PLONE_URL}/templates/om
+    Wait until element is visible  css=table.templates-listing  10
+    Mark template rows
+    Select checkbox  css=#faq-base-row td:first-child input
+    ${note3}  Add pointy note  id=copy-to-batch-action-but  Copie vers un service  position=right  color=blue
+    Capture and crop page screenshot  doc/utilisation/faq-agents-base-model-duplicate.png  css=#content  ${note3}
+    Remove element  ${note3}
+    Click element  id=copy-to-batch-action-but
+    Wait until element is visible  id=form-widgets-folders  10
+    Select from list by label  id=form-widgets-folders  Direction générale - Communication
+    Click button  id=form-buttons-apply
+    Wait until element is not visible  id=form-widgets-folders  30
+    Go to  ${PLONE_URL}/templates/om
+    Wait until element is visible  css=table.templates-listing  10
+    Mark template rows
+    ${note4}  Add pointy note  id=faq-copy-row  Copie dans le dossier du service  position=bottom  color=blue
+    Capture and crop page screenshot  doc/utilisation/faq-agents-base-model-no-rename.png  css=#content  ${note4}
+    Remove element  id=${note4}
+    ${note5}  Add pointy note  id=faq-yellow  Modifier les informations du modèle  position=top  color=blue
+    Capture and crop page screenshot  doc/utilisation/faq-agents-yellow-pencil.png  css=table.templates-listing  ${note5}
+    Remove element  id=${note5}
+    ${edit_url} =  Get element attribute  id=faq-yellow  href
+    Go to  ${edit_url}
+    Wait until element is visible  css=input[name$=".title"]  10
+    Input text  css=input[name$=".title"]  Modèle de la communication
+    Capture and crop page screenshot  doc/utilisation/faq-agents-title-field.png  css=div.field[id$="-title"]
+    Click button  id=form-buttons-save
+    Go to  ${PLONE_URL}/templates/om
+    Wait until element is visible  css=table.templates-listing  10
+    Mark template rows
+    ${note6}  Add pointy note  id=faq-red  Modifier le contenu du modèle  position=top  color=blue
+    Capture and crop page screenshot  doc/utilisation/faq-agents-red-pencil.png  css=table.templates-listing  ${note6}
+    Remove element  id=${note6}
+
 Debug
     [TAGS]  DBG
     Pass execution  Only for debug purpose
@@ -1697,3 +1748,7 @@ Suite Setup
     Disable autologin
     # Activate esigning  (done in testing.py)
     # Pause
+
+Mark template rows
+    [Documentation]  Set ids on the templates listing: base model row, copied row (communication) and its pencils.
+    Execute Javascript  document.querySelectorAll('table.templates-listing tbody tr').forEach(function(tr){ if (tr.textContent.indexOf('Direction générale - Communication') > -1) {tr.id = 'faq-copy-row';} else if (tr.textContent.indexOf('Modèle de base') > -1 && !document.getElementById('faq-base-row')) {tr.id = 'faq-base-row';} }); var c = document.getElementById('faq-copy-row'); if (c) { c.querySelectorAll('a').forEach(function(a){ var h = a.getAttribute('href') || ''; if (h.slice(-5) === '/edit') {a.id = 'faq-yellow';} else if (h.indexOf('external_edit') > -1 || h.indexOf('collabora') > -1) {a.id = 'faq-red';} }); }
