@@ -4,7 +4,8 @@ Changelog
 3.1.9 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Added the `imio-support` user at install: Reader on `templates`, password from `IMIO_SUPPORT_PASSWORD`, hidden in the dashboard user filter.
+  [chris-adam]
 
 
 3.1.8 (2026-12-05)
