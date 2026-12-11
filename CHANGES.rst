@@ -4,8 +4,8 @@ Changelog
 3.1.9 (unreleased)
 ------------------
 
-- Nothing changed yet.
-
+- `utils.acroform_errors`: a mailed document is no more verified about his acroform tags.
+  [sgeulette]
 
 3.1.8 (2026-12-05)
 ------------------

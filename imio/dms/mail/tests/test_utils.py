@@ -200,6 +200,24 @@ class TestUtils(unittest.TestCase, ImioTestHelpers):
         self.assertEqual(len(acroform_errors(seal_only)), 1)
         self.assertEqual(len(acroform_errors(seal_only, stored=True)), 1)
 
+        # --- mailing: the mailed document holds the tags once per recipient, its original is checked instead ---
+        mailing, orig = create_om_with_tags(self.portal, "omail-acroform-mailing", tag_ids=(1, 2), nb_signers=2)
+        mailed = createContentInContainer(mailing, "dmsommainfile", id="mailed", file=odt_with_tags(1, 2, 1, 2),
+                                          content_category=orig.content_category)
+        mailed.to_sign = True
+        IAnnotations(mailed)["documentgenerator"] = {"mailed": True, "from_doc_uid": orig.UID()}
+        self.assertEqual(acroform_errors(mailing), [])
+        orig.file = odt_with_tags(1)  # the original is checked once, even when also to sign
+        self.assertEqual([obj for obj, _messages in acroform_errors(mailing)], [orig])
+        orig.to_sign = False
+        self.assertEqual([obj for obj, _messages in acroform_errors(mailing)], [orig])
+        orig.file = odt_with_tags(1, 2)
+        # a pdf split from the mailed document for signing is checked as any file to sign
+        split = createContentInContainer(mailing, "dmsommainfile", id="split", file=odt_with_tags(1),
+                                         content_category=orig.content_category, conv_from_uid=mailed.UID())
+        split.to_sign = True
+        self.assertEqual([obj for obj, _messages in acroform_errors(mailing)], [split])
+
     def test_ensure_set_field(self):
         now1 = datetime.now()
         imail = sub_create(self.imf, "dmsincomingmail", now1, "my-id")

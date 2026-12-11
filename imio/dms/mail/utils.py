@@ -1725,15 +1725,27 @@ def acroform_errors(container, stored=False):
     :param container: outgoing mail or sign request
     :param stored: trust the acroform tags stored on the files, see imio.esign get_file_acroform_tags
     :return: list of (file object, [error messages]) for the files in error only
+
+    A mailed document holds the tags once per recipient: its original document is checked instead.
+    The pdf files split from it for signing (one per recipient) are checked as any file to sign.
     """
     nb_signers = None
     if container.esign:
         nb_signers = len([s for s in (container.signers or []) if s["signer"] != u"_empty_"])
     res = []
+    checked = set()
     for fobj in container.values():
         if fobj.portal_type not in ("dmsommainfile", "dmsappendixfile") or not getattr(fobj, "to_sign", False) \
                 or getattr(fobj, "signed", False) or getattr(fobj, "esigned", False):
             continue
+        dg_annot = IAnnotations(fobj).get("documentgenerator", {})
+        if dg_annot.get("mailed"):
+            fobj = dg_annot.get("from_doc_uid") and uuidToObject(dg_annot["from_doc_uid"], unrestricted=True)
+            if not fobj:  # original document removed: nothing reliable to check
+                continue
+        if fobj.UID() in checked:  # the original document may also be to sign
+            continue
+        checked.add(fobj.UID())
         errors = check_file(fobj, nb_signers, container.seal, stored)
         if errors:
             res.append((fobj, errors))
