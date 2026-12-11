@@ -1748,7 +1748,3 @@ Suite Setup
     Disable autologin
     # Activate esigning  (done in testing.py)
     # Pause
-
-Mark template rows
-    [Documentation]  Set ids on the templates listing: base model row, copied row (communication) and its pencils.
-    Execute Javascript  document.querySelectorAll('table.templates-listing tbody tr').forEach(function(tr){ if (tr.textContent.indexOf('Direction générale - Communication') > -1) {tr.id = 'faq-copy-row';} else if (tr.textContent.indexOf('Modèle de base') > -1 && !document.getElementById('faq-base-row')) {tr.id = 'faq-base-row';} }); var c = document.getElementById('faq-copy-row'); if (c) { c.querySelectorAll('a').forEach(function(a){ var h = a.getAttribute('href') || ''; if (h.slice(-5) === '/edit') {a.id = 'faq-yellow';} else if (h.indexOf('external_edit') > -1 || h.indexOf('collabora') > -1) {a.id = 'faq-red';} }); }

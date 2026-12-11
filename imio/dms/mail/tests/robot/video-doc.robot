@@ -98,12 +98,13 @@ Naviguer
     Remove element  id=${note1}
     Clear Highlight  css=.portlet.portletWidgetCollection
 
-    Highlight  css=div.faceted-tagscloud-collection-widget li:nth-child(4)
-    ${note1}  Add pointy note  css=div.faceted-tagscloud-collection-widget li:nth-child(4)  Un compteur indique le nombre de courriers en attente d'un traitement...  position=right  color=blue  width=400
+    ${col} =  Collection locator  incoming-mail/mail-searches/to_treat
+    Highlight  ${col}
+    ${note1}  Add pointy note  ${col}  Un compteur indique le nombre de courriers en attente d'un traitement...  position=right  color=blue  width=400
     sleep  ${L_S}
     Remove element  id=${note1}
-    Clear Highlight  css=div.faceted-tagscloud-collection-widget li:nth-child(4)
-    Add clic  css=div.faceted-tagscloud-collection-widget li:nth-child(4)
+    Clear Highlight  ${col}
+    Add clic  ${col}
     Select collection  incoming-mail/mail-searches/to_treat
     sleep  ${S_S}
 
@@ -277,10 +278,10 @@ Traiter un courrier
 #    sleep  ${N_S}
 #    Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(1)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonAction_edit
     ...  On peut cliquer sur cette icône pour modifier les données de la fiche.  position=top  color=blue  width=300
     sleep  ${N_S}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(1)
+    Add clic  css=table.actionspanel-no-style-table .apButtonAction_edit
     Remove element  id=${note1}
 
 # modification
@@ -343,7 +344,9 @@ Traiter un courrier
     sleep  ${L_S}
     Remove element  id=${main1}
 
-    ${note1}  Add pointy note  css=div.faceted-tagscloud-collection-widget-portlet li:nth-child(12)
+    # first "État" search visible by the user
+    ${col} =  Set variable  css=li[class*="-searches-searchfor_"]
+    ${note1}  Add pointy note  ${col}
     ...  Les états visibles par l'utilisateur sont montrés dans les recherches commençant par "État".  position=top  color=blue  width=250
     sleep  ${L_S}
     Remove element  id=${note1}
@@ -361,10 +364,10 @@ Traiter un courrier
     sleep  ${L_S}
     Remove element  id=${main1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(3)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonWF_treat
     ...  Les boutons en bleu permettent d'effectuer une transition.  position=top  color=blue  width=300
     sleep  ${N_S}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(3)
+    Add clic  css=table.actionspanel-no-style-table .apButtonWF_treat
     Remove element  id=${note1}
 
     Fire transition  ${UID}  treat
@@ -376,12 +379,12 @@ Traiter un courrier
     sleep  ${N_S}
     Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(2)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonWF_back_to_agent
     ...  Ainsi que les transitions possibles. On peut revenir en arrière.  position=top  color=blue  width=300
     sleep  ${N_S}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(2)
+    Add clic  css=table.actionspanel-no-style-table .apButtonWF_back_to_agent
     Remove element  id=${note1}
-    Click element  css=table.actionspanel-no-style-table td:nth-child(2)
+    Click element  css=table.actionspanel-no-style-table .apButtonWF_back_to_agent
     Wait until element is visible  css=#commentsForm
 
     ${note1}  Add pointy note  css=#commentsForm
@@ -414,12 +417,12 @@ Traiter un courrier
     Add clic  css=div.overlay-history div.close
     Click element  css=div.overlay-history div.close
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(3)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonWF_treat
     ...  Si on clique à nouveau sur "Traiter".  position=top  color=blue  width=300
     sleep  ${N_S}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(3)
+    Add clic  css=table.actionspanel-no-style-table .apButtonWF_treat
     Remove element  id=${note1}
-    Click element  css=table.actionspanel-no-style-table td:nth-child(3)
+    Click element  css=table.actionspanel-no-style-table .apButtonWF_treat
     Wait until element is visible  css=.DV-pageImage  10
 
     ${note1}  Add pointy note  css=#parent-fieldname-title span.pretty_link_icons img:nth-child(1)
@@ -476,12 +479,12 @@ Répondre à un courrier
     sleep  ${L_S}
     Remove element  id=${main1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(6)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonAction_reply
     ...  On va passer par le bouton "Répondre"  position=top  color=blue  width=200
     sleep  ${N_S}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(6)
+    Add clic  css=table.actionspanel-no-style-table .apButtonAction_reply
     Remove element  id=${note1}
-    Click element  css=table.actionspanel-no-style-table td:nth-child(6)
+    Click element  css=table.actionspanel-no-style-table .apButtonAction_reply
     Wait until element is visible  css:body.template-reply #formfield-form-widgets-external_reference_no  10
 
     ${main1}  Add main note  Le formulaire proposé est complété par défaut avec les données du courrier entrant. Tous les champs peuvent cependant être modifiés.
@@ -525,12 +528,13 @@ Répondre à un courrier
     sleep  ${L_S}
     Remove element  id=${main1}
 
-    ${note1}  Add pointy note  css=div.faceted-tagscloud-collection-widget-portlet li:nth-child(9)
+    ${col} =  Collection locator  outgoing-mail/mail-searches/searchfor_created
+    ${note1}  Add pointy note  ${col}
     ...  Les états possibles pour le courrier sortant sont montrés dans les recherches commençant par "État".  position=top  color=blue  width=250
     sleep  ${L_S}
     Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(5)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonAction_create-from-template
     ...  On va pouvoir générer un document bureautique depuis un modèle. Cet aspect est expliqué plus en détails dans le guide "Créer un document bureautique...".  position=top  color=blue  width=600
     sleep  ${L_S}
     Remove element  id=${note1}
@@ -544,17 +548,17 @@ Répondre à un courrier
     sleep  ${L_S}
     Remove element  id=${main1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(2)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonWF_propose_to_n_plus_1
     ...  Si le service a un N+1, il est possible de lui envoyer le courrier pour validation.  position=top  color=blue  width=400
     sleep  ${L_S}
     Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(3)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonWF_propose_to_be_signed
     ...  Sinon, quand il y a bien un fichier ged dans la fiche, on peut mettre le courrier à la signature manuscrite.  position=top  color=blue  width=400
     sleep  ${L_S}
     Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(4)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonWF_mark_as_sent
     ...  On peut également l'indiquer comme ayant été expédié.  position=top  color=blue  width=400
     sleep  ${L_S}
     Remove element  id=${note1}
@@ -650,12 +654,13 @@ Créer un courrier sortant
     sleep  ${L_S}
     Remove element  id=${main1}
 
-    ${note1}  Add pointy note  css=div.faceted-tagscloud-collection-widget-portlet li:nth-child(9)
+    ${col} =  Collection locator  outgoing-mail/mail-searches/searchfor_created
+    ${note1}  Add pointy note  ${col}
     ...  Les états possibles pour le courrier sortant sont montrés dans les recherches commençant par "État".  position=top  color=blue  width=250
     sleep  ${L_S}
     Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(5)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonAction_create-from-template
     ...  On va pouvoir générer un document bureautique depuis un modèle. Cet aspect est expliqué plus en détails dans le guide "Créer un document bureautique...".  position=top  color=blue  width=600
     sleep  ${L_S}
     Remove element  id=${note1}
@@ -669,17 +674,17 @@ Créer un courrier sortant
     sleep  ${L_S}
     Remove element  id=${main1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(2)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonWF_propose_to_n_plus_1
     ...  Si le service a un N+1, il est possible de lui envoyer le courrier pour validation.  position=top  color=blue  width=400
     sleep  ${L_S}
     Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(3)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonWF_propose_to_be_signed
     ...  Sinon, quand il y a bien un fichier ged dans la fiche, on peut mettre le courrier à la signature manuscrite.  position=top  color=blue  width=400
     sleep  ${L_S}
     Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(4)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonWF_mark_as_sent
     ...  On peut également l'indiquer comme ayant été expédié.  position=top  color=blue  width=400
     sleep  ${L_S}
     Remove element  id=${note1}
@@ -746,20 +751,54 @@ Créer un document bureautique
     Click element  css=.fancytree-exp-nl span:nth-child(2)
 
     GO to  ${PLONE_URL}/${om_path}
-    ${main1}  Add main note  Le document bureautique est directement ajouté à la fiche et s'ouvre automatiquement dans l'outil bureautique LibreOffice de votre poste de travail
+    Wait until element is visible  css=.DV-pageImage  10
+    ${main1}  Add main note  Le document bureautique est directement ajouté à la fiche. Il s'ouvre automatiquement dans l'outil bureautique LibreOffice de votre poste de travail, où vous pouvez apporter toutes les modifications désirées  width=600
     sleep  ${L_S}
     sleep  ${S_S}
     Remove element  id=${main1}
 
-    ${main1}  Add main note  La partie édition du document dans LibreOffice n'est pas montrée dans cette vidéo, mais vous pouvez apporter toutes les modifications désirées
+    ${main1}  Add main note  Une fois le document enregistré dans LibreOffice, il est automatiquement mis à jour dans la fiche et la prévisualisation s'adapte après quelques secondes  width=600
     sleep  ${L_S}
     sleep  ${S_S}
     Remove element  id=${main1}
 
-    ${main1}  Add main note  Une fois le document enregistré dans LibreOffice, il est automatiquement mis à jour dans la fiche et la prévisualisation s'adapte après quelques secondes
+    # Édition en ligne avec Collabora (needs the collabora container, see docker-compose.yaml)
+    Set registry record  imio.dms.mail.browser.settings.IImioDmsMailConfig.collabora_edit  ${True}
+    ${main1}  Add main note  Si l'édition en ligne est activée, le document peut aussi être modifié directement dans le navigateur, sans LibreOffice  width=600
     sleep  ${L_S}
-    sleep  ${S_S}
     Remove element  id=${main1}
+
+    ${pencil} =  Set variable  css=#fieldset-versions tr.selected a.apButtonAction_form_external_edit
+    ${note1}  Add pointy note  ${pencil}
+    ...  Le crayon rouge ouvre alors le document dans un nouvel onglet du navigateur  position=top  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  ${pencil}
+    Remove element  id=${note1}
+    ${edit_url} =  Get element attribute  ${pencil}  href
+    Go to  ${edit_url}
+    Wait until element is visible  id=cool-iframe  20
+    Select frame  id=cool-iframe
+    Wait until element is visible  id=document-canvas  30
+    Unselect frame
+    sleep  ${S_S}
+
+    ${main1}  Add main note  Le document se modifie comme dans un traitement de texte  width=400
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    ${note1}  Add pointy note  css=section.section-collabora-actions a.btn-primary
+    ...  "Enregistrer et fermer" sauve les modifications dans la fiche et revient au courrier  position=bottom  color=blue  width=300
+    sleep  ${L_S}
+    Remove element  id=${note1}
+
+    ${note1}  Add pointy note  css=section.section-collabora-actions a.cancel
+    ...  "Annuler et fermer" abandonne les modifications  position=bottom  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  css=section.section-collabora-actions a.cancel
+    Remove element  id=${note1}
+    Click element  css=section.section-collabora-actions a.cancel
+    Wait until element is visible  css=.DV-pageImage  20
+    Set registry record  imio.dms.mail.browser.settings.IImioDmsMailConfig.collabora_edit  ${False}
 
     ${note1}  Add main note  Pour en savoir plus sur la création et la modification de templates, veuillez vous reporter au point "2.10 - Gestion des modèles"
     sleep  ${L_S}
@@ -865,12 +904,12 @@ Transférer un email entrant
     sleep  ${L_S}
     Remove element  id=${main1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(1)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonAction_edit
     ...  On va cliquer sur cette icône pour modifier les données de la fiche.  position=top  color=blue  width=300
     sleep  ${N_S}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(1)
+    Add clic  css=table.actionspanel-no-style-table .apButtonAction_edit
     Remove element  id=${note1}
-    Click element  css=table.actionspanel-no-style-table td:nth-child(1)
+    Click element  css=table.actionspanel-no-style-table .apButtonAction_edit
     Wait until element is visible  css:body.template-dmsdocument-edit #formfield-form-widgets-external_reference_no  10
 
     ${main1}  Add main note  On peut modifier les champs qui nécessitent un changement...
@@ -952,12 +991,12 @@ Envoyer un email sortant
     Clear Highlight  formfield-form-widgets-send_modes
     Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(8)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table input[class*="apButtonAction_wemail"]
     ...  Dans ce cas alors, un bouton intitulé "Rédiger email" s'affiche. On va cliquer dessus.  position=bottom  color=blue  width=300
     sleep  ${N_S}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(8)
+    Add clic  css=table.actionspanel-no-style-table input[class*="apButtonAction_wemail"]
     Remove element  id=${note1}
-    Click element  css=table.actionspanel-no-style-table td:nth-child(8)
+    Click element  css=table.actionspanel-no-style-table input[class*="apButtonAction_wemail"]
     Wait until element is visible  css:body.template-dmsdocument-edit #formfield-form-widgets-email_body  10
 
     ${main1}  Add main note  Le formulaire de rédaction d'un email est prérempli avec les données déjà encodées dans la fiche. Celles-ci peuvent être modifiées ou complétées.
@@ -1012,7 +1051,7 @@ Envoyer un email sortant
     Click element  id=form-buttons-save
     Wait until element is visible  css=#viewlet-below-content-body table.actionspanel-no-style-table  10
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(8)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table input[class*="apButtonAction_wemail"]
     ...  Le bouton "Rédiger email" est passé au vert (indiquant que l'email est rédigé).  position=bottom  color=blue  width=300
     sleep  ${N_S}
     Remove element  id=${note1}
@@ -1025,10 +1064,10 @@ Envoyer un email sortant
     Remove element  id=${note1}
 
     ScrollUp
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(10)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table input[class*="apButtonAction_sendemail"]
     ...  Un bouton intitulé "Envoyer email" s'affiche. On peut cliquer dessus pour envoyer l'email.  position=bottom  color=blue  width=300
     sleep  ${N_S}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(10)
+    Add clic  css=table.actionspanel-no-style-table input[class*="apButtonAction_sendemail"]
     Remove element  id=${note1}
     # Simulation envoi
     ${date}=  Get Current Date  local  exclude_millis=yes
@@ -1037,7 +1076,7 @@ Envoyer un email sortant
     Go to  ${PLONE_URL}/${om_path}
     sleep  ${S_S}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(11)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table input[class*="apButtonAction_sendemail"]
     ...  Si l'envoi s'est bien déroulé, le bouton est passé au vert.  position=bottom  color=blue  width=300
     sleep  ${N_S}
     Remove element  id=${note1}
@@ -1055,6 +1094,8 @@ Envoyer un email sortant
     ${main1}  Add main note  Suivant la configuration de l'outil, la fiche peut être clôturée automatiquement après l'envoi réussi de l'email...
     sleep  ${L_S}
     Remove element  id=${main1}
+    # also sent by post: needs to be printed before being sent
+    Set field value  ${UID}  print_status  Imprimé le ${convert}  str
     Fire transition  ${UID}  mark_as_sent
     Go to  ${PLONE_URL}/${om_path}
     sleep  ${N_S}
@@ -1117,13 +1158,14 @@ Valider un courrier entrant
     sleep  ${L_S}
     Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=#c1_widget li:nth-child(4)
+    ${col} =  Collection locator  incoming-mail/mail-searches/to_validate
+    ${note1}  Add pointy note  ${col}
     ...  La recherche "À valider" est affichée quand on est validateur.  position=right  color=blue  width=500
-    Highlight  css=#c1_widget li:nth-child(4)
+    Highlight  ${col}
     sleep  ${L_S}
-    Clear highlight  css=#c1_widget li:nth-child(4)
+    Clear highlight  ${col}
     Remove element  id=${note1}
-    Add clic  css=#c1_widget li:nth-child(4) span
+    Add clic  ${col}
     Select collection  incoming-mail/mail-searches/to_validate
 
     ${note1}  Add main note  On voit dans le tableau de bord les 2 courriers à valider, avec leurs données principales...
@@ -1150,27 +1192,27 @@ Valider un courrier entrant
     sleep  ${L_S}
     Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(1)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonAction_edit
     ...  On peut soit "modifier" la fiche si plusieurs changements sont nécessaires.  position=top  color=blue  width=300
     sleep  ${N_S}
 
-    ${note2}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(7)
+    ${note2}  Add pointy note  css=table.actionspanel-no-style-table select.apButtonAction_assign
     ...  soit utiliser le bouton d'assignation.  position=top  color=blue  width=300
     sleep  ${N_S}
     Remove element  id=${note1}
     Remove element  id=${note2}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(7)
-    Click element  css=table.actionspanel-no-style-table td:nth-child(7) select
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(7) select option:nth-child(1)
-    Select From List By Value  css=table.actionspanel-no-style-table td:nth-child(7) select  agent
+    Add clic  css=table.actionspanel-no-style-table select.apButtonAction_assign
+    Click element  css=table.actionspanel-no-style-table select.apButtonAction_assign
+    Add clic  css=table.actionspanel-no-style-table select.apButtonAction_assign option:nth-child(1)
+    Select From List By Value  css=table.actionspanel-no-style-table select.apButtonAction_assign  agent
     Wait until element is visible  css=table.actionspanel-no-style-table input.apButtonWF_propose_to_agent  10
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(4)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonWF_propose_to_agent
     ...  La transition suivante est maintenant affichée.  position=top  color=blue  width=300
     sleep  ${N_S}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(4)
+    Add clic  css=table.actionspanel-no-style-table .apButtonWF_propose_to_agent
     Remove element  id=${note1}
-    Click element  css=table.actionspanel-no-style-table td:nth-child(4)
+    Click element  css=table.actionspanel-no-style-table .apButtonWF_propose_to_agent
     Wait until element is visible  css=table.actionspanel-no-style-table input.apButtonWF_treat  10
 
     ${note1}  Add pointy note  css=.viewlet_workflowstate
@@ -1193,10 +1235,11 @@ Valider un courrier entrant
     sleep  ${L_S}
     Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=div.faceted-tagscloud-collection-widget-portlet li:nth-child(4)
+    ${col} =  Collection locator  incoming-mail/mail-searches/to_validate
+    ${note1}  Add pointy note  ${col}
     ...  On se remet sur le tableau de bord via le menu de gauche.  position=top  color=blue  width=300
     sleep  ${N_S}
-    Add clic  css=div.faceted-tagscloud-collection-widget-portlet li:nth-child(4) span
+    Add clic  ${col}
     Remove element  id=${note1}
     Select collection  incoming-mail/mail-searches/to_validate
 
@@ -1574,25 +1617,19 @@ Ajouter une annexe
     Sleep  ${L_S}
     Remove element  id=${main1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(5)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table select[name="Add element"]
     ...  On va passer par le menu "Ajouter"  position=bottom  color=blue  width=200
     sleep  ${N_S}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(5)
+    Add clic  css=table.actionspanel-no-style-table select[name="Add element"]
     Remove element  id=${note1}
-    Click element  css=table.actionspanel-no-style-table td:nth-child(5)
+    Click element  css=table.actionspanel-no-style-table select[name="Add element"]
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(5)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table select[name="Add element"]
     ...  Et ensuite sélectionner "Annexe"  position=left  color=blue  width=200
     sleep  ${N_S}
 
     # Vue d'ajout
     GO to  ${PLONE_URL}/${im_path}/++add++dmsappendixfile
-
-    ${note1}  Add pointy note  css=#form-widgets-title  Ajoutez le titre de l'annexe  position=left  color=blue
-    sleep  ${S_S}
-    Remove element  id=${note1}
-
-    Input text  id=form-widgets-title  CV de Marc Leduc
 
     ${note1}  Add pointy note  css=#form-widgets-file-input  Ajoutez votre fichier à annexer  position=left  color=blue
     sleep  ${S_S}
@@ -1600,33 +1637,65 @@ Ajouter une annexe
 
     Choose File  id=form-widgets-file-input  ${CURDIR}/annexe.pdf
 
+    ${note1}  Add pointy note  css=#form-widgets-title  Le titre n'est pas obligatoire : laissé vide, il prend le nom du fichier  position=left  color=blue  width=300
+    sleep  ${N_S}
+    Remove element  id=${note1}
+
+    Input text  id=form-widgets-title  CV de Marc Leduc
+
     ${note1}  Add pointy note  id=form-buttons-save
     ...  Il reste à sauvegarder.  position=right  color=top  width=300
     sleep  ${N_S}
     Remove element  id=${note1}
     Add clic  id=form-buttons-save
     Click element  form-buttons-save
-
-    ${main1}  Add main note  L'annexe ajoutée est affichée.
-    Sleep  ${N_S}
-    Remove element  id=${main1}
-
-    ${note1}  Add pointy note  css=#portal-breadcrumbs #breadcrumbs-2
-    ...  Pour remonter à la fiche, on va utiliser le fil d'ariane et cliquer sur le nom de la fiche  position=bottom  color=blue  width=200
-    sleep  ${L_S}
-    Remove element  id=${note1}
-    Add clic  css=#portal-breadcrumbs #breadcrumbs-2
-    Click element  css=#portal-breadcrumbs #breadcrumbs-2
     Wait until element is visible  css=.DV-pageImage  10
 
-    ScrollDown
-
-    ${note1}  Add pointy note  css=#content-core>fieldset
-    ...  L'annexe ajoutée à la fiche courrier est listée dans un tableau en bas de la fiche  position=top  color=blue  width=300
+    ${note1}  Add pointy note  css=#fieldset-versions table
+    ...  On revient sur la fiche : l'annexe ajoutée est listée dans le tableau des fichiers, au-dessus de la prévisualisation  position=left  color=blue  width=300
     sleep  ${L_S}
     Remove element  id=${note1}
 
-    ScrollUp
+    # Annexes multiples
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonAction_annexes
+    ...  Pour ajouter plusieurs annexes en une fois, on utilise le bouton "Annexes multiples"  position=bottom  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  css=table.actionspanel-no-style-table .apButtonAction_annexes
+    Remove element  id=${note1}
+    Click element  css=table.actionspanel-no-style-table .apButtonAction_annexes
+    ${overlay} =  Set variable  xpath=//div[contains(@class, "overlay-ajax") and .//input[@name="file"]]
+    Wait until element is visible  ${overlay}  10
+    ${pb_id} =  Get element attribute  ${overlay}  id
+
+    ${main1}  Add main note  Les fichiers peuvent être glissés-déposés dans cette fenêtre ou choisis via le bouton "Parcourir"  width=500
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    Choose File  name:file  ${CURDIR}/annexe.pdf
+    Choose File  name:file  ${CURDIR}/Document Kickoff.odt
+    sleep  ${S_S}
+
+    ${note1}  Add pointy note  css=#${pb_id} ul li:nth-of-type(1) form
+    ...  Pour chaque fichier, on peut compléter le titre (facultatif), la catégorie et une description  position=right  color=blue  width=300
+    sleep  ${L_S}
+    Remove element  id=${note1}
+
+    ${note1}  Add pointy note  id=uploadify-upload
+    ...  On envoie ensuite tous les fichiers en une fois  position=right  color=blue  width=300
+    sleep  ${N_S}
+    Remove element  id=${note1}
+    Add clic  id=uploadify-upload
+    Click button  id=uploadify-upload
+    # upload duration does not depend on the video pace
+    Sleep  5
+    Go to  ${PLONE_URL}/${im_path}
+    Wait until page contains  Document Kickoff  20
+    Wait until element is visible  css=.DV-pageImage  10
+
+    ${note1}  Add pointy note  css=#fieldset-versions table
+    ...  Les annexes ajoutées sont listées dans le tableau des fichiers  position=left  color=blue  width=300
+    sleep  ${L_S}
+    Remove element  id=${note1}
 
     Add end message
 
@@ -1682,14 +1751,14 @@ Ajouter une tâche
     Sleep  ${L_S}
     Remove element  id=${main1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(5)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table select[name="Add element"]
     ...  On va passer par le menu "Ajouter"  position=bottom  color=blue  width=200
     sleep  ${N_S}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(5)
+    Add clic  css=table.actionspanel-no-style-table select[name="Add element"]
     Remove element  id=${note1}
-    Click element  css=table.actionspanel-no-style-table td:nth-child(5)
+    Click element  css=table.actionspanel-no-style-table select[name="Add element"]
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(5)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table select[name="Add element"]
     ...  Et ensuite sélectionner "Tâche"  position=left  color=blue  width=200
     sleep  ${N_S}
 
@@ -1733,17 +1802,19 @@ Ajouter une tâche
     Remove element  id=${note1}
 
 
-    ${note1}  Add pointy note  css=div.faceted-tagscloud-collection-widget-portlet li:nth-child(12)
+    # first "État" search visible by the user
+    ${col} =  Set variable  css=li[class*="-searches-searchfor_"]
+    ${note1}  Add pointy note  ${col}
     ...  Les états possibles pour les tâches sont montrés dans les recherches commençant par "État".  position=top  color=blue  width=250
     sleep  ${L_S}
     Remove element  id=${note1}
 
-    ${note1}  Add pointy note  css=table.actionspanel-no-style-table td:nth-child(2)
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonWF_do_to_assign
     ...  On va "Mettre à faire" pour proposer la tâche.  position=top  color=blue  width=300
     sleep  ${N_S}
-    Add clic  css=table.actionspanel-no-style-table td:nth-child(2)
+    Add clic  css=table.actionspanel-no-style-table .apButtonWF_do_to_assign
     Remove element  id=${note1}
-    Click element  css=table.actionspanel-no-style-table td:nth-child(2)
+    Click element  css=table.actionspanel-no-style-table .apButtonWF_do_to_assign
 
     ${main1}  Add main note  L'état est maintenant "À faire". Si un utilisateur n'avait pas été sélectionné, l'état serait resté "À assigner" et le N+1 aurait dû intervenir. Sans N+1, la tâche arrive dans le service et les agents doivent choisir de la gérer.
     sleep  ${N_S}
@@ -2017,9 +2088,350 @@ Utiliser les recherches
 
 Gérer les modèles
 # partie guide utilisation : Gérer les modèles
+    [TAGS]  RUN13
+    Set Window Size  ${W_WIDTH}  ${W_HEIGHT}
+    Enable autologin as  Manager
+    Set autologin username  chef
+    Go to  ${PLONE_URL}
+    Wait until element is visible  id=portaltab-plus  10
+    # start video
+    Run keyword if  '${RECORD}'=='1'  Pause
+    sleep  ${S_S}
+    ${main1}  Add title  Tutoriel vidéo iA.Docs : comment créer un modèle propre à son service...
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    ${main1}  Add main note  Un modèle de base est fourni. On va le copier pour un service, puis l'adapter.  width=500
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    Mouse over  id=portaltab-plus
+    ${note1}  Add pointy note  id=portaltab-plus
+    ...  Les modèles sont accessibles via le menu "•••", entrée "Modèles"  position=bottom  color=blue  width=300
+    sleep  ${N_S}
+    Remove element  id=${note1}
+    Go to  ${PLONE_URL}/templates/om
+    Wait until element is visible  css=table.templates-listing  10
+
+    ${main1}  Add main note  Le dossier "Courrier sortant" contient les modèles de documents bureautiques  width=500
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    Mark template rows
+    ${note1}  Add pointy note  id=faq-base-row
+    ...  On sélectionne le "Modèle de base"  position=top  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  css=#faq-base-row td:first-child input
+    Remove element  id=${note1}
+    Select checkbox  css=#faq-base-row td:first-child input
+
+    ${note1}  Add pointy note  id=copy-to-batch-action-but
+    ...  Et on clique sur "Copier par lot"  position=right  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  id=copy-to-batch-action-but
+    Remove element  id=${note1}
+    Click element  id=copy-to-batch-action-but
+    Wait until element is visible  id=form-widgets-folders  10
+
+    ${note1}  Add pointy note  id=form-widgets-folders
+    ...  On choisit le ou les services qui recevront une copie  position=right  color=blue  width=300
+    sleep  ${N_S}
+    Remove element  id=${note1}
+    Select from list by label  id=form-widgets-folders  Direction générale - Communication
+    sleep  ${S_S}
+    Add clic  id=form-buttons-apply
+    Click button  id=form-buttons-apply
+    Wait until element is not visible  id=form-widgets-folders  30
+    Go to  ${PLONE_URL}/templates/om
+    Wait until element is visible  css=table.templates-listing  10
+
+    Mark template rows
+    ${note1}  Add pointy note  id=faq-copy-row
+    ...  La copie est placée dans le dossier du service  position=bottom  color=blue  width=300
+    sleep  ${L_S}
+    Remove element  id=${note1}
+
+    ${note1}  Add pointy note  id=faq-yellow
+    ...  Le crayon jaune permet de modifier ses informations, comme le titre  position=top  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  id=faq-yellow
+    Remove element  id=${note1}
+    ${edit_url} =  Get element attribute  id=faq-yellow  href
+    Go to  ${edit_url}
+    Wait until element is visible  css=input[name$=".title"]  10
+    Input text  css=input[name$=".title"]  Modèle de la communication
+    sleep  ${S_S}
+    ${note1}  Add pointy note  id=form-buttons-save
+    ...  On n'oublie pas de sauvegarder  position=right  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  id=form-buttons-save
+    Remove element  id=${note1}
+    Click button  id=form-buttons-save
+    Go to  ${PLONE_URL}/templates/om
+    Wait until element is visible  css=table.templates-listing  10
+
+    Mark template rows
+    ${note1}  Add pointy note  id=faq-red
+    ...  Le crayon rouge ouvre le modèle pour en modifier le contenu, dans LibreOffice ou, si l'édition en ligne est activée, dans le navigateur  position=top  color=blue  width=400
+    sleep  ${L_S}
+    Remove element  id=${note1}
+
+    ${main1}  Add main note  Le modèle est ensuite disponible pour le service, via le bouton "Créer depuis modèle" d'un courrier sortant  width=500
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    Add end message
+
+Approuver un courrier
+# partie guide utilisation : Signature électronique, approbation
+    [TAGS]  RUN14
+    Set Window Size  ${W_WIDTH}  ${W_HEIGHT}
+    ${om_path} =  Prepare outgoing mail to approve  Décision de voirie à signer électroniquement
+    Enable autologin as  dirg
+    Go to  ${PLONE_URL}/outgoing-mail
+    Wait until element is visible  css=.faceted-table-results  10
+    # start video
+    Run keyword if  '${RECORD}'=='1'  Pause
+    sleep  ${S_S}
+    ${main1}  Add title  Tutoriel vidéo iA.Docs : comment approuver un courrier avant sa signature électronique...
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    ${main1}  Add main note  Avant d'être signé électroniquement, un courrier est approuvé par chaque signataire (ou un approbateur qui le représente), dans l'ordre des signataires.  width=600
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    ${col} =  Collection locator  outgoing-mail/mail-searches/to_approve
+    Highlight  ${col}
+    ${note1}  Add pointy note  ${col}
+    ...  La recherche "À approuver" indique le nombre de courriers qui attendent votre approbation  position=right  color=blue  width=300
+    sleep  ${L_S}
+    Clear Highlight  ${col}
+    Add clic  ${col}
+    Remove element  id=${note1}
+    Select collection  outgoing-mail/mail-searches/to_approve
+
+    ${note1}  Add pointy note  css=#faceted_table td.pretty_link
+    ...  On ouvre le courrier en cliquant sur son intitulé  position=bottom  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  css=#faceted_table td.pretty_link a
+    Remove element  id=${note1}
+    Go to  ${PLONE_URL}/${om_path}
+    Wait until element is visible  css=.DV-pageImage  10
+
+    ${note1}  Add pointy note  css=div.viewlet_workflowstate
+    ...  Le courrier est à l'état "À approuver"  position=left  color=blue  width=250
+    sleep  ${N_S}
+    Remove element  id=${note1}
+
+    ${note1}  Add pointy note  id=read_mode_icon
+    ...  Le "mode lecture" affiche le document en plein écran pour le relire  position=bottom  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  id=read_mode_icon
+    Remove element  id=${note1}
+    Click element  id=read_mode_icon
+    Wait until element is visible  css=body.read-mode  10
+    sleep  ${L_S}
+    Add clic  id=read_mode_icon
+    Click element  id=read_mode_icon
+    sleep  ${S_S}
+    Delete Cookie  dms_document_view
+    Go to  ${PLONE_URL}/${om_path}
+    ${approve} =  Set variable  css=#fieldset-versions td.iconified-approved a.iconified-action.editable
+    Wait until element is visible  ${approve}  10
+
+    ${note1}  Add pointy note  ${approve}
+    ...  On approuve le document en cliquant sur l'icône d'approbation  position=top  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  ${approve}
+    Remove element  id=${note1}
+    Click element  ${approve}
+    sleep  ${S_S}
+
+    ${main1}  Add main note  Le document est approuvé. C'est ensuite au signataire suivant de l'approuver. Quand toutes les approbations sont faites, le courrier passe à l'état "À la signature".  width=600
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    ${main1}  Add main note  Un signataire qui est son propre approbateur peut aussi approuver plusieurs courriers en une fois, via l'action par lot "Approuver" du tableau de bord.  width=600
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    Add end message
+
+Envoyer une session de signature
+# partie guide utilisation : Signature électronique, session de signature
+    [TAGS]  RUN15
+    Set Window Size  ${W_WIDTH}  ${W_HEIGHT}
+    ${om_path} =  Prepare outgoing mail to approve  Décision de voirie à signer électroniquement
+    Approve as  dirg  ${om_path}
+    Approve as  bourgmestre  ${om_path}
+    Enable autologin as  Manager
+    Set autologin username  dirg
+    Go to  ${PLONE_URL}/${om_path}
+    Wait until element is visible  css=span.state-title-draft  10
+    # start video
+    Run keyword if  '${RECORD}'=='1'  Pause
+    sleep  ${S_S}
+    ${main1}  Add title  Tutoriel vidéo iA.Docs : comment envoyer une session de signature électronique...
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    ${note1}  Add pointy note  css=div.viewlet_workflowstate
+    ...  Une fois toutes les approbations faites, le courrier est à l'état "À la signature"  position=left  color=blue  width=300
+    sleep  ${N_S}
+    Remove element  id=${note1}
+
+    ${note1}  Add pointy note  id=session-info
+    ...  Ses documents, en pdf, sont placés dans une session de signature  position=bottom  color=blue  width=300
+    sleep  ${L_S}
+    Remove element  id=${note1}
+
+    ${note1}  Add pointy note  id=portaltab-parapheo
+    ...  Les sessions sont gérées dans l'onglet "Paraphéo"  position=bottom  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  id=portaltab-parapheo
+    Remove element  id=${note1}
+    Click element  id=portaltab-parapheo
+    ${send} =  Set variable  css=img[onclick*="external-esign-session-create"]
+    Wait until element is visible  ${send}  10
+
+    ${main1}  Add main note  La liste montre les sessions, avec leur état, leurs signataires et leurs fichiers. Une session regroupe les documents qui ont les mêmes signataires.  width=600
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    ${note1}  Add pointy note  ${send}
+    ...  Ce bouton envoie la session vers l'outil de signature externe  position=left  color=blue  width=300
+    sleep  ${L_S}
+    Remove element  id=${note1}
+
+    ${main1}  Add main note  Chaque signataire reçoit alors un email avec un lien pour signer tous les documents de la session en une fois.  width=600
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    ${main1}  Add main note  Une fois la session signée, les documents signés reviennent dans les fiches, qui passent à l'état "Signé".  width=600
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    Add end message
+
+Créer une demande de signature
+# partie guide utilisation : Demande de signature
+    [TAGS]  RUN16
+    Set Window Size  ${W_WIDTH}  ${W_HEIGHT}
+    Enable autologin as  chef
+    Go to  ${PLONE_URL}/requests
+    Wait until element is visible  css=.faceted-table-results  10
+    # start video
+    Run keyword if  '${RECORD}'=='1'  Pause
+    sleep  ${S_S}
+    ${main1}  Add title  Tutoriel vidéo iA.Docs : comment créer une demande de signature...
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    ${main1}  Add main note  Une demande de signature permet de faire signer électroniquement des documents qui ne sont pas des courriers sortants : une convention, un rapport, etc.  width=600
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    ${note1}  Add pointy note  css=a[href*="++add++sign_request"]
+    ...  On crée une demande via l'icône à droite de "Demandes de signature"  position=right  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  css=a[href*="++add++sign_request"]
+    Remove element  id=${note1}
+    Go to  ${PLONE_URL}/requests/++add++sign_request
+    Wait until element is visible  name=form.widgets.IBasic.title  10
+
+    Input text  name=form.widgets.IBasic.title  Convention de partenariat avec l'ASBL Les Jardins
+    ${main1}  Add main note  On complète le titre, le service traitant et l'utilisateur assigné. Le service traitant donne la visibilité sur la demande.  width=600
+    sleep  ${L_S}
+    Remove element  id=${main1}
+
+    ${note1}  Add pointy note  id=fieldsetlegend-signing
+    ...  L'onglet "Signatures" contient les signataires et approbateurs, comme pour un courrier sortant. Ils sont complétés par des règles à la sauvegarde.  position=bottom  color=blue  width=400
+    sleep  ${L_S}
+    Remove element  id=${note1}
+
+    Add clic  id=form-buttons-save
+    Click button  id=form-buttons-save
+    Wait until element is visible  css=table.actionspanel-no-style-table .apButtonAction_annexes  10
+    ${sr_url} =  Get location
+
+    ${main1}  Add main note  La demande est créée, avec un numéro de référence interne.  width=500
+    sleep  ${N_S}
+    Remove element  id=${main1}
+
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonAction_annexes
+    ...  On ajoute les documents à signer comme annexes, par exemple avec le bouton "Annexes multiples"  position=bottom  color=blue  width=300
+    sleep  ${N_S}
+    Add clic  css=table.actionspanel-no-style-table .apButtonAction_annexes
+    Remove element  id=${note1}
+    Click element  css=table.actionspanel-no-style-table .apButtonAction_annexes
+    ${overlay} =  Set variable  xpath=//div[contains(@class, "overlay-ajax") and .//input[@name="file"]]
+    Wait until element is visible  ${overlay}  10
+    Choose File  name:file  ${CURDIR}/annexe.pdf
+    Choose File  name:file  ${CURDIR}/Document Kickoff.odt
+    sleep  ${N_S}
+    Add clic  id=uploadify-upload
+    Click button  id=uploadify-upload
+    # upload duration does not depend on the video pace
+    Sleep  5
+    Go to  ${sr_url}
+    Wait until page contains  Document Kickoff  20
+
+    ${note1}  Add pointy note  css=#fieldset-versions table
+    ...  Les documents à signer sont listés  position=left  color=blue  width=300
+    sleep  ${N_S}
+    Remove element  id=${note1}
+
+    ${note1}  Add pointy note  css=table.actionspanel-no-style-table .apButtonWF_propose_to_approve
+    ...  On met ensuite la demande à l'approbation. La suite (approbation, session de signature) est la même que pour un courrier sortant.  position=bottom  color=blue  width=400
+    sleep  ${L_S}
+    Remove element  id=${note1}
+
+    Add end message
 
 
 *** Keywords ***
+
+Prepare outgoing mail to approve
+    [Documentation]  Create (as encodeur) an outgoing mail to be approved by its signers (dirg then bourgmestre),
+    ...  with a generated document and e-signing, and propose it to approval (as chef). Returns the mail path.
+    [Arguments]  ${title}
+    Enable autologin as  encodeur
+    ${om_path} =  Add outgoing mail for signing  ${title}
+    ${UID} =  Path to uid  /${PLONE_SITE_ID}/${om_path}
+    Go to  ${PLONE_URL}/${om_path}/edit
+    Wait until element is visible  id=fieldsetlegend-signing  10
+    Click element  id=fieldsetlegend-signing
+    Unselect checkbox  id=form-widgets-ISigningBehavior-signers-0-widgets-approvings-0
+    Select checkbox  id=form-widgets-ISigningBehavior-signers-0-widgets-approvings-1
+    Unselect checkbox  id=form-widgets-ISigningBehavior-signers-1-widgets-approvings-0
+    Select checkbox  id=form-widgets-ISigningBehavior-signers-1-widgets-approvings-1
+    Select checkbox  id=form-widgets-ISigningBehavior-esign-0
+    Click button  id=form-buttons-save
+    Wait until element is visible  css=#viewlet-below-content-body table.actionspanel-no-style-table  10
+    ${TPL} =  Path to uid  /${PLONE_SITE_ID}/templates/om/main
+    Go to  ${PLONE_URL}/${om_path}/persistent-document-generation?template_uid=${TPL}&output_format=odt
+    Sleep  2
+    Fire transition  ${UID}  propose_to_n_plus_1
+    Enable autologin as  chef
+    Fire transition  ${UID}  propose_to_approve
+    [Return]  ${om_path}
+
+Approve as
+    [Documentation]  Approve the mail document as the given user
+    [Arguments]  ${userid}  ${om_path}
+    Enable autologin as  ${userid}
+    Go to  ${PLONE_URL}/${om_path}
+    Wait until element is visible  css=#fieldset-versions td.iconified-approved a.iconified-action.editable  10
+    Click element  css=#fieldset-versions td.iconified-approved a.iconified-action.editable
+    Sleep  1
+
+
+Collection locator
+    [Documentation]  Locator of a dashboard collection entry, from its path
+    [Arguments]  ${col_path}
+    ${locator} =  Evaluate  'css=li.' + '-'.join('${col_path}'.split('/')[-2:])
+    [Return]  ${locator}
 Suite Setup
     Open test browser
     Set Window Size  ${W_WIDTH}  ${W_HEIGHT}
