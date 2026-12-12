@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <metadata>
-  <version>3.1.8</version>
+  <version>3.1.9a</version>
   <dependencies>
     <dependency>profile-Products.PasswordStrength:default</dependency>
     <dependency>profile-collective.behavior.talcondition:default</dependency>

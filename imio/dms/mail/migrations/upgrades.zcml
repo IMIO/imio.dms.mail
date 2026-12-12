@@ -14,18 +14,18 @@
         profile="imio.dms.mail:default" /-->
 
     <genericsetup:upgradeStep
-        title="Go to imio.dms.mail 3.1.8"
+        title="Go to imio.dms.mail 3.1.9"
         description=""
         source="3.0"
-        destination="3.1.8"
+        destination="3.1.9"
         handler="imio.dms.mail.migrations.migrate_to_3_1.migrate"
         profile="imio.dms.mail:default" />
 
     <genericsetup:upgradeStep
-        title="Go to imio.dms.mail 3.1.8"
+        title="Go to imio.dms.mail 3.1.9"
         description=""
         source="3.1.7"
-        destination="3.1.8a"
+        destination="3.1.9a"
         handler="imio.dms.mail.migrations.migrate_to_3_1_8.migrate"
         profile="imio.dms.mail:default" />
 
