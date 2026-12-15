@@ -1,7 +1,7 @@
 Changelog
 =========
 
-3.1.9 (unreleased)
+3.1.9 (2026-12-15)
 ------------------
 
 - `utils.acroform_errors`: a mailed document is no more verified about his acroform tags.
