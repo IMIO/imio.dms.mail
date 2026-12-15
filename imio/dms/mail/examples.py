@@ -1171,7 +1171,8 @@ Limite de responsabilité: les informations contenues dans ce courrier électron
 
     # general
     api.portal.set_registry_record(
-        "imio.dms.mail.browser.settings.IImioDmsMailConfig.users_hidden_in_dashboard_filter", ["scanner"]
+        "imio.dms.mail.browser.settings.IImioDmsMailConfig.users_hidden_in_dashboard_filter",
+        ["scanner", "imio-support"],
     )
 
     # IImioDmsMailConfig2 settings

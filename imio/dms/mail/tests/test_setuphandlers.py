@@ -2,10 +2,12 @@
 from collective.eeafaceted.dashboard.interfaces import ICountableTab
 from eea.facetednavigation.subtypes.interfaces import IFacetedNavigable
 from imio.dms.mail.interfaces import IPersonnelDashboard
+from imio.dms.mail.setuphandlers import add_support_user
 from imio.dms.mail.setuphandlers import configure_collabora
 from imio.dms.mail.setuphandlers import list_templates
 from imio.dms.mail.testing import change_user
 from imio.dms.mail.testing import DMSMAIL_INTEGRATION_TESTING
+from imio.helpers.security import generate_password
 from plone import api
 
 import os
@@ -95,6 +97,34 @@ class TestSetuphandlers(unittest.TestCase):
                 del os.environ["PUBLIC_URL"]
             else:
                 os.environ["PUBLIC_URL"] = original
+
+    def test_add_support_user(self):
+        uid = "imio-support"
+        member = api.user.get(uid)
+        self.assertEqual(member.getProperty("fullname"), "iMio Support")
+        self.assertEqual(member.getProperty("email"), "support-docs@imio.be")
+        self.assertIn("Member", api.user.get_roles(username=uid))
+        self.assertIn("Reader", self.portal["templates"].get_local_roles_for_userid(uid))
+        api.user.delete(username=uid)
+        self.portal["templates"].manage_delLocalRoles([uid])
+        try:
+            # a refused password: no user, so no local role
+            os.environ["IMIO_SUPPORT_PASSWORD"] = "x"
+            add_support_user(self.portal)
+            self.assertIsNone(api.user.get(uid))
+            self.assertEqual(self.portal["templates"].get_local_roles_for_userid(uid), ())
+            # the password comes from the environment
+            password = generate_password()
+            os.environ["IMIO_SUPPORT_PASSWORD"] = password
+            add_support_user(self.portal)
+        finally:
+            del os.environ["IMIO_SUPPORT_PASSWORD"]
+        users = self.portal.acl_users.source_users
+        self.assertEqual(users.authenticateCredentials({"login": uid, "password": password}), (uid, uid))
+        self.assertEqual(self.portal["templates"].get_local_roles_for_userid(uid), ("Reader",))
+        # a second call keeps the user and its roles
+        add_support_user(self.portal)
+        self.assertEqual(self.portal["templates"].get_local_roles_for_userid(uid), ("Reader",))
 
     def ttest_addTemplates(self):
         self.assertIn("templates", self.portal)

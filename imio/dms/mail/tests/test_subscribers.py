@@ -1766,6 +1766,7 @@ class TestSubscribers(unittest.TestCase, ImioTestHelpers):
                 ("siteadmin", u"siteadmin"),
                 ("scanner", u"Scanner"),
                 ("agent1", u"Stef Agent"),
+                ("imio-support", u"iMio Support (Désactivé)"),
                 ("test-user", u"test-user (Désactivé)"),
             ],
         )
@@ -1788,6 +1789,7 @@ class TestSubscribers(unittest.TestCase, ImioTestHelpers):
                 ("siteadmin", u"siteadmin"),
                 ("scanner", u"Scanner"),
                 ("agent1", u"Stef Agent"),
+                ("imio-support", u"iMio Support (Désactivé)"),
                 ("test-user", u"test-user (Désactivé)"),
             ],
         )
@@ -1806,6 +1808,7 @@ class TestSubscribers(unittest.TestCase, ImioTestHelpers):
                 ("siteadmin", u"siteadmin"),
                 ("scanner", u"Scanner"),
                 ("agent", u"Fred Agent (Désactivé)"),
+                ("imio-support", u"iMio Support (Désactivé)"),
                 ("lecteur", u"Jef Lecteur (Désactivé)"),
                 ("agent1", u"Stef Agent (Désactivé)"),
                 ("test-user", u"test-user (Désactivé)"),

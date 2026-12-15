@@ -91,7 +91,7 @@ class TestExamples(unittest.TestCase):
         # checking users
         mt = getToolByName(self.portal, "portal_membership")
         users = [member for member in mt.listMembers() if member.getProperty("fullname").find(" ") >= 1]
-        self.assertEquals(len(users), 7)
+        self.assertEquals(len(users), 8)
 
     def test_configure_batch_import(self):
         registry = getUtility(IRegistry)

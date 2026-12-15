@@ -105,6 +105,7 @@ class TestVocabularies(unittest.TestCase, ImioTestHelpers):
                 ("siteadmin", u"siteadmin"),
                 ("scanner", u"Scanner"),
                 ("agent1", u"Stef Agent"),
+                ("imio-support", u"iMio Support (Désactivé)"),
                 ("test-user", u"test-user (Désactivé)"),
             ],
         )
@@ -127,6 +128,7 @@ class TestVocabularies(unittest.TestCase, ImioTestHelpers):
                 ("siteadmin", u"siteadmin"),
                 ("scanner", u"Scanner"),
                 ("agent1", u"Stef Agent"),
+                ("imio-support", u"iMio Support (Désactivé)"),
                 ("test-user", u"test-user (Désactivé)"),
             ],
         )
@@ -149,6 +151,7 @@ class TestVocabularies(unittest.TestCase, ImioTestHelpers):
                 ("scanner", u"Scanner"),
                 ("agent1", u"Stef Agent"),
                 ("test-user", u"test-user"),
+                ("imio-support", u"iMio Support (Désactivé)"),
             ],
         )
 
