@@ -4,7 +4,7 @@ from setuptools import find_packages
 from setuptools import setup
 
 
-version = "3.1.9"
+version = "3.1.10.dev0"
 
 long_description = (
     open("README.rst").read() + "\n" + "Contributors\n"
