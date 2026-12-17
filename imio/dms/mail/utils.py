@@ -17,7 +17,6 @@ from imio.dms.mail import AUC_RECORD
 from imio.dms.mail import CREATING_GROUP_SUFFIX
 from imio.dms.mail import MAIN_FOLDERS
 from imio.dms.mail import PERIODS
-from imio.dms.mail import PRODUCT_DIR
 from imio.dms.mail.interfaces import IIMDashboard
 from imio.dms.mail.interfaces import IPersonnelContact
 from imio.dms.mail.interfaces import IProtectedItem
@@ -66,7 +65,6 @@ import os
 
 
 cg_separator = " ___ "
-PREVIEW_DIR = os.path.join(PRODUCT_DIR, "base_images")
 
 # methods
 
