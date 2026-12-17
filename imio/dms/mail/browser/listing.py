@@ -3,8 +3,6 @@ from imio.helpers.content import uuidToObject
 from Products.CMFCore.utils import getToolByName
 from Products.Five import BrowserView
 
-import six
-
 
 class ListingView(BrowserView):
     """
@@ -39,7 +37,7 @@ class ListingView(BrowserView):
             start_date = DateTime().strftime("%Y%m%d")
         for brain in self.pc(kw):
             obj = brain.getObject()
-            if mail_type and six.ensure_str(obj.mail_type) != mail_type:
+            if mail_type and obj.mail_type != mail_type:
                 continue
             if obj.reception_date.strftime("%Y%m%d") < start_date:
                 continue

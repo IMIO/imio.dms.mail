@@ -40,6 +40,9 @@ Changelog
 - Added an uninstall profile: it removes the browser layer, registry records, bundles, icons, actions, configlet,
   catalog indexes, local vocabularies, sharing roles and dashboard portlet; content, types and workflows stay.
   [chris-adam]
+- Removed what only served Python 2 and Plone below 6.2: ``initialize()`` and ``five:registerPackage``, the
+  ``time.clock`` and old imio.helpers fallbacks, the commented Plone 4 solr search, ``six``.
+  [chris-adam]
 
 3.1.7 (unreleased)
 ------------------

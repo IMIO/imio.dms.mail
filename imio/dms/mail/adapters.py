@@ -105,7 +105,6 @@ from zope.schema.vocabulary import SimpleVocabulary
 
 import datetime
 import os
-import six
 import time
 import uuid
 
@@ -601,7 +600,7 @@ def get_full_title_index(obj):
     """Metadata of 'get_full_title' for IImioDmsIncomingMail. Stores title !"""
     # No acquisition pb because get_full_title isn't an attr
     if obj.title:
-        return six.ensure_str(obj.title)
+        return obj.title
     return common_marker
 
 

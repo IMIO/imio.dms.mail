@@ -43,6 +43,7 @@ from imio.dms.mail.utils import VariousUtilsMethods
 from imio.helpers.cache import invalidate_cachekey_volatile_for
 from imio.helpers.content import get_object
 from imio.helpers.test_helpers import ImioTestHelpers
+from io import StringIO
 from persistent.dict import PersistentDict
 from persistent.list import PersistentList
 from plone import api
@@ -53,7 +54,6 @@ from plone.registry import field as reg_field
 from plone.registry import Record
 from plone.registry.interfaces import IRegistry
 from Products.CMFPlone.utils import safe_unicode
-from six import StringIO
 from unittest.mock import patch
 from zope.annotation.interfaces import IAnnotations
 from zope.component import getUtility

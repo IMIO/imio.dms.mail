@@ -27,7 +27,6 @@ from zope.schema.vocabulary import SimpleTerm
 from zope.schema.vocabulary import SimpleVocabulary
 
 import logging
-import six
 
 
 logger = logging.getLogger("imio.dms.mail.wfadaptations")
@@ -88,7 +87,7 @@ class IMPreManagerValidation(WorkflowAdaptationBase):
         wf.states.addState(new_state_id)
         state = wf.states[new_state_id]
         state.setProperties(
-            title=six.ensure_str(parameters["state_title"]),
+            title=parameters["state_title"],
             description="",
             transitions=["back_to_creation", "propose_to_manager"],
         )
@@ -109,7 +108,7 @@ class IMPreManagerValidation(WorkflowAdaptationBase):
         # add transitions
         wf.transitions.addTransition(propose_tr_id)
         wf.transitions[propose_tr_id].setProperties(
-            title=six.ensure_str(parameters["forward_transition_title"]),
+            title=parameters["forward_transition_title"],
             new_state_id=new_state_id,
             trigger_type=1,
             script_name="",
@@ -122,7 +121,7 @@ class IMPreManagerValidation(WorkflowAdaptationBase):
         back_tr_id = "back_to_pre_manager"
         wf.transitions.addTransition(back_tr_id)
         wf.transitions[back_tr_id].setProperties(
-            title=six.ensure_str(parameters["backward_transition_title"]),
+            title=parameters["backward_transition_title"],
             new_state_id=new_state_id,
             trigger_type=1,
             script_name="",
@@ -340,7 +339,7 @@ class IMServiceValidation(WorkflowAdaptationBase):
             return False, "State {} already in workflow".format(new_state_id)
         wf.states.addState(new_state_id)
         state = wf.states[new_state_id]
-        state.setProperties(title=six.ensure_str(parameters["state_title"]), description="", transitions=transitions)
+        state.setProperties(title=parameters["state_title"], description="", transitions=transitions)
         # permissions
         perms = {
             "Access contents information": ("Editor", "Manager", "Reader", "Reviewer", "Site Administrator"),
@@ -358,7 +357,7 @@ class IMServiceValidation(WorkflowAdaptationBase):
         # add transitions
         wf.transitions.addTransition(propose_tr_id)
         wf.transitions[propose_tr_id].setProperties(
-            title=six.ensure_str(parameters["forward_transition_title"]),
+            title=parameters["forward_transition_title"],
             new_state_id=new_state_id,
             trigger_type=1,
             script_name="",
@@ -374,7 +373,7 @@ class IMServiceValidation(WorkflowAdaptationBase):
         back_tr_id = "back_to_{}".format(new_id)
         wf.transitions.addTransition(back_tr_id)
         wf.transitions[back_tr_id].setProperties(
-            title=six.ensure_str(parameters["backward_transition_title"]),
+            title=parameters["backward_transition_title"],
             new_state_id=new_state_id,
             trigger_type=1,
             script_name="",
@@ -660,7 +659,7 @@ class OMServiceValidation(WorkflowAdaptationBase):
         if val_set_tr_id not in new_state_transitions:
             new_state_transitions.append(val_set_tr_id)
         state.setProperties(
-            title=six.ensure_str(parameters["state_title"]), description="", transitions=new_state_transitions
+            title=parameters["state_title"], description="", transitions=new_state_transitions
         )
         # permissions
         perms = {
@@ -690,7 +689,7 @@ class OMServiceValidation(WorkflowAdaptationBase):
         # add N+ transitions
         wf.transitions.addTransition(propose_tr_id)
         wf.transitions[propose_tr_id].setProperties(
-            title=six.ensure_str(parameters["forward_transition_title"]),
+            title=parameters["forward_transition_title"],
             new_state_id=new_state_id,
             trigger_type=1,
             script_name="",
@@ -705,7 +704,7 @@ class OMServiceValidation(WorkflowAdaptationBase):
         )
         wf.transitions.addTransition(back_tr_id)
         wf.transitions[back_tr_id].setProperties(
-            title=six.ensure_str(parameters["backward_transition_title"]),
+            title=parameters["backward_transition_title"],
             new_state_id=new_state_id,
             trigger_type=1,
             script_name="",

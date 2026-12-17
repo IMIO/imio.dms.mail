@@ -36,6 +36,7 @@ setup(
     url="https://github.com/imio/imio.dms.mail",
     download_url="https://devpi.imio.be/root/imio/imio.dms.mail",
     license="GPL",
+    python_requires=">=3.11",
     packages=find_packages(exclude=["ez_setup"]),
     include_package_data=True,
     zip_safe=False,
@@ -80,7 +81,6 @@ setup(
         "plone.app.lockingbehavior",
         "plonetheme.imioapps",
         "Products.PluggableAuthService>=1.11.3",
-        "six",
         "z3c.unconfigure",
         # -*- Extra requirements: -*-
     ],

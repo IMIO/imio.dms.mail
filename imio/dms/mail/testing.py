@@ -14,6 +14,7 @@ from imio.dms.mail.utils import sub_create
 from imio.helpers.cache import get_cachekey_volatile
 from imio.helpers.cache import setup_ram_cache
 from imio.helpers.content import get_object
+from imio.helpers.ram import imio_global_cache
 from imio.helpers.workflow import do_transitions
 from imio.pyutils.system import runCommand
 from itertools import cycle
@@ -65,12 +66,6 @@ import inspect
 import logging
 import os
 import sys
-
-
-try:
-    from imio.helpers.ram import imio_global_cache
-except ImportError:
-    imio_global_cache = None
 
 
 ZAMQP_CONFIG = {

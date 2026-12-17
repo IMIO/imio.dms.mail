@@ -15,10 +15,6 @@ allow_module("imio.dms.mail.utils")
 _ = MessageFactory("imio.dms.mail")
 
 
-def initialize(context):
-    """Initializer called when used as a Zope 2 product."""
-
-
 dmsfile.DmsFile.__ac_local_roles_block__ = False
 dmsfile.DmsAppendixFile.__ac_local_roles_block__ = False
 

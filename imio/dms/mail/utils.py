@@ -63,7 +63,6 @@ from zope.schema.interfaces import IVocabularyFactory
 
 import logging
 import os
-import six
 
 
 cg_separator = " ___ "
@@ -733,15 +732,15 @@ class VariousUtilsMethods(UtilsMethods):
             values = []
             factory = getUtility(IVocabularyFactory, voc_name)
             for term in factory(self.context):
-                values.append("{}{}{}".format(six.ensure_str(term.title), cg_separator, term.value))
+                values.append("{}{}{}".format(term.title, cg_separator, term.value))
             return values
 
         ret = []  # noqa
-        ret.append(six.ensure_str(_("Creating groups : to be used in kofax index")))
+        ret.append(_("Creating groups : to be used in kofax index"))
         ret.append("")
         ret.append("\r\n".join(get_voc_values("imio.dms.mail.ActiveCreatingGroupVocabulary")))
         ret.append("")
-        ret.append(six.ensure_str(_("Treating groups : to be used in kofax index")))
+        ret.append(_("Treating groups : to be used in kofax index"))
         ret.append("")
         ret.append("\r\n".join(get_voc_values("collective.dms.basecontent.treating_groups")))
         return "\r\n".join(ret)
@@ -809,7 +808,7 @@ class VariousUtilsMethods(UtilsMethods):
             status = uid in activated and "a" or "na"
             if only_activated == "1" and status == "na":
                 continue
-            lst.append((uid, six.ensure_str(title), status))
+            lst.append((uid, title, status))
         # sorted(lst, key=itemgetter(1))
         if output != "csv":
             return lst
@@ -1106,7 +1105,7 @@ def create_period_folder(main_dir, dte, subfolder=""):
     if dte_str not in main_dir:
         with api.env.adopt_user(username="admin"):
             ISelectableConstrainTypes(main_dir).setConstrainTypesMode(0)
-            subfolder = api.content.create(main_dir, "Folder", dte_str, six.ensure_text(dte_str))
+            subfolder = api.content.create(main_dir, "Folder", dte_str, dte_str)
             ISelectableConstrainTypes(main_dir).setConstrainTypesMode(1)
             alsoProvides(subfolder, INextPrevNotNavigable)
             alsoProvides(subfolder, IHideFromBreadcrumbs)

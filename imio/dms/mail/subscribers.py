@@ -58,6 +58,8 @@ from imio.esign.utils import remove_files_from_session
 from imio.helpers.cache import invalidate_cachekey_volatile_for
 from imio.helpers.cache import setup_ram_cache
 from imio.helpers.content import uuidToObject
+from imio.helpers.ram import imio_global_cache
+from imio.helpers.ram import IMIORAMCache
 from imio.helpers.security import check_zope_admin
 from imio.helpers.security import get_environment
 from imio.helpers.security import get_zope_root
@@ -106,12 +108,6 @@ import os
 import transaction
 import zope.event
 
-
-try:
-    from imio.helpers.ram import imio_global_cache
-    from imio.helpers.ram import IMIORAMCache
-except ImportError:
-    imio_global_cache = None
 
 logger = logging.getLogger("imio.dms.mail: events")
 
@@ -1622,25 +1618,13 @@ def zope_ready(event):
     change = False
     if site:
         # Use our ramcache with patched storage
-        if imio_global_cache is not None:
-            if not isinstance(getUtility(IRAMCache), IMIORAMCache):
-                sml = getSiteManager(site)
-                sml.unregisterUtility(provided=IRAMCache)
-                sml.registerUtility(component=imio_global_cache, provided=IRAMCache)
-                logger.info("=> Ram cache is now {}".format(getUtility(IRAMCache)))
-                setup_ram_cache()
-                change = True
-        else:  # temporary
-            from zope.ramcache.ram import RAMCache
-
-            if not isinstance(getUtility(IRAMCache), RAMCache):
-                sml = getSiteManager(site)
-                sml.unregisterUtility(provided=IRAMCache)
-                from plone.memoize.ram import global_cache
-
-                sml.registerUtility(component=global_cache, provided=IRAMCache)
-                logger.info("=> Ram cache is now {}".format(getUtility(IRAMCache)))
-                change = True
+        if not isinstance(getUtility(IRAMCache), IMIORAMCache):
+            sml = getSiteManager(site)
+            sml.unregisterUtility(provided=IRAMCache)
+            sml.registerUtility(component=imio_global_cache, provided=IRAMCache)
+            logger.info("=> Ram cache is now {}".format(getUtility(IRAMCache)))
+            setup_ram_cache()
+            change = True
 
         # Store or refresh folders tree
         if os.getenv("INSTANCE_HOME", "").endswith("/instance1"):

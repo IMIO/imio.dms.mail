@@ -40,7 +40,6 @@ from zope.interface import implementer
 from zope.schema.fieldproperty import FieldProperty
 
 import copy
-import six
 
 
 # registry records holding the signing request auto-numbering configuration
@@ -123,8 +122,8 @@ class ImioDmsSignRequest(DmsDocument):
 
     def Title(self):
         if self.internal_reference_no is None:
-            return six.ensure_str(self.title)
-        return "%s - %s" % (six.ensure_str(self.internal_reference_no), six.ensure_str(self.title))
+            return self.title
+        return "%s - %s" % (self.internal_reference_no, self.title)
 
     def get_mainfiles(self):
         """A signing request only contains annexes, no main file."""
@@ -261,13 +260,11 @@ class SignRequestView(DmsDocumentView):
 
 def internalReferenceSignRequestDefaultValue(data):
     """Default value of internal_reference_no for a signing request."""
-    return six.ensure_text(
-        evaluateInternalReference(
-            data.context,
-            data.request,
-            SIGNREQUEST_NUMBER_RECORD,
-            SIGNREQUEST_TALEXPRESSION_RECORD,
-        )
+    return evaluateInternalReference(
+        data.context,
+        data.request,
+        SIGNREQUEST_NUMBER_RECORD,
+        SIGNREQUEST_TALEXPRESSION_RECORD,
     )
 
 

@@ -54,17 +54,11 @@ from Products.CMFPlone.controlpanel.browser.usergroups_groupsoverview import Gro
 from Products.CMFPlone.controlpanel.browser.usergroups_usersoverview import UsersOverviewControlPanel
 from Products.Five import BrowserView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
+from time import process_time as clock
 from zope.component import queryUtility
 from zope.interface.exceptions import Invalid
 
 import os
-import six
-
-
-try:
-    from time import process_time as clock
-except ImportError:  # Python 2
-    from time import clock
 
 
 class IMRenderCategoryView(RenderCategoryView):
@@ -244,8 +238,8 @@ class DocsImportFormSecondStep(ImportFormSecondStep):
                 raise Invalid("Error reading '{}': '{}'".format(csv_file, msg))
             errors = []
             for row in rows:
-                otgt = six.ensure_text(row["otgt"])
-                ntgt = six.ensure_text(row["ntgt"])
+                otgt = row["otgt"]
+                ntgt = row["ntgt"]
                 if otgt not in tgt:
                     if ntgt not in tgt:
                         errors.append("{}: new value '{}' not found".format(row["_ln"], ntgt))
