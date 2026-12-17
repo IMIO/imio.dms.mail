@@ -4,12 +4,13 @@ from imio.dms.mail.testing import change_user
 from imio.dms.mail.testing import DMSMAIL_INTEGRATION_TESTING
 from imio.helpers.content import get_object
 from plone.app.contentlisting.interfaces import IContentListingObject
+from zope.component import getMultiAdapter
 
 import unittest
 
 
 class TestTabularView(unittest.TestCase):
-    """TabularView is registered for plone.app.collection (AT) collections only."""
+    """TabularView is the tabular_view of the collections (plone.collection behavior)."""
 
     layer = DMSMAIL_INTEGRATION_TESTING
 
@@ -17,11 +18,11 @@ class TestTabularView(unittest.TestCase):
         self.portal = self.layer["portal"]
         change_user(self.portal)
         self.collection = self.portal["incoming-mail"]["mail-searches"]["all_mails"]
-        self.view = TabularView(self.collection, self.portal.REQUEST)
+        self.view = getMultiAdapter((self.collection, self.portal.REQUEST), name="tabular_view")
         self.pgof = self.portal["contacts"]["plonegroup-organization"]
         self.im1 = get_object(oid="courrier1", ptype="dmsincomingmail")
         self.brain = self.portal.portal_catalog(UID=self.im1.UID())[0]
-        self.item = IContentListingObject(self.brain)  # as given by context.results() in the template
+        self.item = IContentListingObject(self.brain)  # as given by view.batch() in the template
 
     def test_from_vocabulary(self):
         voc_name = "collective.dms.basecontent.treating_groups"
@@ -36,24 +37,29 @@ class TestTabularView(unittest.TestCase):
         )
 
     def test_render_field(self):
+        self.assertIsInstance(self.view, TabularView)
         self.assertEqual(
-            self.view.render_field(("Title", "Title"), self.item),
+            self.view.render_field("Title", self.item),
             '<a href="{}" class="state-created">E0001 - Courrier 1</a>'.format(self.im1.absolute_url()),
         )
-        self.assertEqual(self.view.render_field(("review_state", "State"), self.item), "En création")
-        self.assertEqual(self.view.render_field(("Creator", "Creator"), self.item), "<span>admin</span>")
-        self.assertEqual(self.view.render_field(("treating_groups", "Treating"), self.item), "Direction générale")
-        self.assertEqual(self.view.render_field(("recipient_groups", "Recipients"), self.item), "")
+        self.assertEqual(self.view.render_field("review_state", self.item), "En création")
+        self.assertEqual(self.view.render_field("Creator", self.item), "<span>admin</span>")
+        self.assertEqual(self.view.render_field("treating_groups", self.item), "Direction générale")
+        self.assertEqual(self.view.render_field("recipient_groups", self.item), "")
         self.assertEqual(
-            self.view.render_field(("CreationDate", "Created"), self.item),
-            "<span>{}</span>".format(self.view.plone.toLocalizedTime(self.brain.CreationDate, long_format=1)),
+            self.view.render_field("CreationDate", self.item),
+            "<span>{}</span>".format(self.view.toLocalizedTime(self.brain.CreationDate, long_format=1)),
         )
-        self.assertEqual(self.view.render_field(("mail_type", "Type"), self.item), "courrier")
+        self.assertEqual(self.view.render_field("mail_type", self.item), "courrier")
+        # the page renders each field cell with render_field, dashboard columns (select_row...) are empty
+        rendered = self.view()
+        self.assertIn('<table class="table table-striped"', rendered)
+        self.assertIn('<td class="text-nowrap" >En création</td>', rendered)
         # locked mail in the "created" search: lock icon (Bootstrap icon)
         created = [b.getObject() for b in self.portal.portal_catalog(id="searchfor_created")][0]
         view = TabularView(created, self.portal.REQUEST)
         self.im1.restrictedTraverse("lock-unlock")()
-        rendered = view.render_field(("Title", "Title"), self.item)
+        rendered = view.render_field("Title", self.item)
         self.assertTrue(rendered.startswith("<svg "))
         self.assertIn("bi-lock", rendered)
         self.assertTrue(

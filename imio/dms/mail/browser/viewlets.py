@@ -22,7 +22,7 @@ from imio.helpers.xhtml import object_link
 from imio.prettylink.interfaces import IPrettyLink
 from plone import api
 from plone.app.layout.viewlets import ViewletBase
-from plone.app.layout.viewlets.common import FooterViewlet
+from plone.app.portlets.browser.viewlets import FooterViewlet
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 from zc.relation.interfaces import ICatalog
 from zope.component import getUtility

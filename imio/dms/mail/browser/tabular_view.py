@@ -1,27 +1,21 @@
 from imio.dms.mail import _tr as _
 from plone import api
-from Products.Five import BrowserView
+from plone.app.contenttypes.browser.collection import CollectionView
 from zope.component import getMultiAdapter
 from zope.component import getUtility
 from zope.schema.interfaces import IVocabularyFactory
 
 
-class TabularView(BrowserView):
+class TabularView(CollectionView):
     """
-    View intended to render field content
+    Collection tabular view rendering each field with render_field
     """
 
-    def __init__(self, context, request):
-        super(BrowserView, self).__init__(context, request)
-        self.context = context
-        self.request = request
-        self.plone = getMultiAdapter((self.context, self.request), name="plone")
-        self.pas_member = getMultiAdapter((self.context, self.request), name="pas_member")
-        self.vocs = {
-            "treating_groups": "collective.dms.basecontent.treating_groups",
-            "recipient_groups": "collective.dms.basecontent.recipient_groups",
-            "assigned_group": "collective.task.AssignedGroups",
-        }
+    vocs = {
+        "treating_groups": "collective.dms.basecontent.treating_groups",
+        "recipient_groups": "collective.dms.basecontent.recipient_groups",
+        "assigned_group": "collective.task.AssignedGroups",
+    }
 
     def from_vocabulary(self, item, value, utility):
         factory = getUtility(IVocabularyFactory, utility)
@@ -34,12 +28,11 @@ class TabularView(BrowserView):
             # return '<ul><li>%s</li></ul>' % '</li><li>'.join(ret)
         return voc.getTerm(value).title
 
-    def render_field(self, field, item):
+    def render_field(self, field_name, item):
         """
         render field differently
         """
-        field_name = field[0]
-        value = getattr(item, field_name)
+        value = getattr(item, field_name, "")  # dashboard columns (select_row, actions...) aren't item attributes
         if hasattr(value, "__call__"):
             value = value()
         if not value:
@@ -69,6 +62,6 @@ class TabularView(BrowserView):
         elif field_name in ["treating_groups", "recipient_groups", "assigned_group"]:
             return self.from_vocabulary(item, value, self.vocs[field_name])
         elif field_name in ["ModificationDate", "CreationDate", "EffectiveDate", "ExpirationDate"]:
-            return "<span>%s</span>" % self.plone.toLocalizedTime(value, long_format=1)
+            return "<span>%s</span>" % self.toLocalizedTime(value, long_format=1)
         else:
             return value

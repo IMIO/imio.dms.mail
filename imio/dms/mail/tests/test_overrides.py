@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
 """Tests of the root overrides.py adapters."""
+from collective.contact.contactlist.browser.excelexport import ContactListDataSource
+from collective.contact.facetednav.browser.view import ContactsFacetedQueryHandler
 from collective.contact.plonegroup.config import get_registry_organizations
+from collective.excelexport.interfaces import IDataSource
 from collective.task.interfaces import ITaskContentMethods
 from datetime import datetime
 from imio.dms.mail.overrides import DmsTaskContentAdapter
 from imio.dms.mail.testing import DMSMAIL_INTEGRATION_TESTING
 from imio.dms.mail.testing import reset_dms_config
+from imio.dms.mail.tests.test_viewlets import get_viewlet
 from imio.dms.mail.utils import sub_create
 from imio.helpers.content import get_object
 from imio.helpers.test_helpers import ImioTestHelpers
@@ -13,6 +17,9 @@ from plone import api
 from plone.app.linkintegrity.exceptions import LinkIntegrityNotificationException
 from Products.statusmessages.interfaces import IStatusMessage
 from zExceptions import Redirect
+from zope.component import getMultiAdapter
+from zope.component import queryMultiAdapter
+from zope.interface.interfaces import ComponentLookupError
 
 import unittest
 
@@ -95,3 +102,29 @@ class TestDmsTaskContentAdapter(unittest.TestCase, ImioTestHelpers):
         # no more n+1 user in the service
         api.group.remove_user(groupname="{}_n_plus_1".format(org_uid), username="chef")
         self.assertFalse(adapted.can_do_transition("do_to_assign"))
+
+
+class TestOverridesZcml(unittest.TestCase, ImioTestHelpers):
+    """Registrations removed by overrides.zcml."""
+
+    layer = DMSMAIL_INTEGRATION_TESTING
+
+    def setUp(self):
+        self.portal = self.layer["portal"]
+        self.change_user("siteadmin")
+
+    def test_unconfigure(self):
+        portal = self.portal
+        # contact list excel export: viewlet and data source
+        clist = portal["contacts"]["contact-lists-folder"]["common"]["list-agents-swde"]
+        self.assertRaises(
+            ComponentLookupError,
+            get_viewlet,
+            clist,
+            "collective.contact.contactlist.excelexport",
+            "plone.abovecontentbody",
+        )  # get_viewlet marks the request with the browser layers
+        self.assertNotIsInstance(queryMultiAdapter((clist, portal.REQUEST), IDataSource), ContactListDataSource)
+        # contacts faceted query handler
+        view = getMultiAdapter((portal["contacts"]["orgs-searches"], portal.REQUEST), name="faceted_query")
+        self.assertNotIsInstance(view, ContactsFacetedQueryHandler)

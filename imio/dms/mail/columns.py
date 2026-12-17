@@ -94,12 +94,6 @@ class DueDateColumn(DateColumn):
     attrName = "due_date"
 
 
-class IMActionsColumn(ActionsColumn):
-    """IM dashboard. xss ok"""
-
-    params = {"showHistory": True, "showActions": True}
-
-
 class MailTypeColumn(VocabularyColumn):
     """IM dashboard. xss ok"""
 

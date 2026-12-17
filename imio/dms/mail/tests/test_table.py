@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
+from collective.contact.plonegroup.browser.tables import SubOrganizationsTable
 from collective.contact.plonegroup.config import get_registry_organizations
 from collective.dms.basecontent.browser.listing import CategorizedContent
 from collective.dms.basecontent.browser.listing import VersionsTable
 from collective.dms.mailcontent.dmsmail import internalReferenceOutgoingMailDefaultValue
 from collective.iconifiedcategory.utils import calculate_category_id
+from collective.task.browser.table import TasksTable
 from datetime import datetime
 from imio.dms.mail import PRODUCT_DIR
 from imio.dms.mail.adapters import SignRequestApprovalAdapter
@@ -12,6 +14,7 @@ from imio.dms.mail.browser.table import EnquirerColumn
 from imio.dms.mail.browser.table import IMVersionsTable
 from imio.dms.mail.browser.table import IMVersionsTitleColumn
 from imio.dms.mail.browser.table import OMVersionsTable
+from imio.dms.mail.browser.table import OrgaPrettyLinkWithAdditionalInfosColumn
 from imio.dms.mail.browser.table import SignRequestVersionsTable
 from imio.dms.mail.browser.views import ApprovalTableView
 from imio.dms.mail.Extensions.demo import activate_signing
@@ -28,6 +31,8 @@ from plone import api
 from plone.dexterity.utils import createContentInContainer
 from plone.namedfile.file import NamedBlobFile
 from z3c.relationfield.relation import RelationValue
+from z3c.table.interfaces import IColumn
+from zope.component import getMultiAdapter
 from zope.component import getUtility
 from zope.intid.interfaces import IIntIds
 
@@ -88,15 +93,30 @@ class TestTable(unittest.TestCase):
         group0 = get_registry_organizations()[0]
         imail = sub_create(self.portal["incoming-mail"], "dmsincomingmail", datetime.now(), "my-id")
         task = createContentInContainer(imail, "task", id="testid1", assigned_group=group0)
-        col = AssignedGroupColumn(self.portal, self.portal.REQUEST, None)
+        table = TasksTable(imail, self.portal.REQUEST)
+        col = getMultiAdapter((imail, self.portal.REQUEST, table), IColumn, name="AssignedGroupColumn")
+        self.assertIsInstance(col, AssignedGroupColumn)
         self.assertEqual(col.renderCell(task), "Direction générale")
 
     def test_EnquirerColumn(self):
         task = get_object(oid="courrier1", ptype="dmsincomingmail")["tache1"]
-        col = EnquirerColumn(self.portal, self.portal.REQUEST, None)
+        table = TasksTable(task.__parent__, self.portal.REQUEST)
+        col = getMultiAdapter((task.__parent__, self.portal.REQUEST, table), IColumn, name="EnquirerColumn")
+        self.assertIsInstance(col, EnquirerColumn)
         self.assertEqual(col.renderCell(task), "Direction générale")
         task.enquirer = None
         self.assertEqual(col.renderCell(task), "")
+
+    def test_OrgaPrettyLinkWithAdditionalInfosColumn(self):
+        pgof = self.portal["contacts"]["plonegroup-organization"]
+        table = SubOrganizationsTable(pgof, self.portal.REQUEST)
+        col = getMultiAdapter((pgof, self.portal.REQUEST, table), IColumn, name="Title")
+        self.assertIsInstance(col, OrgaPrettyLinkWithAdditionalInfosColumn)
+        brain = self.portal.portal_catalog(UID=pgof["direction-generale"].UID())[0]
+        rendered = col.renderCell(brain)
+        self.assertIn("Direction générale", rendered)
+        # no extra fields (id, UID, description)
+        self.assertNotIn(brain.UID, rendered.split("href=")[-1])
 
     def test_BaseVersionsTable(self):
         imail = get_object(oid="courrier1", ptype="dmsincomingmail")

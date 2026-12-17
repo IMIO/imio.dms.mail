@@ -31,6 +31,9 @@ Changelog
   [chris-adam]
 - Dropped support for Plone versions below 6.2.
   [chris-adam]
+- Rebased the overrides on the Plone 6.2 originals: rebuilt the tabular view, byline, global sections and footer,
+  dropped the identical ``actions`` column, ``content-core`` and breadcrumbs overrides.
+  [chris-adam]
 
 3.1.7 (unreleased)
 ------------------

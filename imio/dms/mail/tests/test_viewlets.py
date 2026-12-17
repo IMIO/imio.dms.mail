@@ -251,7 +251,7 @@ class TestImioFooterViewlet(unittest.TestCase):
         self.assertEqual(viewlet.version, "4.0.1")
         self.assertEqual(viewlet.dashversion, "4-0-1")
         rendered = viewlet.render()
-        self.assertIn('<div id="portal-footer">', rendered)
+        self.assertIn('id="portal-footer-signature"', rendered)
         self.assertIn(">4.0.1</a>", rendered)
         self.assertIn("version-4-0-1", rendered)
         api.portal.set_registry_record("imio.dms.mail.product_version", "")

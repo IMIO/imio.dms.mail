@@ -46,21 +46,14 @@ from logging import getLogger
 from plone import api
 from plone.app.contenttypes.interfaces import IFolder
 from plone.app.layout.viewlets.locking import LockInfoViewlet as PLLockInfoViewlet
-from plone.base.defaultpage import check_default_page_via_view
-from plone.base.navigationroot import get_navigation_root
 from plone.locking.browser.locking import LockingOperations as PLLockingOperations
 from Products.CMFCore.utils import getToolByName
-from Products.CMFPlone import utils
-from Products.CMFPlone.browser.navigation import get_view_url
-from Products.CMFPlone.browser.navigation import PhysicalNavigationBreadcrumbs as PlonePhysicalNavigationBreadcrumbs
 from Products.CMFPlone.browser.ploneview import Plone as PloneView
 from Products.CMFPlone.controlpanel.browser.usergroups import UsersGroupsControlPanelView
 from Products.CMFPlone.controlpanel.browser.usergroups_groupsoverview import GroupsOverviewControlPanel
 from Products.CMFPlone.controlpanel.browser.usergroups_usersoverview import UsersOverviewControlPanel
-from Products.CMFPlone.interfaces import IHideFromBreadcrumbs
 from Products.Five import BrowserView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
-from zope.component import getMultiAdapter
 from zope.component import queryUtility
 from zope.interface.exceptions import Invalid
 
@@ -114,17 +107,15 @@ class DocumentBylineViewlet(IHDocumentBylineViewlet):
     """
 
     def show(self):
-        current_layout = self.context.getLayout()
-        if current_layout in [
-            "facetednavigation_view",
-        ]:
+        if self.context.getLayout() == "facetednavigation_view":
             return False
-        return True
+        return super(DocumentBylineViewlet, self).show()
 
-    def creator(self):
+    def show_about(self):
+        """Hides the creators of incoming mails."""
         if self.context.portal_type in ("dmsincomingmail", "dmsincoming_email"):
-            return None
-        return super(DocumentBylineViewlet, self).creator()
+            return False
+        return super(DocumentBylineViewlet, self).show_about()
 
 
 class LockInfoViewlet(PLLockInfoViewlet):
@@ -175,45 +166,6 @@ class Plone(PloneView):
             if interface.providedBy(context):
                 return False
         return super(Plone, self).showToolbar()
-
-
-class PhysicalNavigationBreadcrumbs(PlonePhysicalNavigationBreadcrumbs):
-    """Corrected the item url after a hidden part, visible 2 levels deeper."""
-
-    def breadcrumbs(self):
-        context = aq_inner(self.context)
-        request = self.request
-        container = utils.parent(context)
-
-        name, item_url = get_view_url(context)
-
-        if container is None:
-            return (
-                {
-                    "absolute_url": item_url,
-                    "Title": utils.pretty_title_or_id(context, context),
-                },
-            )
-
-        view = getMultiAdapter((container, request), name="breadcrumbs_view")
-        base = tuple(view.breadcrumbs())
-
-        # Some things want to be hidden from the breadcrumbs
-        if IHideFromBreadcrumbs.providedBy(context):
-            return base
-
-        rootpath = get_navigation_root(context)
-        itempath = "/".join(context.getPhysicalPath())
-
-        # don't show default pages in breadcrumbs or pages above the navigation root
-        if not check_default_page_via_view(context, request) and not rootpath.startswith(itempath):
-            base += (
-                {
-                    "absolute_url": item_url,
-                    "Title": utils.pretty_title_or_id(context, context),
-                },
-            )
-        return base
 
 
 class IDMUtilsMethods(UtilsMethods):

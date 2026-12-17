@@ -2,9 +2,10 @@
                           icons nocall:context/@@iconresolver;"
    tal:condition="portal_tabs"
    i18n:domain="plone">
-   <p class="hiddenStructure" i18n:translate="heading_sections">Navigation</p>
 
-   <tal:comment replace="nothing">Plone 6 markup (nav-item, nav-link), the current tab is marked by pat-navigationmarker</tal:comment>
+   <tal:comment replace="nothing">plone.app.layout 6 sections.pt markup (nav-item, nav-link, navbar-toggler), the current tab is
+     marked by pat-navigationmarker. The tabs are looped here instead of view/render_globalnav: no catalog sub-tree and
+     the portaltab-id ids used by dmsmail.js are kept</tal:comment>
    <ul id="portal-globalnav" class="navbar-nav"
       tal:define="isAnon context/@@plone_portal_state/anonymous;">
       <tal:tabs tal:repeat="tab portal_tabs">
@@ -40,4 +41,11 @@
          </svg>
       </li>
    </ul>
+
+   <button class="navbar-toggler"
+           aria-label="Toggle navigation"
+           type="button"
+           i18n:attributes="aria-label label_toggle_navigation">
+      <span class="navbar-toggler-icon"></span>
+   </button>
 </tal:sections>

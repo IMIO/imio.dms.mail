@@ -11,6 +11,8 @@ from imio.dms.mail.browser.documentgenerator import DmsAddSubTemplateForm
 from imio.dms.mail.browser.documentgenerator import DmsEditConfigurablePodTemplate
 from imio.dms.mail.browser.documentgenerator import DmsEditSubTemplate
 from imio.dms.mail.browser.documentgenerator import DmsTemplatesListing
+from imio.dms.mail.browser.documentgenerator import DmsViewConfigurablePodTemplate
+from imio.dms.mail.browser.documentgenerator import DmsViewSubTemplate
 from imio.dms.mail.browser.documentgenerator import OutgoingMailLinksViewlet
 from imio.dms.mail.content.behaviors import ISigningBehavior
 from imio.dms.mail.interfaces import IImioDmsMailLayer
@@ -921,6 +923,17 @@ class TestDocumentGenerator(unittest.TestCase):
         self.assertIn("signing", self._form_groups(main.unrestrictedTraverse("@@edit")))
         api.portal.set_registry_record(rk_so, "rules")
 
+    def test_DmsViewConfigurablePodTemplate(self):
+        rk_so = "imio.dms.mail.browser.settings.IImioDmsMailConfig.omail_signers_origin"
+        alsoProvides(self.portal.REQUEST, IImioDmsMailLayer)
+        main = self.portal["templates"]["om"]["main"]
+        view = main.unrestrictedTraverse("@@view")
+        self.assertIsInstance(view, DmsViewConfigurablePodTemplate)
+        self.assertNotIn("signing", self._form_groups(view))
+        api.portal.set_registry_record(rk_so, "template_first")
+        self.assertIn("signing", self._form_groups(main.unrestrictedTraverse("@@view")))
+        api.portal.set_registry_record(rk_so, "rules")
+
     def test_DmsAddConfigurablePodTemplate(self):
         rk_so = "imio.dms.mail.browser.settings.IImioDmsMailConfig.omail_signers_origin"
         alsoProvides(self.portal.REQUEST, IImioDmsMailLayer)
@@ -942,6 +955,17 @@ class TestDocumentGenerator(unittest.TestCase):
         self.assertNotIn("signing", self._form_groups(form))
         api.portal.set_registry_record(rk_so, "template_first")
         self.assertIn("signing", self._form_groups(header.unrestrictedTraverse("@@edit")))
+        api.portal.set_registry_record(rk_so, "rules")
+
+    def test_DmsViewSubTemplate(self):
+        rk_so = "imio.dms.mail.browser.settings.IImioDmsMailConfig.omail_signers_origin"
+        alsoProvides(self.portal.REQUEST, IImioDmsMailLayer)
+        header = self.portal["templates"]["om"]["header"]
+        view = header.unrestrictedTraverse("@@view")
+        self.assertIsInstance(view, DmsViewSubTemplate)
+        self.assertNotIn("signing", self._form_groups(view))
+        api.portal.set_registry_record(rk_so, "template_first")
+        self.assertIn("signing", self._form_groups(header.unrestrictedTraverse("@@view")))
         api.portal.set_registry_record(rk_so, "rules")
 
     def test_DmsAddSubTemplate(self):

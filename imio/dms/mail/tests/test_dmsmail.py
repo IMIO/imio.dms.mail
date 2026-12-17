@@ -17,6 +17,7 @@ from imio.dms.mail.dmsmail import IMEdit
 from imio.dms.mail.dmsmail import IMView
 from imio.dms.mail.dmsmail import OMCustomAddForm
 from imio.dms.mail.dmsmail import OMEdit
+from imio.dms.mail.dmsmail import OMView
 from imio.dms.mail.dmsmail import recipients_filter_default
 from imio.dms.mail.testing import DMSMAIL_INTEGRATION_TESTING
 from imio.dms.mail.utils import sub_create
@@ -28,12 +29,17 @@ from plone.dexterity.utils import createContentInContainer
 from plone.formwidget.masterselect.widget import MasterSelectJSONValue
 from plone.namedfile.file import NamedBlobFile
 from unittest.mock import patch
+from z3c.form.interfaces import DISPLAY_MODE
+from z3c.form.interfaces import HIDDEN_MODE
 from z3c.relationfield.relation import RelationValue
 from zc.relation.interfaces import ICatalog
+from zope.component import getMultiAdapter
 from zope.component import getUtility
 from zope.interface import Invalid
 from zope.intid.interfaces import IIntIds
 from zope.lifecycleevent import modified
+from zope.security.management import endInteraction
+from zope.security.management import newInteraction
 
 import unittest
 
@@ -503,6 +509,21 @@ class TestDmsmail(unittest.TestCase, ImioTestHelpers):
         api.portal.set_registry_record(AUC_RECORD, "n_plus_1")
         view.updateWidgets()
         self.assertEqual(view.widgets["ITask.assigned_user"].field.description, "")
+
+    def test_OMView(self):
+        newInteraction()  # z3c.formwidget.query display widgets check the permission on the related objects
+        self.addCleanup(endInteraction)
+        omail = get_object(oid="reponse1", ptype="dmsoutgoingmail")
+        view = getMultiAdapter((omail, omail.REQUEST), name="view")
+        self.assertIsInstance(view, OMView)
+        # an empty original sender email is hidden
+        omail.orig_sender_email = None
+        view.update()  # can be called only once
+        self.assertEqual(view.widgets["orig_sender_email"].mode, HIDDEN_MODE)
+        omail.orig_sender_email = "agent@macommune.be"
+        view = getMultiAdapter((omail, omail.REQUEST), name="view")
+        view.update()
+        self.assertEqual(view.widgets["orig_sender_email"].mode, DISPLAY_MODE)
 
     def test_filter_dmsoutgoingmail_assigned_users(self):
         self.assertEqual(len(filter_dmsoutgoingmail_assigned_users(None)), 0)

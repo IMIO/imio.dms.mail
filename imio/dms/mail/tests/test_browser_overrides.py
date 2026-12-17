@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Test browser overrides."""
+from collective.eeafaceted.dashboard.browser.facetedcollectionportlet import Assignment
 from imio.dms.mail.browser.overrides import ClassificationJSONCollectionsCount
 from imio.dms.mail.browser.overrides import DocsGroupsOverviewControlPanel
 from imio.dms.mail.browser.overrides import DocsUsersOverviewControlPanel
@@ -8,17 +9,24 @@ from imio.dms.mail.browser.overrides import FacetedCollectionPortletRenderer
 from imio.dms.mail.browser.overrides import IMRenderCategoryView
 from imio.dms.mail.browser.overrides import LockInfoViewlet
 from imio.dms.mail.browser.overrides import LockingOperations
+from imio.dms.mail.browser.overrides import Plone
 from imio.dms.mail.testing import change_user
 from imio.dms.mail.testing import DMSMAIL_INTEGRATION_TESTING
+from imio.dms.mail.tests.test_viewlets import get_viewlet
 from imio.helpers.content import get_object
 from OFS.LockItem import LockItem
 from plone import api
 from plone.app.testing import login
 from plone.browserlayer.utils import registered_layers
+from plone.portlets.interfaces import IPortletManager
+from plone.portlets.interfaces import IPortletRenderer
 from Products.CMFPlone.utils import safe_unicode
+from Products.Five import BrowserView
 from zope.annotation import IAnnotations
 from zope.component import getMultiAdapter
+from zope.component import getUtility
 from zope.interface import alsoProvides
+from zope.interface.interfaces import ComponentLookupError
 
 import json
 import unittest
@@ -101,16 +109,20 @@ class TestDocumentBylineViewlet(unittest.TestCase):
         self.om1 = get_object(oid="reponse1", ptype="dmsoutgoingmail")
 
     def test_show(self):
-        viewlet = DocumentBylineViewlet(self.im1, self.portal.REQUEST, None, None)
+        viewlet = get_viewlet(self.im1, "imio.history.documentbyline", "plone.belowcontenttitle")
+        self.assertIsInstance(viewlet, DocumentBylineViewlet)
         self.assertTrue(viewlet.show())
-        viewlet = DocumentBylineViewlet(self.portal["incoming-mail"]["mail-searches"], self.portal.REQUEST, None, None)
-        self.assertFalse(viewlet.show())
+        msf = self.portal["incoming-mail"]["mail-searches"]
+        self.assertFalse(get_viewlet(msf, "imio.history.documentbyline", "plone.belowcontenttitle").show())
 
-    def test_creator(self):
-        viewlet = DocumentBylineViewlet(self.im1, self.portal.REQUEST, None, None)
-        self.assertIsNone(viewlet.creator())
-        viewlet = DocumentBylineViewlet(self.om1, self.portal.REQUEST, None, None)
-        self.assertEqual(viewlet.creator(), self.om1.Creator())
+    def test_show_about(self):
+        # no creators on incoming mails
+        viewlet = get_viewlet(self.im1, "imio.history.documentbyline", "plone.belowcontenttitle")
+        self.assertFalse(viewlet.show_about())
+        self.assertNotIn("label-by-author", viewlet.render())
+        viewlet = get_viewlet(self.om1, "imio.history.documentbyline", "plone.belowcontenttitle")
+        self.assertTrue(viewlet.show_about())
+        self.assertIn("label-by-author", viewlet.render())
 
 
 class TestLockInfoViewlet(unittest.TestCase):
@@ -126,7 +138,8 @@ class TestLockInfoViewlet(unittest.TestCase):
         # webdav lock, as set by zopeedit (not a plone.locking stealable lock)
         lock = LockItem(api.user.get_current().getUser())
         omf.wl_setLock(lock.getLockToken(), lock)
-        viewlet = LockInfoViewlet(omf, self.portal.REQUEST, None, None)
+        viewlet = get_viewlet(omf, "plone.lockinfo", "plone.abovecontent")
+        self.assertIsInstance(viewlet, LockInfoViewlet)
         # external editor enabled type: always stealable
         self.assertTrue(viewlet.lock_is_stealable())
         api.portal.set_registry_record("externaleditor.externaleditor_enabled_types", [])
@@ -161,8 +174,10 @@ class TestPloneView(unittest.TestCase):
         self.portal = self.layer["portal"]
 
     def test_showToolbar(self):
-        # content views and actions menu (Plone 4 editable border)
+        # content views and actions menu (Plone 4 editable border), even for an editor
+        change_user(self.portal)
         view = get_object(oid="courrier1", ptype="dmsincomingmail").unrestrictedTraverse("@@plone")
+        self.assertIsInstance(view, Plone)
         self.assertEqual(view.showToolbar(), False)
         view = self.portal["front-page"].unrestrictedTraverse("@@plone")
         self.assertEqual(view.showToolbar(), True)
@@ -248,6 +263,12 @@ class TestFacetedCollectionPortletRenderer(unittest.TestCase):
 
     def test__criteriaHolder(self):
         msf = self.portal["incoming-mail"]["mail-searches"]
+        request = self.portal.REQUEST
+        for layer in registered_layers():
+            alsoProvides(request, layer)
+        manager = getUtility(IPortletManager, name="plone.leftcolumn")
+        renderer = getMultiAdapter((msf, request, BrowserView(msf, request), manager, Assignment()), IPortletRenderer)
+        self.assertIsInstance(renderer, FacetedCollectionPortletRenderer)
         renderer = FacetedCollectionPortletRenderer(msf, self.portal.REQUEST, None, None, None)
         self.assertEqual(renderer._criteriaHolder, msf)
         im1 = get_object(oid="courrier1", ptype="dmsincomingmail")
@@ -266,8 +287,29 @@ class TestClassificationJSONCollectionsCount(unittest.TestCase):
         change_user(self.portal)
 
     def test_get_context(self):
+        request = self.portal.REQUEST
+        for layer in registered_layers():
+            alsoProvides(request, layer)
+        cf = self.portal.portal_catalog(portal_type="ClassificationFolder")[0].getObject()
+        view = getMultiAdapter((cf, request), name="json_collections_count")
+        self.assertIsInstance(view, ClassificationJSONCollectionsCount)
+        self.assertEqual(view.get_context(cf), self.portal["folders"])
         view = ClassificationJSONCollectionsCount(self.portal["folders"], self.portal.REQUEST)
         self.assertEqual(view.get_context(self.portal["folders"]), self.portal["folders"])
         self.assertEqual(view.get_context(self.portal["front-page"]), self.portal)
         res = json.loads(view())
         self.assertIn("countByCollection", res)
+
+
+class TestOverridesZcml(unittest.TestCase):
+    """Registrations removed by browser/overrides.zcml."""
+
+    layer = DMSMAIL_INTEGRATION_TESTING
+
+    def test_unconfigure(self):
+        portal = self.layer["portal"]
+        change_user(portal)
+        im1 = get_object(oid="courrier1", ptype="dmsincomingmail")
+        self.assertRaises(
+            ComponentLookupError, get_viewlet, im1, "iconifiedcategory.childs", "plone.belowcontentbody"
+        )
