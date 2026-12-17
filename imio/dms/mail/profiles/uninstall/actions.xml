@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- Only the actions of this package: the changed dependency actions (visibility, available_expr, batchimport
+     moved to object_portlet, user/mystuff removed) are kept. -->
+<object name="portal_actions" meta_type="Plone Actions Tool">
+  <object name="object_portlet" meta_type="CMF Action Category">
+    <object name="im-listing" remove="True" />
+  </object>
+  <object name="object_buttons" meta_type="CMF Action Category">
+    <object name="rename_title" remove="True" />
+    <object name="mailing" remove="True" />
+  </object>
+  <object name="user" meta_type="CMF Action Category">
+    <object name="videos" remove="True" />
+    <object name="documentation" remove="True" />
+  </object>
+</object>

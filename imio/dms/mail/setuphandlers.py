@@ -3144,6 +3144,7 @@ class HiddenProfiles(object):
         """Hide uninstall profile from site-creation and quickinstaller."""
         return [
             "imio.dms.mail:singles",
+            "imio.dms.mail:uninstall",
         ]
 
 
@@ -3204,3 +3205,13 @@ def clean_examples_step(context):
         return
     site = context.getSite()
     clean_examples(site)
+
+
+def uninstall(context):
+    """Removes the list items the default profile added to Plone records."""
+    for name, values in (
+        ("plone.types_use_view_action_in_listings", ("dmsmainfile", "dmsommainfile", "dmsappendixfile")),
+        ("plone.displayed_types", ("ClassificationFolders",)),
+    ):
+        current = api.portal.get_registry_record(name)
+        api.portal.set_registry_record(name, type(current)(v for v in current if v not in values))

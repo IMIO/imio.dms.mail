@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!-- plone.belowcontenttitle.documentbyline stays hidden (imio.history byline), plone.footer stays shown, the viewlet
+     order is kept. -->
+<object>
+  <hidden manager="plone.belowcontent" skinname="*">
+    <viewlet name="plone.belowcontenttitle.keywords" remove="True" />
+  </hidden>
+</object>

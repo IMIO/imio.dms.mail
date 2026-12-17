@@ -2,7 +2,9 @@
 from collective.contact.plonegroup.config import get_registry_organizations
 from collective.eeafaceted.dashboard.interfaces import ICountableTab
 from eea.facetednavigation.subtypes.interfaces import IFacetedNavigable
+from imio.dms.mail import AUC_RECORD
 from imio.dms.mail import PRODUCT_DIR
+from imio.dms.mail.interfaces import IImioDmsMailLayer
 from imio.dms.mail.interfaces import IPersonnelDashboard
 from imio.dms.mail.setuphandlers import add_transforms
 from imio.dms.mail.setuphandlers import HiddenProfiles
@@ -10,10 +12,19 @@ from imio.dms.mail.setuphandlers import list_templates
 from imio.dms.mail.testing import change_user
 from imio.dms.mail.testing import DMSMAIL_INTEGRATION_TESTING
 from plone import api
+from plone.app.portlets.interfaces import IPortletAssignmentMapping
 from plone.app.testing import login
 from plone.app.testing import SITE_OWNER_NAME
+from plone.app.viewletmanager.interfaces import IViewletSettingsStorage
+from plone.app.workflow.interfaces import ISharingPageRole
 from plone.base.interfaces.constrains import ISelectableConstrainTypes
+from plone.base.utils import get_installer
+from plone.browserlayer.utils import registered_layers
+from plone.portlets.interfaces import IPortletManager
 from Products.CMFPlone.utils import safe_unicode
+from zope.component import getMultiAdapter
+from zope.component import getUtility
+from zope.schema.interfaces import IVocabularyFactory
 
 import unittest
 
@@ -150,7 +161,72 @@ class TestSetuphandlers(unittest.TestCase):
         self.assertEqual(transitions["close"].actbox_icon, "%(portal_url)s/@@iconresolver/imio.dms.mail-im_close")
 
     def test_HiddenProfiles(self):
-        self.assertListEqual(HiddenProfiles().getNonInstallableProfiles(), ["imio.dms.mail:singles"])
+        self.assertListEqual(
+            HiddenProfiles().getNonInstallableProfiles(), ["imio.dms.mail:singles", "imio.dms.mail:uninstall"]
+        )
+
+    def test_uninstall(self):
+        login(self.portal.aq_parent, SITE_OWNER_NAME)
+        installer = get_installer(self.portal, self.layer["request"])
+        records = (
+            AUC_RECORD,
+            "imio.dms.mail.dv_clean_days",
+            "collective.dms.mailcontent.browser.settings.IDmsMailConfig.signrequest_number",
+            "plone.app.querystring.field.approvings.title",
+            "plone.app.querystring.field.labels.title",
+            "plone.bundles/imio-dms-mail.csscompilation",
+            "plone.bundles/imio-dms-mail-archives.csscompilation",
+            "plone.icon.contenttype/dmsincoming_email",
+            "plone.icon.imio.dms.mail-im_close",
+        )
+        registry = api.portal.get_tool("portal_registry")
+        for record in records:
+            self.assertIn(record, registry.records)
+        catalog = api.portal.get_tool("portal_catalog")
+        sm = self.portal.getSiteManager()
+        self.assertTrue(installer.uninstall_product("imio.dms.mail"))
+        self.assertFalse(installer.is_product_installed("imio.dms.mail"))
+        # browser layer, registry
+        self.assertNotIn(IImioDmsMailLayer, registered_layers())
+        for record in records:
+            self.assertNotIn(record, registry.records)
+        self.assertIn("plone.icon.contenttype/dmsincomingmail", registry.records)  # collective.dms.mailcontent one
+        mc_prefix = "collective.dms.mailcontent.browser.settings.IDmsMailConfig."
+        self.assertIn(mc_prefix + "incomingmail_number", registry.records)
+        self.assertNotIn("dmsommainfile", api.portal.get_registry_record("plone.types_use_view_action_in_listings"))
+        self.assertNotIn("ClassificationFolders", api.portal.get_registry_record("plone.displayed_types"))
+        # actions, configlet
+        actions = api.portal.get_tool("portal_actions")
+        self.assertNotIn("im-listing", actions.object_portlet)
+        for name in ("rename_title", "mailing"):
+            self.assertNotIn(name, actions.object_buttons)
+        for name in ("videos", "documentation"):
+            self.assertNotIn(name, actions.user)
+        self.assertNotIn(
+            "imiodmsmail.settings", [a.id for a in api.portal.get_tool("portal_controlpanel").listActions()]
+        )
+        # catalog
+        for name in ("approvings", "organization_type", "mail_type", "mail_date", "in_out_date", "state_group",
+                     "markers", "labels", "usages"):
+            self.assertNotIn(name, catalog.indexes())
+        for name in ("mail_type", "in_out_date", "markers"):
+            self.assertNotIn(name, catalog.schema())
+        # local vocabularies, sharing roles, portlet, viewlets
+        for name in ("collective.dms.basecontent.treating_groups", "collective.dms.basecontent.recipient_groups",
+                     "collective.task.AssignedGroups", "collective.task.Enquirer", "plone.app.vocabularies.Actions"):
+            self.assertIsNone(sm._utility_registrations.get((IVocabularyFactory, name)), name)
+        for name in ("Base Field Writer", "DmsFile Contributor", "Treating Group Writer"):
+            self.assertIsNone(sm.queryUtility(ISharingPageRole, name=name), name)
+        manager = getUtility(IPortletManager, name="plone.leftcolumn")
+        self.assertNotIn("portlet_dashboard", getMultiAdapter((self.portal, manager), IPortletAssignmentMapping))
+        storage = getUtility(IViewletSettingsStorage)
+        self.assertNotIn("plone.belowcontenttitle.keywords", storage.getHidden("plone.belowcontent", "*"))
+        # kept: content types, workflows and content
+        self.assertIn("dmsincoming_email", api.portal.get_tool("portal_types"))
+        self.assertEqual(
+            api.portal.get_tool("portal_workflow").getChainForPortalType("dmsincomingmail"), ("incomingmail_workflow",)
+        )
+        self.assertIn("incoming-mail", self.portal)
 
     def ttest_addTemplates(self):
         self.assertIn("templates", self.portal)

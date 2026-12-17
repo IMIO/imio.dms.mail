@@ -37,6 +37,9 @@ Changelog
 - Replaced the image icons with ``@@iconresolver`` icons: Bootstrap icons, or ``plone.icon.contenttype/*`` and
   ``plone.icon.imio.dms.mail-*`` records (type, transition, mail title and button icons); unused images removed.
   [chris-adam]
+- Added an uninstall profile: it removes the browser layer, registry records, bundles, icons, actions, configlet,
+  catalog indexes, local vocabularies, sharing roles and dashboard portlet; content, types and workflows stay.
+  [chris-adam]
 
 3.1.7 (unreleased)
 ------------------

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<componentregistry>
+  <utilities>
+    <utility interface="zope.schema.interfaces.IVocabularyFactory" name="collective.dms.basecontent.treating_groups"
+             remove="True" />
+    <utility interface="zope.schema.interfaces.IVocabularyFactory" name="collective.dms.basecontent.recipient_groups"
+             remove="True" />
+    <utility interface="zope.schema.interfaces.IVocabularyFactory" name="collective.task.AssignedGroups" remove="True" />
+    <utility interface="zope.schema.interfaces.IVocabularyFactory" name="collective.task.Enquirer" remove="True" />
+    <utility interface="zope.schema.interfaces.IVocabularyFactory" name="plone.app.vocabularies.Actions" remove="True" />
+  </utilities>
+</componentregistry>

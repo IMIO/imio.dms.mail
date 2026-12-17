@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<object name="portal_catalog">
+  <index name="approvings" remove="True" />
+  <index name="organization_type" remove="True" />
+  <index name="mail_type" remove="True" />
+  <index name="mail_date" remove="True" />
+  <index name="in_out_date" remove="True" />
+  <index name="state_group" remove="True" />
+  <index name="markers" remove="True" />
+  <index name="labels" remove="True" />
+  <index name="usages" remove="True" />
+  <column value="mail_type" remove="True" />
+  <column value="in_out_date" remove="True" />
+  <column value="markers" remove="True" />
+</object>

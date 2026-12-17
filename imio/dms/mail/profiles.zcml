@@ -14,6 +14,15 @@
       />
 
     <genericsetup:registerProfile
+        name="uninstall"
+        title="imio.dms.mail (uninstall)"
+        directory="profiles/uninstall"
+        description="Uninstalls the imio.dms.mail package"
+        provides="Products.GenericSetup.interfaces.EXTENSION"
+        post_handler=".setuphandlers.uninstall"
+      />
+
+    <genericsetup:registerProfile
         name="examples"
         title="imio.dms.mail test examples"
         directory="profiles/examples"

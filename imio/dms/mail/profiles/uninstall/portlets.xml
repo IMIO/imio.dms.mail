@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- The navigation, news and events portlets the default profile removed are not added back. -->
+<portlets>
+  <assignment remove="True" name="portlet_dashboard" category="context" key="/" manager="plone.leftcolumn"
+              type="FacetedCollectionPortlet" />
+</portlets>

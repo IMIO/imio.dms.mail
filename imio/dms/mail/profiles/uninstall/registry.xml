@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plone.types_use_view_action_in_listings and plone.displayed_types are cleaned by the uninstall handler.
+     The contenttype/dmsincomingmail and dmsoutgoingmail icons belong to collective.dms.mailcontent: kept. -->
+<registry>
+  <records interface="imio.dms.mail.browser.settings.IImioDmsMailConfig" remove="True" />
+  <records interface="imio.dms.mail.browser.settings.IImioDmsMailConfig2" prefix="imio.dms.mail" remove="True" />
+  <!-- the signing request numbering added to the collective.dms.mailcontent settings -->
+  <record name="collective.dms.mailcontent.browser.settings.IDmsMailConfig.signrequest_number" remove="True" />
+  <record name="collective.dms.mailcontent.browser.settings.IDmsMailConfig.signrequest_talexpression" remove="True" />
+  <records interface="plone.app.querystring.interfaces.IQueryField" prefix="plone.app.querystring.field.approvings"
+           remove="True" />
+  <records interface="plone.app.querystring.interfaces.IQueryField" prefix="plone.app.querystring.field.enabled"
+           remove="True" />
+  <records interface="plone.app.querystring.interfaces.IQueryField" prefix="plone.app.querystring.field.labels"
+           remove="True" />
+  <records interface="plone.app.querystring.interfaces.IQueryField" prefix="plone.app.querystring.field.organization_type"
+           remove="True" />
+  <records interface="plone.app.querystring.interfaces.IQueryField" prefix="plone.app.querystring.field.sender_index"
+           remove="True" />
+  <records interface="plone.base.interfaces.IBundleRegistry" prefix="plone.bundles/imio-dms-mail-jscookie" remove="True" />
+  <records interface="plone.base.interfaces.IBundleRegistry" prefix="plone.bundles/imio-dms-mail" remove="True" />
+  <records interface="plone.base.interfaces.IBundleRegistry" prefix="plone.bundles/imio-dms-mail-outgoingmail" remove="True" />
+  <records interface="plone.base.interfaces.IBundleRegistry" prefix="plone.bundles/imio-dms-mail-archives" remove="True" />
+  <record name="plone.icon.contenttype/dmsincoming_email" remove="True" />
+  <record name="plone.icon.contenttype/dmsoutgoing_email" remove="True" />
+  <record name="plone.icon.contenttype/dmsommainfile" remove="True" />
+  <record name="plone.icon.contenttype/sign_request" remove="True" />
+  <record name="plone.icon.imio.dms.mail-wf_back" remove="True" />
+  <record name="plone.icon.imio.dms.mail-wf_again" remove="True" />
+  <record name="plone.icon.imio.dms.mail-remark" remove="True" />
+  <record name="plone.icon.imio.dms.mail-replied" remove="True" />
+  <record name="plone.icon.imio.dms.mail-send_email" remove="True" />
+  <record name="plone.icon.imio.dms.mail-send_email_ok" remove="True" />
+  <record name="plone.icon.imio.dms.mail-wemail" remove="True" />
+  <record name="plone.icon.imio.dms.mail-wemail_ok" remove="True" />
+  <record name="plone.icon.imio.dms.mail-im_back_to_agent" remove="True" />
+  <record name="plone.icon.imio.dms.mail-im_back_to_creation" remove="True" />
+  <record name="plone.icon.imio.dms.mail-im_back_to_manager" remove="True" />
+  <record name="plone.icon.imio.dms.mail-im_back_to_n_plus" remove="True" />
+  <record name="plone.icon.imio.dms.mail-im_back_to_pre_manager" remove="True" />
+  <record name="plone.icon.imio.dms.mail-im_back_to_treatment" remove="True" />
+  <record name="plone.icon.imio.dms.mail-im_close" remove="True" />
+  <record name="plone.icon.imio.dms.mail-im_propose_to_agent" remove="True" />
+  <record name="plone.icon.imio.dms.mail-im_propose_to_manager" remove="True" />
+  <record name="plone.icon.imio.dms.mail-im_propose_to_n_plus" remove="True" />
+  <record name="plone.icon.imio.dms.mail-im_propose_to_pre_manager" remove="True" />
+  <record name="plone.icon.imio.dms.mail-im_treat" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_back_to_approve" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_back_to_be_signed" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_back_to_creation" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_back_to_n_plus" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_back_to_print" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_back_to_scanned" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_back_to_signed" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_back_to_validated" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_mark_as_sent" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_mark_as_signed" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_propose_to_approve" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_propose_to_be_signed" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_propose_to_n_plus" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_set_scanned" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_set_to_print" remove="True" />
+  <record name="plone.icon.imio.dms.mail-om_set_validated" remove="True" />
+</registry>

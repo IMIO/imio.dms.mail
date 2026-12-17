@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- The roles stay in rolemap: the local roles of the kept content still use them. -->
+<sharing>
+  <role id="Base Field Writer" remove="True" />
+  <role id="DmsFile Contributor" remove="True" />
+  <role id="Treating Group Writer" remove="True" />
+</sharing>
