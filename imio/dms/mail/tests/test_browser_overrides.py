@@ -315,6 +315,4 @@ class TestOverridesZcml(unittest.TestCase):
         portal = self.layer["portal"]
         change_user(portal)
         im1 = get_object(oid="courrier1", ptype="dmsincomingmail")
-        self.assertRaises(
-            ComponentLookupError, get_viewlet, im1, "iconifiedcategory.childs", "plone.belowcontentbody"
-        )
+        self.assertRaises(ComponentLookupError, get_viewlet, im1, "iconifiedcategory.childs", "plone.belowcontentbody")

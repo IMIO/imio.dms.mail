@@ -206,14 +206,28 @@ class TestSetuphandlers(unittest.TestCase):
             "imiodmsmail.settings", [a.id for a in api.portal.get_tool("portal_controlpanel").listActions()]
         )
         # catalog
-        for name in ("approvings", "organization_type", "mail_type", "mail_date", "in_out_date", "state_group",
-                     "markers", "labels", "usages"):
+        for name in (
+            "approvings",
+            "organization_type",
+            "mail_type",
+            "mail_date",
+            "in_out_date",
+            "state_group",
+            "markers",
+            "labels",
+            "usages",
+        ):
             self.assertNotIn(name, catalog.indexes())
         for name in ("mail_type", "in_out_date", "markers"):
             self.assertNotIn(name, catalog.schema())
         # local vocabularies, sharing roles, portlet, viewlets
-        for name in ("collective.dms.basecontent.treating_groups", "collective.dms.basecontent.recipient_groups",
-                     "collective.task.AssignedGroups", "collective.task.Enquirer", "plone.app.vocabularies.Actions"):
+        for name in (
+            "collective.dms.basecontent.treating_groups",
+            "collective.dms.basecontent.recipient_groups",
+            "collective.task.AssignedGroups",
+            "collective.task.Enquirer",
+            "plone.app.vocabularies.Actions",
+        ):
             self.assertIsNone(sm._utility_registrations.get((IVocabularyFactory, name)), name)
         for name in ("Base Field Writer", "DmsFile Contributor", "Treating Group Writer"):
             self.assertIsNone(sm.queryUtility(ISharingPageRole, name=name), name)

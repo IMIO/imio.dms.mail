@@ -658,9 +658,7 @@ class OMServiceValidation(WorkflowAdaptationBase):
         new_state_transitions = list(transitions)
         if val_set_tr_id not in new_state_transitions:
             new_state_transitions.append(val_set_tr_id)
-        state.setProperties(
-            title=parameters["state_title"], description="", transitions=new_state_transitions
-        )
+        state.setProperties(title=parameters["state_title"], description="", transitions=new_state_transitions)
         # permissions
         perms = {
             "Access contents information": ("Editor", "Manager", "Owner", "Reader", "Reviewer", "Site Administrator"),
