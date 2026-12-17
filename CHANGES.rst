@@ -43,6 +43,8 @@ Changelog
 - Removed what only served Python 2 and Plone below 6.2: ``initialize()`` and ``five:registerPackage``, the
   ``time.clock`` and old imio.helpers fallbacks, the commented Plone 4 solr search, ``six``.
   [chris-adam]
+- Profile version 4.0.0; removed what only the dropped migrations used (``imio.migrator``, ``IPersonnelFolder``).
+  [chris-adam]
 
 3.1.7 (unreleased)
 ------------------

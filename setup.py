@@ -75,7 +75,6 @@ setup(
         "imio.esign>=1.0.2",
         "imio.fpaudit",
         "imio.helpers[pdf]",
-        "imio.migrator",
         "natsort",
         "plone.app.dexterity",
         "plone.app.lockingbehavior",

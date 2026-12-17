@@ -2713,10 +2713,6 @@ def refreshCatalog(context):
     site.portal_catalog.refreshCatalog()
 
 
-def setupFacetedContacts(portal):
-    """Setup facetednav for contacts. Was used in old migration"""
-
-
 def configure_actions_panel(portal):
     """
     Configure actions panel registry

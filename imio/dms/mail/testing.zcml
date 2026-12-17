@@ -21,7 +21,6 @@
    <include package="collective.js.tooltipster"/>
    <include package="collective.wfadaptations"/>
    <include package="imio.helpers"/>
-   <include package="imio.migrator"/>
 
    <include package="Products.CMFPlone"/>
    <include package="plone.app.event"/>
