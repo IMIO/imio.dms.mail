@@ -294,61 +294,61 @@
   </permission-map>
  </state>
  <transition transition_id="back_to_agent" title="om_back_to_agent" new_state="created" trigger="USER" before_script="" after_script="" i18n:attributes="title">
-  <action url="" category="workflow" icon="%(portal_url)s/++resource++imio.dms.mail/om_back_to_creation.png" i18n:translate="">om_back_to_agent</action>
+  <action url="" category="workflow" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_back_to_creation" i18n:translate="">om_back_to_agent</action>
   <guard>
    <guard-role>Batch importer</guard-role>
   </guard>
  </transition>
  <transition transition_id="back_to_be_signed" title="om_back_to_be_signed" new_state="to_be_signed" trigger="USER" before_script="" after_script="" i18n:attributes="title">
-  <action url="" category="workflow" icon="%(portal_url)s/++resource++imio.dms.mail/om_back_to_be_signed.png" i18n:translate="">om_back_to_be_signed</action>
+  <action url="" category="workflow" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_back_to_be_signed" i18n:translate="">om_back_to_be_signed</action>
   <guard>
    <guard-permission>Review portal content</guard-permission>
    <guard-expression>python:object.wf_conditions().can_be_signed()</guard-expression>
   </guard>
  </transition>
  <transition transition_id="back_to_creation" title="om_back_to_creation" new_state="created" trigger="USER" before_script="" after_script="" i18n:attributes="title">
-  <action url="" category="workflow" icon="%(portal_url)s/++resource++imio.dms.mail/om_back_to_creation.png" i18n:translate="">om_back_to_creation</action>
+  <action url="" category="workflow" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_back_to_creation" i18n:translate="">om_back_to_creation</action>
   <guard>
    <guard-permission>Review portal content</guard-permission>
   </guard>
  </transition>
  <transition transition_id="back_to_scanned" title="om_back_to_scanned" new_state="scanned" trigger="USER" before_script="" after_script="" i18n:attributes="title">
-  <action url="" category="workflow" icon="%(portal_url)s/++resource++imio.dms.mail/om_back_to_scanned.png" i18n:translate="">om_back_to_scanned</action>
+  <action url="" category="workflow" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_back_to_scanned" i18n:translate="">om_back_to_scanned</action>
   <guard>
    <guard-permission>Review portal content</guard-permission>
    <guard-expression>python:object.wf_conditions().can_back_to_scanned()</guard-expression>
   </guard>
  </transition>
  <transition transition_id="back_to_signed" title="om_back_to_signed" new_state="signed" trigger="USER" before_script="" after_script="" i18n:attributes="title">
-  <action url="" category="workflow" icon="%(portal_url)s/++resource++imio.dms.mail/om_back_to_signed.png" i18n:translate="">om_back_to_be_signed</action>
+  <action url="" category="workflow" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_back_to_signed" i18n:translate="">om_back_to_be_signed</action>
   <guard>
    <guard-permission>Review portal content</guard-permission>
    <guard-expression>python:object.wf_conditions().can_back_to_signed()</guard-expression>
   </guard>
  </transition>
  <transition transition_id="mark_as_sent" title="om_mark_as_sent" new_state="sent" trigger="USER" before_script="" after_script="" i18n:attributes="title">
-  <action url="" category="workflow" icon="%(portal_url)s/++resource++imio.dms.mail/om_mark_as_sent.png" i18n:translate="">om_mark_as_sent</action>
+  <action url="" category="workflow" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_mark_as_sent" i18n:translate="">om_mark_as_sent</action>
   <guard>
    <guard-permission>Review portal content</guard-permission>
    <guard-expression>python:object.wf_conditions().can_be_sent()</guard-expression>
   </guard>
  </transition>
  <transition transition_id="mark_as_signed" title="om_mark_as_signed" new_state="signed" trigger="USER" before_script="" after_script="" i18n:attributes="title">
-  <action url="" category="workflow" icon="%(portal_url)s/++resource++imio.dms.mail/om_mark_as_signed.png" i18n:translate="">om_mark_as_signed</action>
+  <action url="" category="workflow" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_mark_as_signed" i18n:translate="">om_mark_as_signed</action>
   <guard>
    <guard-permission>Review portal content</guard-permission>
    <guard-expression>python:object.wf_conditions().can_mark_as_signed()</guard-expression>
   </guard>
  </transition>
  <transition transition_id="propose_to_be_signed" title="om_propose_to_be_signed" new_state="to_be_signed" trigger="USER" before_script="" after_script="" i18n:attributes="title">
-  <action url="" category="workflow" icon="%(portal_url)s/++resource++imio.dms.mail/om_propose_to_be_signed.png" i18n:translate="">om_propose_to_be_signed</action>
+  <action url="" category="workflow" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_propose_to_be_signed" i18n:translate="">om_propose_to_be_signed</action>
   <guard>
    <guard-permission>Review portal content</guard-permission>
    <guard-expression>python:object.wf_conditions().can_be_signed()</guard-expression>
   </guard>
  </transition>
  <transition transition_id="set_scanned" title="om_set_scanned" new_state="scanned" trigger="USER" before_script="" after_script="" i18n:attributes="title">
-  <action url="" category="workflow" icon="%(portal_url)s/++resource++imio.dms.mail/om_set_scanned.png" i18n:translate="">om_set_scanned</action>
+  <action url="" category="workflow" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_set_scanned" i18n:translate="">om_set_scanned</action>
   <guard>
    <guard-role>Batch importer</guard-role>
   </guard>

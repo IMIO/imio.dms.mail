@@ -90,7 +90,7 @@ body.template-view.portaltype-sign_request #form-widgets-ISignRequestSigningBeha
     display: inline-block;
     vertical-align: top;
     margin-right: 2px;
-    background-image: url("../++resource++imio.esign/parapheo.svg");
+    background-image: url("../@@iconresolver/imio.esign-parapheo");
     background-size: contain;
     background-repeat: no-repeat;
     width: 16px;
@@ -816,39 +816,39 @@ dl.portletWidgetCollection div.portlet_add_icons a {
 }
 
 .apButtonAction_create-from-template {
-    background-image: url('models_icon.png');
+    background-image: url('../@@iconresolver/file-earmark-text');
 }
 
 .apButtonAction_sendemail {
-    background-image: url('send_email.svg');
+    background-image: url('../@@iconresolver/imio.dms.mail-send_email');
     background-size: 18px 18px;
 }
 
 .apButtonAction_sendemail_ok {
-    background-image: url('send_email_3dcc5e.svg');
+    background-image: url('../@@iconresolver/imio.dms.mail-send_email_ok');
     background-size: 18px 18px;
 }
 
 .apButtonAction_wemail {
-    background-image: url('arobase.svg');
+    background-image: url('../@@iconresolver/imio.dms.mail-wemail');
     background-size: 18px 18px;
 }
 
 .apButtonAction_wemail_ok {
-    background-image: url('arobase_3dcc5e.svg');
+    background-image: url('../@@iconresolver/imio.dms.mail-wemail_ok');
     background-size: 18px 18px;
 }
 
 .apButtonAction_annexes {
-    background-image: url('new_multiple.png');
+    background-image: url('../@@iconresolver/file-earmark-plus');
 }
 
 .apButtonAction_reply {
-    background-image: url('reply_icon.png');
+    background-image: url('../@@iconresolver/reply');
 }
 
 .apButtonAction_approvals {
-   background-image: url('check-all.svg');
+   background-image: url('../@@iconresolver/check-all');
 }
 
 /* Configure autocomplete widget */

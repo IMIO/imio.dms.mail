@@ -116,8 +116,8 @@ class TestDmsIMActionsPanelView(unittest.TestCase):
         self.assertEqual(
             self.view.renderReplyButton(),
             '<td class="noPadding">\n  <a target="_parent" href="{}'
-            '/@@reply">\n     \n     <img title="Répondre" src=" http://nohost/plone/'
-            '++resource++imio.dms.mail/reply_icon.png"/>\n  </a>\n</td>'
+            '/@@reply">\n     \n     <img title="Répondre" src="http://nohost/plone/'
+            '++plone++bootstrap-icons/reply.svg"/>\n  </a>\n</td>'
             "\n".format(self.im2.absolute_url()),
         )
         #                         '<td class="noPadding"></td>\n'.format(self.im2.absolute_url()))

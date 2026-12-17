@@ -63,8 +63,8 @@ REQUEST_TREATING_SERVICE_FUNCTIONS = ["demand_sign"]
 
 BACK_OR_AGAIN_ICONS = {
     "": False,
-    "back": "++resource++imio.dms.mail/wf_back.png",
-    "again": "++resource++imio.dms.mail/wf_again.png",
+    "back": "@@iconresolver/imio.dms.mail-wf_back",
+    "again": "@@iconresolver/imio.dms.mail-wf_again",
 }
 PERIODS = {"month": "%Y%m", "week": "%Y%U", "day": "%Y%m%d"}
 MAIN_FOLDERS = {

@@ -115,7 +115,7 @@ class IMPreManagerValidation(WorkflowAdaptationBase):
             script_name="",
             actbox_name=propose_tr_id,
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++imio.dms.mail/im_propose_to_pre_manager.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/imio.dms.mail-im_propose_to_pre_manager",
             actbox_category="workflow",
             props={"guard_permissions": "Review portal content"},
         )
@@ -128,7 +128,7 @@ class IMPreManagerValidation(WorkflowAdaptationBase):
             script_name="",
             actbox_name=back_tr_id,
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++imio.dms.mail/im_back_to_pre_manager.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/imio.dms.mail-im_back_to_pre_manager",
             actbox_category="workflow",
             props={"guard_permissions": "Review portal content"},
         )
@@ -364,7 +364,7 @@ class IMServiceValidation(WorkflowAdaptationBase):
             script_name="",
             actbox_name=propose_tr_id,
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++imio.dms.mail/im_propose_to_n_plus.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/imio.dms.mail-im_propose_to_n_plus",
             actbox_category="workflow",
             props={
                 "guard_permissions": "Review portal content",
@@ -380,7 +380,7 @@ class IMServiceValidation(WorkflowAdaptationBase):
             script_name="",
             actbox_name=back_tr_id,
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++imio.dms.mail/im_back_to_n_plus.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/imio.dms.mail-im_back_to_n_plus",
             actbox_category="workflow",
             props={
                 "guard_permissions": "Review portal content",
@@ -696,7 +696,7 @@ class OMServiceValidation(WorkflowAdaptationBase):
             script_name="",
             actbox_name=propose_tr_id,
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++imio.dms.mail/om_propose_to_n_plus.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_propose_to_n_plus",
             actbox_category="workflow",
             props={
                 "guard_permissions": "Review portal content",
@@ -711,7 +711,7 @@ class OMServiceValidation(WorkflowAdaptationBase):
             script_name="",
             actbox_name=back_tr_id,
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++imio.dms.mail/om_back_to_n_plus.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_back_to_n_plus",
             actbox_category="workflow",
             props={
                 "guard_permissions": "Review portal content",
@@ -727,7 +727,7 @@ class OMServiceValidation(WorkflowAdaptationBase):
             script_name="",
             actbox_name="om_set_validated",
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++imio.dms.mail/om_set_validated.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_set_validated",
             actbox_category="workflow",
             props={
                 "guard_permissions": "Review portal content",
@@ -742,7 +742,7 @@ class OMServiceValidation(WorkflowAdaptationBase):
             script_name="",
             actbox_name="om_back_to_validated",
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++imio.dms.mail/om_back_to_validated.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_back_to_validated",
             actbox_category="workflow",
             props={
                 "guard_permissions": "Review portal content",
@@ -1120,7 +1120,7 @@ class OMToApproveAdaptation(WorkflowAdaptationBase):
             script_name="",
             actbox_name="om_propose_to_approve",
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++imio.dms.mail/om_propose_to_approve.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_propose_to_approve",
             actbox_category="workflow",
             props={
                 "guard_permissions": "Review portal content",
@@ -1135,7 +1135,7 @@ class OMToApproveAdaptation(WorkflowAdaptationBase):
             script_name="",
             actbox_name="om_back_to_approve",
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++imio.dms.mail/om_back_to_approve.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_back_to_approve",
             actbox_category="workflow",
             props={
                 "guard_permissions": "Review portal content",
@@ -1416,7 +1416,7 @@ class OMToPrintAdaptation(WorkflowAdaptationBase):
             script_name="",
             actbox_name="om_set_to_print",
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++imio.dms.mail/om_set_to_print.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_set_to_print",
             actbox_category="workflow",
             props={
                 "guard_permissions": "Review portal content",
@@ -1431,7 +1431,7 @@ class OMToPrintAdaptation(WorkflowAdaptationBase):
             script_name="",
             actbox_name="om_back_to_print",
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++imio.dms.mail/om_back_to_print.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/imio.dms.mail-om_back_to_print",
             actbox_category="workflow",
             props={
                 "guard_permissions": "Review portal content",

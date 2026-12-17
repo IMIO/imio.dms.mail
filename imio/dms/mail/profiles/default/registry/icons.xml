@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<registry>
+  <!-- content types (dmsincomingmail and dmsoutgoingmail replace the collective.dms.mailcontent icons) -->
+  <record name="plone.icon.contenttype/dmsincomingmail">
+    <field type="plone.registry.field.TextLine">
+      <title>Incoming mail</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/dmsincomingmail_icon.svg</value>
+  </record>
+  <record name="plone.icon.contenttype/dmsincoming_email">
+    <field type="plone.registry.field.TextLine">
+      <title>Incoming email</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/dmsincoming_email_icon.svg</value>
+  </record>
+  <record name="plone.icon.contenttype/dmsoutgoingmail">
+    <field type="plone.registry.field.TextLine">
+      <title>Outgoing mail</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/dmsoutgoingmail_icon.svg</value>
+  </record>
+  <record name="plone.icon.contenttype/dmsoutgoing_email">
+    <field type="plone.registry.field.TextLine">
+      <title>Outgoing email</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/dmsoutgoing_email_icon.svg</value>
+  </record>
+  <record name="plone.icon.contenttype/dmsommainfile">
+    <field type="plone.registry.field.TextLine">
+      <title>Outgoing mail file</title>
+    </field>
+    <value key="resource">++plone++bootstrap-icons/file-earmark-text.svg</value>
+  </record>
+  <record name="plone.icon.contenttype/sign_request">
+    <field type="plone.registry.field.TextLine">
+      <title>Signing request</title>
+    </field>
+    <value key="resource">++plone++bootstrap-icons/pencil-square.svg</value>
+  </record>
+  <!-- mail title icons (pretty link) -->
+  <record name="plone.icon.imio.dms.mail-wf_back">
+    <field type="plone.registry.field.TextLine">
+      <title>Came back in the workflow</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/wf_back.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-wf_again">
+    <field type="plone.registry.field.TextLine">
+      <title>Goes again through this state</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/wf_again.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-remark">
+    <field type="plone.registry.field.TextLine">
+      <title>Work description filled</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/remark.gif</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-replied">
+    <field type="plone.registry.field.TextLine">
+      <title>Has a response</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/replied_icon.png</value>
+  </record>
+  <!-- actions panel buttons -->
+  <record name="plone.icon.imio.dms.mail-send_email">
+    <field type="plone.registry.field.TextLine">
+      <title>Send the email</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/send_email.svg</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-send_email_ok">
+    <field type="plone.registry.field.TextLine">
+      <title>Email sent</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/send_email_3dcc5e.svg</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-wemail">
+    <field type="plone.registry.field.TextLine">
+      <title>Email to write</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/arobase.svg</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-wemail_ok">
+    <field type="plone.registry.field.TextLine">
+      <title>Email written</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/arobase_3dcc5e.svg</value>
+  </record>
+  <!-- workflow transitions -->
+  <record name="plone.icon.imio.dms.mail-im_back_to_agent">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition im_back_to_agent</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/im_back_to_agent.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-im_back_to_creation">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition im_back_to_creation</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/im_back_to_creation.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-im_back_to_manager">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition im_back_to_manager</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/im_back_to_manager.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-im_back_to_n_plus">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition im_back_to_n_plus</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/im_back_to_n_plus.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-im_back_to_pre_manager">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition im_back_to_pre_manager</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/im_back_to_pre_manager.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-im_back_to_treatment">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition im_back_to_treatment</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/im_back_to_treatment.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-im_close">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition im_close</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/im_close.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-im_propose_to_agent">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition im_propose_to_agent</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/im_propose_to_agent.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-im_propose_to_manager">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition im_propose_to_manager</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/im_propose_to_manager.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-im_propose_to_n_plus">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition im_propose_to_n_plus</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/im_propose_to_n_plus.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-im_propose_to_pre_manager">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition im_propose_to_pre_manager</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/im_propose_to_pre_manager.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-im_treat">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition im_treat</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/im_treat.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_back_to_approve">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_back_to_approve</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_back_to_approve.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_back_to_be_signed">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_back_to_be_signed</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_back_to_be_signed.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_back_to_creation">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_back_to_creation</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_back_to_creation.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_back_to_n_plus">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_back_to_n_plus</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_back_to_n_plus.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_back_to_print">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_back_to_print</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_back_to_print.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_back_to_scanned">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_back_to_scanned</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_back_to_scanned.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_back_to_signed">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_back_to_signed</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_back_to_signed.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_back_to_validated">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_back_to_validated</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_back_to_validated.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_mark_as_sent">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_mark_as_sent</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_mark_as_sent.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_mark_as_signed">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_mark_as_signed</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_mark_as_signed.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_propose_to_approve">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_propose_to_approve</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_propose_to_approve.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_propose_to_be_signed">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_propose_to_be_signed</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_propose_to_be_signed.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_propose_to_n_plus">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_propose_to_n_plus</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_propose_to_n_plus.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_set_scanned">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_set_scanned</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_set_scanned.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_set_to_print">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_set_to_print</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_set_to_print.png</value>
+  </record>
+  <record name="plone.icon.imio.dms.mail-om_set_validated">
+    <field type="plone.registry.field.TextLine">
+      <title>Transition om_set_validated</title>
+    </field>
+    <value key="resource">++plone++imio.dms.mail/om_set_validated.png</value>
+  </record>
+</registry>

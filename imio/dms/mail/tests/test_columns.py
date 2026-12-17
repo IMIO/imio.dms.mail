@@ -109,14 +109,14 @@ class TestColumns(unittest.TestCase):
         self.assertDictEqual(column.params, {"showContentIcon": True, "display_tag_title": False})
         rendered = column.renderCell(self.brain(self.im1))
         self.assertIn("href='{}'".format(self.im1.absolute_url()), rendered)
-        self.assertIn("src='http://nohost/plone/++resource++imio.dms.mail/dmsincomingmail_icon.png'", rendered)
+        self.assertIn("src='http://nohost/plone/++plone++imio.dms.mail/dmsincomingmail_icon.svg'", rendered)
         self.assertIn("E0001 - Courrier 1", rendered)
 
     def test_OMTitleColumn(self):
         column = OMTitleColumn(self.portal, self.portal.REQUEST, self.om_table)
         rendered = column.renderCell(self.brain(self.om1))
         self.assertIn("href='{}'".format(self.om1.absolute_url()), rendered)
-        self.assertIn("src='http://nohost/plone/++resource++imio.dms.mail/dmsoutgoingmail_icon.png'", rendered)
+        self.assertIn("src='http://nohost/plone/++plone++imio.dms.mail/dmsoutgoingmail_icon.svg'", rendered)
 
     def test_OMColorColumn(self):
         column = OMColorColumn(self.portal, self.portal.REQUEST, self.om_table)
@@ -290,7 +290,7 @@ class TestColumns(unittest.TestCase):
             column.renderCell(brain),
             "<a class='pretty_link' title='E0001 - Courrier 1' "
             "href='{}' target='_blank'><span class='pretty_link_icons'><img title='Courrier entrant' "
-            "src='http://nohost/plone/++resource++imio.dms.mail/dmsincomingmail_icon.png' style="
+            "src='http://nohost/plone/++plone++imio.dms.mail/dmsincomingmail_icon.svg' style="
             "\"width: 16px; height: 16px;\" /></span><span class='pretty_link_content state-created'>"
             "E0001 - Courrier 1</span></a>".format(mail.absolute_url()),
         )
@@ -299,7 +299,7 @@ class TestColumns(unittest.TestCase):
             column.renderCell(brain),
             "<a class='pretty_link' title='E0001 - Courrier 1' "
             "href='{}' target='_blank'><span class='pretty_link_icons'><img title='Courrier entrant' "
-            "src='http://nohost/plone/++resource++imio.dms.mail/dmsincomingmail_icon.png' style="
+            "src='http://nohost/plone/++plone++imio.dms.mail/dmsincomingmail_icon.svg' style="
             "\"width: 16px; height: 16px;\" /></span><span class='pretty_link_content state-created'>"
             "E0001 - Courrier 1</span></a>".format(mail.absolute_url()),
         )
@@ -364,10 +364,11 @@ class TestSessionIdColumn(unittest.TestCase):
         self.column.table = self.table
 
     def test_renderHeadCell(self):
-        # absolute image url (no <base> on Plone 6)
+        # the imio.esign-parapheo icon record (imio.esign:plone6 profile, applied by its post_install)
         self.assertEqual(
             self.column.renderHeadCell(),
-            '<img src="http://nohost/plone/++resource++imio.esign/parapheo.svg" style="height:1em;vertical-align:middle"> ID',
+            '<img src="http://nohost/plone/++plone++imio.esign/parapheo.svg" '
+            'style="height:1em;vertical-align:middle"> ID',
         )
 
     def test_renderCell(self):

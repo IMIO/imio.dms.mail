@@ -87,7 +87,7 @@
    <property name="title" i18n:translate="">Rename title</property>
    <property name="description" i18n:translate=""></property>
    <property name="url_expr">string:$object_url/@@object_rename_title</property>
-   <property name="icon_expr">string:$portal_url/++resource++imio.actionspanel/rename_icon.gif</property>
+   <property name="icon_expr">string:plone-rename</property>
    <property name="available_expr">python: not globals_view.isPortalOrPortalDefaultPage() and object.restrictedTraverse('@@various-utils').is_unprotected()</property>
    <property name="permissions">
     <element value="Modify portal content"/>
@@ -100,7 +100,7 @@
    <property name="description"></property>
    <property
       name="url_expr">python:context.aq_parent.absolute_url()+"/@@mailing-loop-persistent-document-generation?document_uid="+context.UID()</property>
-   <property name="icon_expr">string:${portal_url}/++resource++imio.dms.mail/mailing.gif</property>
+   <property name="icon_expr">string:envelope-paper</property>
    <property
       name="available_expr">python:context.portal_type == "dmsommainfile" and context.aq_parent.has_mailing(context)</property>
    <property name="permissions">

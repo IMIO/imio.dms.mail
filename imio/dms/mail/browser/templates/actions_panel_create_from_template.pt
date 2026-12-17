@@ -5,8 +5,6 @@
      data-pat-plone-modal='{"onRender": "dmsmailFancytreeModalRendered"}'
      tal:define="dummy view/saveHasActions;">
      <input type="button" value="Create from template" class="apButton apButtonAction apButtonAction_create-from-template" i18n:attributes="value" />
-     <!--img tal:condition="useIcons" i18n:attributes="title" title="Create from template"
-          tal:attributes="src string: ${view/portal_url}/++resource++imio.dms.mail/models_icon.png;"/-->
   </a>
 </td>
 <td class="noPadding">

@@ -709,10 +709,10 @@ class TestAdapters(unittest.TestCase, ImioTestHelpers):
         self.assertEqual(adapter._leadingIcons(), [])
         api.content.transition(obj=imail, to_state="proposed_to_manager")
         api.content.transition(obj=imail, to_state="proposed_to_agent")
-        self.assertEqual([icon for icon, title in adapter._leadingIcons()], ["++resource++imio.dms.mail/remark.gif"])
+        self.assertEqual([icon for icon, title in adapter._leadingIcons()], ["@@iconresolver/imio.dms.mail-remark"])
         # a back transition
         api.content.transition(obj=imail, transition="back_to_manager")
-        self.assertEqual([icon for icon, title in adapter._leadingIcons()], ["++resource++imio.dms.mail/wf_back.png"])
+        self.assertEqual([icon for icon, title in adapter._leadingIcons()], ["@@iconresolver/imio.dms.mail-wf_back"])
         # an outgoing mail replies to it
         omail = get_object(oid="reponse1", ptype="dmsoutgoingmail")
         omail.reply_to = [RelationValue(getUtility(IIntIds).getId(imail))]
@@ -720,7 +720,7 @@ class TestAdapters(unittest.TestCase, ImioTestHelpers):
         processQueue()  # the markers indexer stores the hasResponse marker
         self.assertEqual(
             [icon for icon, title in adapter._leadingIcons()],
-            ["++resource++imio.dms.mail/wf_back.png", "++resource++imio.dms.mail/replied_icon.png"],
+            ["@@iconresolver/imio.dms.mail-wf_back", "@@iconresolver/imio.dms.mail-replied"],
         )
 
     def test_OMPrettyLinkAdapter(self):
@@ -741,14 +741,14 @@ class TestAdapters(unittest.TestCase, ImioTestHelpers):
         api.portal.set_registry_record(
             "imio.dms.mail.browser.settings.IImioDmsMailConfig.omail_remark_states", ["created"]
         )
-        self.assertEqual([icon for icon, title in adapter._leadingIcons()], ["++resource++imio.dms.mail/remark.gif"])
+        self.assertEqual([icon for icon, title in adapter._leadingIcons()], ["@@iconresolver/imio.dms.mail-remark"])
         # a back transition
         with api.env.adopt_roles(["Manager"]):
             api.content.transition(obj=omail, transition="mark_as_sent")
             api.content.transition(obj=omail, transition="back_to_creation")
         self.assertEqual(
             [icon for icon, title in adapter._leadingIcons()],
-            ["++resource++imio.dms.mail/remark.gif", "++resource++imio.dms.mail/wf_back.png"],
+            ["@@iconresolver/imio.dms.mail-remark", "@@iconresolver/imio.dms.mail-wf_back"],
         )
 
     def test_TaskPrettyLinkAdapter(self):
@@ -760,10 +760,10 @@ class TestAdapters(unittest.TestCase, ImioTestHelpers):
         self.assertEqual(api.content.get_state(task), "to_do")
         self.assertEqual(adapter._leadingIcons(), [])
         api.content.transition(obj=task, transition="back_in_created2")
-        self.assertEqual([icon for icon, title in adapter._leadingIcons()], ["++resource++imio.dms.mail/wf_back.png"])
+        self.assertEqual([icon for icon, title in adapter._leadingIcons()], ["@@iconresolver/imio.dms.mail-wf_back"])
         # to_do again
         api.content.transition(obj=task, transition="do_to_assign")
-        self.assertEqual([icon for icon, title in adapter._leadingIcons()], ["++resource++imio.dms.mail/wf_again.png"])
+        self.assertEqual([icon for icon, title in adapter._leadingIcons()], ["@@iconresolver/imio.dms.mail-wf_again"])
 
     def test_person_usages_index(self):
         pf = self.portal["contacts"]["personnel-folder"]

@@ -260,7 +260,7 @@ def add_icons_to_contact_workflow(context):
     wfl = site.portal_workflow.collective_contact_core_workflow
     for name, icon in (("activate", "im_treat"), ("deactivate", "im_back_to_creation")):
         tr = wfl.transitions.get(name)
-        tr.actbox_icon = "%%(portal_url)s/++resource++imio.dms.mail/%s.png" % icon
+        tr.actbox_icon = "%%(portal_url)s/@@iconresolver/imio.dms.mail-%s" % icon
 
 
 def mark_copy_im_as_read(context):

@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <object name="dmsoutgoingmail" meta_type="Dexterity FTI" i18n:domain="plone"
    xmlns:i18n="http://xml.zope.org/namespaces/i18n">
- <property name="icon_expr">string:${portal_url}/++resource++imio.dms.mail/dmsoutgoingmail_icon.png</property>
+ <property name="icon_expr">string:contenttype/dmsoutgoingmail</property>
  <property name="behaviors" purge="False">
   <element value="plone.app.content.interfaces.INameFromTitle"/>
   <element value="plone.app.dexterity.behaviors.metadata.IDublinCore"/>
@@ -24,7 +24,7 @@
  <alias from="edit" to="@@dmsdocument-edit"/>
  <action title="Manage approvals" action_id="manage-approvals" category="object_buttons"
          condition_expr="python: object.portal_workflow.getInfoFor(object, 'review_state') == 'to_approve' and object.has_approvings()"
-         description="" icon_expr="string:${portal_url}/++resource++imio.dms.mail/check-all.svg" link_target=""
+         description="" icon_expr="string:check-all" link_target=""
          url_expr="string:${object/absolute_url}/@@approvals" visible="True">
   <permission value="Manage portal"/>
  </action>

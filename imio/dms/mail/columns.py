@@ -247,8 +247,8 @@ class SessionIdColumn(BaseColumn):
     escape = False
 
     def renderHeadCell(self):
-        return '<img src="{}/++resource++imio.esign/parapheo.svg" style="height:1em;vertical-align:middle"> ID'.format(
-            api.portal.get().absolute_url()
+        return '<img src="{}" style="height:1em;vertical-align:middle"> ID'.format(
+            api.portal.get().restrictedTraverse("@@iconresolver").url("imio.esign-parapheo")
         )
 
     def renderCell(self, content):

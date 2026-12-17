@@ -223,7 +223,7 @@ class TestPrettyLinkTitleViewlet(unittest.TestCase):
         self.assertEqual(
             plo.getLink(),
             "<div class='pretty_link'><span class='pretty_link_icons'><img title='Courrier entrant' "
-            "src='http://nohost/plone/++resource++imio.dms.mail/dmsincomingmail_icon.png' "
+            "src='http://nohost/plone/++plone++imio.dms.mail/dmsincomingmail_icon.svg' "
             "style=\"width: 16px; height: 16px;\" /></span><span class='pretty_link_content'>E0001 - Courrier 1 "
             "</span></div>",
         )

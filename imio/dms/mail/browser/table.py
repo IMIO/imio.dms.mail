@@ -56,13 +56,6 @@ class IMVersionsTitleColumn(VersionsTitleColumn):
             ' {text}</a><p class="discreet">{description}</p>'
         )
         url = content.getURL()
-        # signed = u''
-        # if base_getattr(content, "signed"):
-        #     iconName = "++resource++imio.dms.mail/itemIsSignedYes.png"
-        #     signed = u"""<img title="%s" src="%s" />""" % (
-        #         translate(u"Signed version", domain="collective.dms.basecontent", context=content.REQUEST),
-        #         "%s/%s" % (self.table.portal_url, iconName),
-        #     )
         return pattern.format(
             text=safe_unicode(content.title),
             link=url,

@@ -1,21 +1,22 @@
 <tal:defines define="member context/plone_portal_state/member;
                      folder python:view.portal['outgoing-mail'];
-                     portal_url view/portal_url"
+                     portal_url view/portal_url;
+                     icons python:context.restrictedTraverse('@@iconresolver')"
              i18n:domain="imio.dms.mail">
     <div class="portlet_add_icons">
         <a id="newOMCreation" href="#"
            style="display: inline;"
            tal:condition="python: member.has_permission('collective.dms.mailcontent: Add Outgoing Mail', folder)"
-           tal:attributes="href string:$portal_url/outgoing-mail/++add++dmsoutgoingmail?no_redirect=1">
-            <img tal:attributes="src string:$portal_url/++resource++imio.dms.mail/dmsoutgoingmail_icon.png"
-              title="create_om" alt="create_om" i18n:attributes="title;alt" />
+           tal:attributes="href string:$portal_url/outgoing-mail/++add++dmsoutgoingmail?no_redirect=1"
+           title="create_om" i18n:attributes="title">
+            <tal:icon replace="structure python:icons.tag('contenttype/dmsoutgoingmail')" />
         </a>
         <!--a id="newOEMCreation" href="#"
            style="display: inline;"
            tal:condition="python: member.has_permission('collective.dms.mailcontent: Add Outgoing Mail', folder)"
-           tal:attributes="href string:$portal_url/outgoing-mail/++add++dmsoutgoing_email?no_redirect=1">
-            <img tal:attributes="src string:$portal_url/++resource++imio.dms.mail/dmsoutgoing_email_icon.svg"
-              title="create_oem" alt="create_oem" i18n:attributes="title;alt" />
+           tal:attributes="href string:$portal_url/outgoing-mail/++add++dmsoutgoing_email?no_redirect=1"
+           title="create_oem" i18n:attributes="title">
+            <tal:icon replace="structure python:icons.tag('contenttype/dmsoutgoing_email')" />
         </a-->
     </div>
     <div class="title" tal:content="python: context.Rights()">Category title</div>

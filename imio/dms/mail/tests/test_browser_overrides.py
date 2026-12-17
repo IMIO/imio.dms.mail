@@ -51,41 +51,46 @@ class TestIMRenderCategoryView(unittest.TestCase):
         self.assertListEqual(
             sorted(infos.keys()), ["cls-searches", "hps-searches", "orgs-searches", "persons-searches"]
         )
-        # skin images (Plone 6: to be replaced)
         self.assertListEqual(
-            [infos[key]["img"] for key in ("orgs-searches", "hps-searches", "persons-searches", "cls-searches")],
-            ["organization_icon.png", "create_contact.png", "person_icon.png", "directory_icon.png"],
+            [infos[key]["icon"] for key in ("orgs-searches", "hps-searches", "persons-searches", "cls-searches")],
+            ["contenttype/organization", "person-fill-add", "contenttype/person", "contenttype/directory"],
         )
 
     def test__get_category_template(self):
+        icons = self.portal.restrictedTraverse("@@iconresolver")
         # incoming mail dashboard: add icons for mail and email
         rendered = self.render("incoming-mail/mail-searches")
         self.assertIn('href="http://nohost/plone/incoming-mail/++add++dmsincomingmail?no_redirect=1"', rendered)
         self.assertIn('href="http://nohost/plone/incoming-mail/++add++dmsincoming_email?no_redirect=1"', rendered)
-        self.assertIn('src="http://nohost/plone/++resource++imio.dms.mail/dmsincomingmail_icon.png"', rendered)
+        self.assertIn(icons.tag("contenttype/dmsincomingmail"), rendered)
+        self.assertIn(icons.tag("contenttype/dmsincoming_email"), rendered)
         # outgoing mail dashboard
         rendered = self.render("outgoing-mail/mail-searches")
         self.assertIn('href="http://nohost/plone/outgoing-mail/++add++dmsoutgoingmail?no_redirect=1"', rendered)
+        self.assertIn(icons.tag("contenttype/dmsoutgoingmail"), rendered)
         # signing requests dashboard
         rendered = self.render("requests/requests-searches")
         self.assertIn('href="http://nohost/plone/requests/++add++sign_request?no_redirect=1"', rendered)
+        self.assertIn(icons.tag("contenttype/sign_request"), rendered)
         # classification folders dashboard
         rendered = self.render("folders/folder-searches")
         self.assertIn('href="http://nohost/plone/folders/++add++ClassificationFolder?no_redirect=1"', rendered)
         self.assertIn('href="http://nohost/plone/folders/@@import?no_redirect=1"', rendered)
-        # contacts dashboards: contact.core resource images and modals
+        self.assertIn(icons.tag("contenttype/classificationfolder"), rendered)
+        self.assertIn(icons.tag("upload"), rendered)
+        # contacts dashboards: contact type icons and modals
         rendered = self.render("contacts/orgs-searches")
         self.assertIn('href="http://nohost/plone/contacts/++add++organization"', rendered)
         self.assertIn('class="pat-plone-modal"', rendered)
-        self.assertIn('src="http://nohost/plone/++resource++collective.contact.core/organization_icon.png"', rendered)
+        self.assertIn(icons.tag("contenttype/organization"), rendered)
         rendered = self.render("contacts/hps-searches")
         self.assertIn('href="http://nohost/plone/contacts/@@add-contact"', rendered)
-        self.assertIn('src="http://nohost/plone/++resource++collective.contact.core/create_contact.png"', rendered)
+        self.assertIn(icons.tag("person-fill-add"), rendered)
         rendered = self.render("contacts/persons-searches")
-        self.assertIn('src="http://nohost/plone/++resource++collective.contact.core/person_icon.png"', rendered)
+        self.assertIn(icons.tag("contenttype/person"), rendered)
         rendered = self.render("contacts/cls-searches")
         self.assertIn('href="http://nohost/plone/contacts/contact-lists-folder"', rendered)
-        self.assertIn('src="http://nohost/plone/++resource++collective.contact.core/directory_icon.png"', rendered)
+        self.assertIn(icons.tag("contenttype/directory"), rendered)
         self.assertNotIn('class="pat-plone-modal"', rendered)
         # other dashboard: only the category title
         rendered = self.render("tasks/task-searches")

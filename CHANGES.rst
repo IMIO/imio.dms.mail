@@ -34,6 +34,9 @@ Changelog
 - Rebased the overrides on the Plone 6.2 originals: rebuilt the tabular view, byline, global sections and footer,
   dropped the identical ``actions`` column, ``content-core`` and breadcrumbs overrides.
   [chris-adam]
+- Replaced the image icons with ``@@iconresolver`` icons: Bootstrap icons, or ``plone.icon.contenttype/*`` and
+  ``plone.icon.imio.dms.mail-*`` records (type, transition, mail title and button icons); unused images removed.
+  [chris-adam]
 
 3.1.7 (unreleased)
 ------------------

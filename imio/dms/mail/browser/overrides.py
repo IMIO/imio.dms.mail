@@ -76,13 +76,13 @@ class IMRenderCategoryView(RenderCategoryView):
 
     def contact_infos(self):
         return {
-            "orgs-searches": {"typ": "organization", "add": "++add++organization", "img": "organization_icon.png"},
-            "hps-searches": {"typ": "contact", "add": "@@add-contact", "img": "create_contact.png"},
-            "persons-searches": {"typ": "person", "add": "++add++person", "img": "person_icon.png"},
+            "orgs-searches": {"typ": "organization", "add": "++add++organization", "icon": "contenttype/organization"},
+            "hps-searches": {"typ": "contact", "add": "@@add-contact", "icon": "person-fill-add"},
+            "persons-searches": {"typ": "person", "add": "++add++person", "icon": "contenttype/person"},
             "cls-searches": {
                 "typ": "contact_list",
                 "add": "contact-lists-folder",
-                "img": "directory_icon.png",
+                "icon": "contenttype/directory",
                 "class": "",
             },
         }

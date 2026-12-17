@@ -450,7 +450,7 @@ class IMPrettyLinkAdapter(PrettyLinkAdapter):
             ):
                 icons.append(
                     (
-                        "++resource++imio.dms.mail/remark.gif",
+                        "@@iconresolver/imio.dms.mail-remark",
                         translate("Remark icon", domain="imio.dms.mail", context=self.request),
                     )
                 )
@@ -463,7 +463,7 @@ class IMPrettyLinkAdapter(PrettyLinkAdapter):
         if "hasResponse" in annot.get("dmsmail.markers", []):
             icons.append(
                 (
-                    "++resource++imio.dms.mail/replied_icon.png",
+                    "@@iconresolver/imio.dms.mail-replied",
                     translate("Has response icon", domain="imio.dms.mail", context=self.request),
                 )
             )
@@ -480,7 +480,7 @@ class OMPrettyLinkAdapter(PrettyLinkAdapter):
             ):
                 icons.append(
                     (
-                        "++resource++imio.dms.mail/remark.gif",
+                        "@@iconresolver/imio.dms.mail-remark",
                         translate("Remark icon", domain="imio.dms.mail", context=self.request),
                     )
                 )

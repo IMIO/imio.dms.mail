@@ -132,6 +132,23 @@ class TestSetuphandlers(unittest.TestCase):
         for oid in ("electrabel", "swde", "jeancourant"):
             self.assertNotIn(oid, self.portal["contacts"])
 
+    def test_icons(self):
+        """Every icon of the package is a registry record resolving to an existing file."""
+        registry = api.portal.get_tool("portal_registry")
+        names = [n for n in registry.records.keys() if n.startswith("plone.icon.imio.dms.mail-")]
+        names += ["plone.icon.contenttype/" + t for t in ("dmsincoming_email", "dmsoutgoing_email", "dmsommainfile")]
+        self.assertEqual(len(names), 39)
+        for name in names:
+            self.assertIsNotNone(self.portal.unrestrictedTraverse(str(registry[name]), None), name)
+        types = api.portal.get_tool("portal_types")
+        self.assertEqual(types["dmsincomingmail"].icon_expr, "string:contenttype/dmsincomingmail")
+        self.assertEqual(
+            registry["plone.icon.contenttype/dmsincomingmail"], "++plone++imio.dms.mail/dmsincomingmail_icon.svg"
+        )
+        # workflow transitions use @@iconresolver records
+        transitions = api.portal.get_tool("portal_workflow")["incomingmail_workflow"].transitions
+        self.assertEqual(transitions["close"].actbox_icon, "%(portal_url)s/@@iconresolver/imio.dms.mail-im_close")
+
     def test_HiddenProfiles(self):
         self.assertListEqual(HiddenProfiles().getNonInstallableProfiles(), ["imio.dms.mail:singles"])
 

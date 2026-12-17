@@ -845,23 +845,14 @@ class TemplateSignersColumn(Column):
             # types without the signing behavior (e.g. style or mailing loop templates)
             return ""
         tmpl, itself = get_template_signers_source(item)
-        if tmpl is not None:
-            if itself:
-                return "<span class='svg-icon pt_self_signers' title='{0}'></span>".format(
-                    translate(_("Signers defined"), context=self.request)
-                )
-            else:
-                return "<span class='svg-icon pt_sub_signers' title='{0}'></span>".format(
-                    translate(_("Signers defined via sub template"), context=self.request)
-                )
-            icon = (
-                "++resource++imio.dms.mail/itemIsSignedYes.png",
-                translate(_("Signers defined"), context=self.request),
-            )
-        else:
+        if tmpl is None:
             return ""
-        return "<img class='svg-icon' title='{0}' src='{1}' />".format(
-            safe_unicode(icon[1]).replace("'", "&#39;"), "{0}/{1}".format(self.table.portal_url, icon[0])
+        if itself:
+            return "<span class='svg-icon pt_self_signers' title='{0}'></span>".format(
+                translate(_("Signers defined"), context=self.request)
+            )
+        return "<span class='svg-icon pt_sub_signers' title='{0}'></span>".format(
+            translate(_("Signers defined via sub template"), context=self.request)
         )
 
 

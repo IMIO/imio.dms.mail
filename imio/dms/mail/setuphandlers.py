@@ -3125,7 +3125,7 @@ def update_task_workflow(portal):
             script_name="",
             actbox_name="back_in_created2",
             actbox_url="",
-            actbox_icon="%(portal_url)s/++resource++collective.task/back_in_created.png",
+            actbox_icon="%(portal_url)s/@@iconresolver/collective.task-back_in_created",
             actbox_category="workflow",
             props={"guard_permissions": "Request review"},
         )

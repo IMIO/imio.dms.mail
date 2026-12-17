@@ -114,11 +114,11 @@ class TestSteps(unittest.TestCase):
             transition.actbox_icon = ""
         self._run_step("imiodmsmail-add-icons-to-contact-workflow")
         self.assertEqual(
-            wfl.transitions["activate"].actbox_icon, "%(portal_url)s/++resource++imio.dms.mail/im_treat.png"
+            wfl.transitions["activate"].actbox_icon, "%(portal_url)s/@@iconresolver/imio.dms.mail-im_treat"
         )
         self.assertEqual(
             wfl.transitions["deactivate"].actbox_icon,
-            "%(portal_url)s/++resource++imio.dms.mail/im_back_to_creation.png",
+            "%(portal_url)s/@@iconresolver/imio.dms.mail-im_back_to_creation",
         )
 
     def test_mark_copy_im_as_read(self):

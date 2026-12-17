@@ -349,7 +349,7 @@
              before_script=""
              after_script=""
              i18n:attributes="title">
-  <action url="" icon="%(portal_url)s/++resource++imio.dms.mail/im_back_to_agent.png"
+  <action url="" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-im_back_to_agent"
           category="workflow" i18n:translate="">back_to_agent</action>
   <guard>
     <guard-permission>Review portal content</guard-permission>
@@ -362,7 +362,7 @@
              before_script=""
              after_script=""
              i18n:attributes="title">
-  <action url="" icon="%(portal_url)s/++resource++imio.dms.mail/im_back_to_creation.png"
+  <action url="" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-im_back_to_creation"
           category="workflow" i18n:translate="">back_to_creation</action>
   <guard>
     <guard-permission>Review portal content</guard-permission>
@@ -376,7 +376,7 @@
              before_script=""
              after_script=""
              i18n:attributes="title">
-  <action url="" icon="%(portal_url)s/++resource++imio.dms.mail/im_back_to_manager.png"
+  <action url="" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-im_back_to_manager"
           category="workflow" i18n:translate="">back_to_manager</action>
   <guard>
     <guard-permission>Review portal content</guard-permission>
@@ -390,7 +390,7 @@
              before_script=""
              after_script=""
              i18n:attributes="title">
-  <action url="" icon="%(portal_url)s/++resource++imio.dms.mail/im_back_to_treatment.png"
+  <action url="" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-im_back_to_treatment"
           category="workflow" i18n:translate="">back_to_treatment</action>
   <guard>
     <guard-permission>Review portal content</guard-permission>
@@ -403,7 +403,7 @@
              before_script=""
              after_script=""
              i18n:attributes="title">
-  <action url="" icon="%(portal_url)s/++resource++imio.dms.mail/im_close.png"
+  <action url="" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-im_close"
           category="workflow" i18n:translate="">close</action>
   <guard>
     <guard-permission>Review portal content</guard-permission>
@@ -417,7 +417,7 @@
              before_script=""
              after_script=""
              i18n:attributes="title">
-  <action url="" icon="%(portal_url)s/++resource++imio.dms.mail/im_propose_to_agent.png"
+  <action url="" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-im_propose_to_agent"
           category="workflow" i18n:translate="">propose_to_agent</action>
   <guard>
     <guard-permission>Review portal content</guard-permission>
@@ -431,7 +431,7 @@
              before_script=""
              after_script=""
              i18n:attributes="title">
-  <action url="" icon="%(portal_url)s/++resource++imio.dms.mail/im_propose_to_manager.png"
+  <action url="" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-im_propose_to_manager"
           category="workflow" i18n:translate="">propose_to_manager</action>
   <guard>
     <guard-permission>Review portal content</guard-permission>
@@ -445,7 +445,7 @@
              before_script=""
              after_script=""
              i18n:attributes="title">
-  <action url="" icon="%(portal_url)s/++resource++imio.dms.mail/im_treat.png"
+  <action url="" icon="%(portal_url)s/@@iconresolver/imio.dms.mail-im_treat"
           category="workflow" i18n:translate="">treat</action>
   <guard>
     <guard-permission>Review portal content</guard-permission>

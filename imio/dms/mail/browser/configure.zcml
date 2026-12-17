@@ -12,6 +12,12 @@
       name="imio.dms.mail"
       directory="static"
       />
+    <!-- ++plone++ files can be inlined by @@iconresolver (plone.icon.imio.dms.mail-* and contenttype records) -->
+    <plone:static
+      directory="static"
+      name="imio.dms.mail"
+      type="plone"
+      />
 
     <browser:page
         name="create-from-template"
